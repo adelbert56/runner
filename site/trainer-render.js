@@ -1667,7 +1667,7 @@ function renderPaceTrend(runs) {
   const x = (index) => padX + (index * (width - padX * 2)) / (points.length - 1);
   const y = (value) => padTop + ((value - min) / range) * (height - padTop - padBottom);
   const coords = points.map((item, index) => `${x(index).toFixed(1)},${y(item.paceSeconds).toFixed(1)}`).join(' ');
-  const areaPath = `M ${x(0).toFixed(1)} ${height - padBottom} L ${coords.replaceAll(',', ' ').replaceAll(' ', ' L ')} L ${x(points.length - 1).toFixed(1)} ${height - padBottom} Z`;
+  const areaPath = `M ${x(0).toFixed(1)} ${height - padBottom} L ${coords.split(' ').map((pair) => pair.replace(',', ' ')).join(' L ')} L ${x(points.length - 1).toFixed(1)} ${height - padBottom} Z`;
   const gridValues = [min, Math.round((min + max) / 2), max];
   const grid = gridValues.map((value) => `<g><line class="pace-trend-grid" x1="${padX}" x2="${width - padX}" y1="${y(value).toFixed(1)}" y2="${y(value).toFixed(1)}"/><text class="pace-trend-axis-label" x="0" y="${(y(value) + 4).toFixed(1)}">${formatPaceSeconds(value)}</text></g>`).join('');
   const averageY = y(average).toFixed(1);
