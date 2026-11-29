@@ -380,6 +380,7 @@ function trainingCompletionSummary(plan = appData.plan || [], today = todayStr()
   const planDays = (plan || []).flatMap((week) => week.days || []);
   const planDayByDate = new Map(planDays.map((day) => [day.dateStr, day]));
   const garminActivity = garminActivityRecords().map((run) => ({
+    activityId: run.activityId,
     date: run.date,
     actualKm: Number(run.km) || 0,
     qualityEligible: Boolean(run.qualityEligible),
@@ -391,9 +392,25 @@ function trainingCompletionSummary(plan = appData.plan || [], today = todayStr()
   const garminDates = new Set(garminActivity.map((entry) => entry.date));
   const allActivity = [...(appData.log || []).filter((entry) => !garminDates.has(entry.date)), ...garminActivity]
     .filter((entry) => Boolean(planDayByDate.get(entry.date) && entry.date <= today));
-  const activityByDate = new Map(allActivity.map((entry) => [entry.date, entry]));
+  const movedRuns = new Map();
+  const activityByDate = new Map();
+  for (const entry of allActivity) {
+    const assignment = entry.activityId && appData.activityAssignments?.[String(entry.activityId)];
+    const target = assignment?.mode === 'makeup' && planDayByDate.get(assignment.targetDate);
+    if (target && target.type !== 'rest' && target.dateStr <= today && target.dateStr !== entry.date) {
+      movedRuns.set(entry, target);
+    } else {
+      activityByDate.set(entry.date, entry);
+    }
+  }
+  for (const [entry, target] of movedRuns) {
+    if (!activityByDate.has(target.dateStr)) activityByDate.set(target.dateStr, entry);
+  }
   const activityDates = new Set(activityByDate.keys());
   const makeupCredits = makeupCompletionCredits(planDays, activityByDate, today);
+  for (const [entry, target] of movedRuns) {
+    if (activityCompletesDay(target, entry)) makeupCredits.set(target.dateStr, { makeupDate: entry.date, source: 'runner' });
+  }
   const elapsedDays = planDays.filter((day) => day.type !== 'rest' && !day.isMakeup && day.dateStr <= today);
   const completedDays = elapsedDays.filter((day) => {
     const activity = activityByDate.get(day.dateStr);
@@ -534,7 +551,7 @@ function applyDailySessionAdvisory() {
     const triggers = dailyAdvisoryTriggers(day);
     if (triggers.length) {
       const original = { type: day.type, focus: day.focus, km: day.km, task: day.task, pace: day.pace, hrTarget: day.hrTarget, steps: day.steps };
-      const originalLabel = trainingTypeLabel(day.type, day.focus);
+      const originalLabel = trainingTypeLabel(day.type, day.focus, day.dateStr);
       const easyKm = Math.max(3, Math.round((Number(day.km) || 5) * (day.type === 'long' ? 0.6 : 0.7) * 10) / 10);
       const moved = tryMoveSessionWithinWeek(found.week, day, original);
       day.type = 'easy';
@@ -1650,7 +1667,7 @@ function renderPaceTrend(runs) {
   const x = (index) => padX + (index * (width - padX * 2)) / (points.length - 1);
   const y = (value) => padTop + ((value - min) / range) * (height - padTop - padBottom);
   const coords = points.map((item, index) => `${x(index).toFixed(1)},${y(item.paceSeconds).toFixed(1)}`).join(' ');
-  const areaPath = `M ${x(0).toFixed(1)} ${height - padBottom} L ${coords.replaceAll(',', ' ').replaceAll(' ', ' L ')} L ${x(points.length - 1).toFixed(1)} ${height - padBottom} Z`;
+  const areaPath = `M ${x(0).toFixed(1)} ${height - padBottom} L ${coords.split(' ').map((pair) => pair.replace(',', ' ')).join(' L ')} L ${x(points.length - 1).toFixed(1)} ${height - padBottom} Z`;
   const gridValues = [min, Math.round((min + max) / 2), max];
   const grid = gridValues.map((value) => `<g><line class="pace-trend-grid" x1="${padX}" x2="${width - padX}" y1="${y(value).toFixed(1)}" y2="${y(value).toFixed(1)}"/><text class="pace-trend-axis-label" x="0" y="${(y(value) + 4).toFixed(1)}">${formatPaceSeconds(value)}</text></g>`).join('');
   const averageY = y(average).toFixed(1);
@@ -1891,7 +1908,7 @@ function renderCoachDecisionWorkspace(plan = appData.plan || []) {
         </div>
         <span class="coach-decision-status">以正式課表為準</span>
       </div>
-      <div class="coach-decision-next"><span>下一堂</span><div><b>${reviewEscape(nextLabel)}</b><p>${reviewEscape(decision.next.resolved.rationale || '這堂課照正式課表執行。')}</p></div></div>
+      <div class="coach-decision-next"><span>${reviewEscape(decision.focusLabel)}</span><div><b>${reviewEscape(nextLabel)}</b><p>${reviewEscape(decision.next.resolved.rationale || '這堂課照正式課表執行。')}</p></div></div>
     </div>
     <div class="training-status-actions coach-decision-actions"><button class="btn btn-primary" onclick="showWeekPlanFromStatus()">查看${upcomingCoachPrescription ? `第 ${displayWeek?.weekNum || currentWeek + 1} 週` : '本週'}正式課表</button><span>訓練安排只以這份正式課表為準。</span></div>
     <details class="coach-decision-evidence"><summary>查看 Garmin 實跑判讀與決策依據</summary>${renderGarminDecisionSummary()}</details>
@@ -3017,7 +3034,7 @@ function weekStripTone(day) {
 function renderWeekStripDay(day, selected) {
   const date = day.dateStr || '';
   const isRest = day.type === 'rest';
-  const garminRun = typeof getGarminRunForDate === 'function' ? getGarminRunForDate(date) : null;
+  const garminRun = typeof getGarminRunForDate === 'function' ? getGarminRunForDate(date, [], isRest) : null;
   const done = day.status === 'done' || activityCompletesDay(day, garminRun && { ...garminRun, actualKm: garminRun.km, source: 'garmin' });
   const tone = weekStripTone(day);
   const title = isRest
@@ -3026,7 +3043,7 @@ function renderWeekStripDay(day, selected) {
   const km = !isRest && Number(day.km) ? `${Number(day.km)} km` : '';
   const statusText = [date === todayStr() ? '今天' : '', done && !isRest ? '已完成' : garminRun ? '有實跑' : '',
     day.status === 'missed' ? '已跳過' : '', day.releaseStatus === 'pending' ? '待放行' : ''].filter(Boolean);
-  const dayLabel = [date, isRest ? '休息' : trainingTypeLabel(day.type, day.focus), km, ...statusText].filter(Boolean).join('，');
+  const dayLabel = [date, isRest ? '休息' : trainingTypeLabel(day.type, day.focus, day.dateStr), km, ...statusText].filter(Boolean).join('，');
   const flags = [
     date === todayStr() ? '<span class="week-strip-flag is-today">今天</span>' : '',
     done && !isRest ? '<span class="week-strip-flag is-done">✓ 完成</span>' : '',
@@ -3035,7 +3052,7 @@ function renderWeekStripDay(day, selected) {
   ].join('');
   return `<button type="button" class="week-strip-day tone-${tone}${selected ? ' is-selected' : ''}" data-week-day="${reviewEscape(date)}" aria-label="${reviewEscape(dayLabel)}" aria-pressed="${selected ? 'true' : 'false'}" aria-controls="week-day-panel-${reviewEscape(date)}" onclick="selectWeekDay(this.dataset.weekDay)">
     <span class="week-strip-date"><small><span class="week-strip-dow-prefix">週</span>${String(DOW_NAMES[day.dow] || '').slice(-1)}</small><b>${Number(date.slice(8, 10)) || ''}</b></span>
-    <span class="week-strip-type">${isRest ? '休息' : reviewEscape(trainingTypeLabel(day.type, day.focus))}</span>
+    <span class="week-strip-type">${isRest ? '休息' : reviewEscape(trainingTypeLabel(day.type, day.focus, day.dateStr))}</span>
     <span class="week-strip-title">${reviewEscape(title)}</span>
     ${km ? `<span class="week-strip-km">${km}${day.hrTarget ? `<small>${reviewEscape(String(day.hrTarget).replace(/（.*$/, ''))}</small>` : ''}</span>` : ''}
     ${flags ? `<span class="week-strip-flags">${flags}</span>` : ''}
@@ -3421,9 +3438,15 @@ function getGarminRunsForDate(dateStr) {
   return garminActivityRecords().filter((run) => run.date === dateStr);
 }
 
-function getGarminRunForDate(dateStr, excludedActivityIds = []) {
+function getGarminRunForDate(dateStr, excludedActivityIds = [], actualDateOnly = false) {
   const excluded = new Set(excludedActivityIds.map(String));
-  return getGarminRunsForDate(dateStr).find((run) => !excluded.has(String(run.activityId))) || null;
+  const runs = garminActivityRecords().filter((run) => !excluded.has(String(run.activityId)));
+  const assignedDate = (run) => {
+    const assignment = appData.activityAssignments?.[String(run.activityId)];
+    return assignment?.mode === 'makeup' ? assignment.targetDate : run.date;
+  };
+  return runs.find((run) => run.date === dateStr && (actualDateOnly || assignedDate(run) === dateStr))
+    || (!actualDateOnly && runs.find((run) => assignedDate(run) === dateStr)) || null;
 }
 
 function getGarminRunForExtraSession(session) {
@@ -3442,9 +3465,13 @@ function renderCourseSyncNotice(date) {
 
 function renderGarminRunResult(run, extra = false, course = null) {
   if (!run) return '';
-  const label = extra ? 'Garmin 額外跑步' : 'Garmin 已同步';
+  const assignment = appData.activityAssignments?.[String(run.activityId)];
+  const moved = assignment?.mode === 'makeup' && assignment.targetDate !== run.date;
+  const label = extra && !moved ? 'Garmin 額外跑步' : 'Garmin 已同步';
   const recognized = course && activityCompletesDay(course, { ...run, actualKm: run.km, source: 'garmin' });
-  const detail = extra ? '已納入本週跑量' : !course || recognized ? '已比對課表' : '本次實跑未達課程認列條件';
+  const detail = extra && moved ? `已對應 ${reviewEscape(assignment.targetDate)} 課程`
+    : extra ? '已納入本週跑量' : moved && recognized ? `由 ${reviewEscape(run.date)} 實跑認列`
+    : !course || recognized ? '已比對課表' : '本次實跑未達課程認列條件';
   return `<div class="garmin-run-result ${extra ? 'extra' : ''}">
     <div class="garmin-run-label"><span>⌚ ${label}</span><small>${detail}</small></div>
     <div class="garmin-run-stats">
@@ -3681,7 +3708,7 @@ function garminEventTitle(day) {
 function garminManualBuilderText(day) {
   const steps = garminManualBuilderSteps(day);
   return [
-    `Runner Garmin 同步｜${day.dateStr}｜${trainingTypeLabel(day.type, day.focus)}`,
+    `Runner Garmin 同步｜${day.dateStr}｜${trainingTypeLabel(day.type, day.focus, day.dateStr)}`,
     `課名：${trainingTaskTitle(day)}`,
     '',
     ...steps.flatMap((step) => [
@@ -4266,6 +4293,8 @@ function dayStepMinutes(step, day) {
 }
 
 function renderDayDetailProfile(steps, day, tone) {
+  // 賽日包混有補給間隔、抵達時間等非跑步時長，畫成強度結構會誤導。
+  if (day?.type === 'race') return '';
   const parts = (steps || []).map((step) => ({ label: dayStepLabel(step), dose: String(step.dose || ''), minutes: dayStepMinutes(step, day) }))
     .filter((part) => part.minutes > 0);
   if (parts.length < 2) return '';
@@ -4291,7 +4320,7 @@ function dayHeadline(day) {
 
 function renderDayDetail(day, rationale = '', source = 'baseline', nextCourse = null) {
   const extraSessions = day.extraSessions || [];
-  const garminRun = getGarminRunForDate(day.dateStr, extraSessions.map((session) => session.garminActivityId).filter(Boolean));
+  const garminRun = getGarminRunForDate(day.dateStr, extraSessions.map((session) => session.garminActivityId).filter(Boolean), day.type === 'rest');
   const isTodayCard = day.dateStr === todayStr();
   const dateLabel = `${DOW_NAMES[day.dow]} ${Number(day.dateStr?.slice(5, 7))}/${Number(day.dateStr?.slice(8, 10))}${isTodayCard ? ' · 今天' : ''}`;
   const tone = weekStripTone(day);
@@ -4322,12 +4351,17 @@ function renderDayDetail(day, rationale = '', source = 'baseline', nextCourse = 
   const taskIntent = taskText.split(/\s*[｜|]\s*/).slice(1).join('｜');
   const headline = dayHeadline(day);
   const subline = taskIntent;
-  const totalMinutes = steps.reduce((sum, step) => sum + dayStepMinutes(step, day), 0);
+  // 賽日包的 steps 混有補給間隔、抵達時間等非跑步時長，加總會得出離譜的「預估時間」；
+  // 賽事改顯示教練目標配速，沒有就不顯示。
+  const isRaceDay = day.type === 'race';
+  const racePaceTarget = isRaceDay ? coachRaceDirective(day.dateStr)?.paceTarget : '';
+  const totalMinutes = isRaceDay ? 0 : steps.reduce((sum, step) => sum + dayStepMinutes(step, day), 0);
   const hrCap = String(day.hrTarget || '').match(/[≤<]\s*(\d{2,3})/)?.[1];
   const stats = [
     Number(day.km) ? ['距離', Number(day.km), 'km'] : null,
     hrCap ? ['心率上限', hrCap, 'bpm'] : day.hrTarget ? ['心率', String(day.hrTarget).replace(/（.*$/, ''), ''] : null,
-    totalMinutes ? ['預估時間', totalMinutes, '分'] : day.pace ? ['配速', day.pace, ''] : null,
+    isRaceDay ? (racePaceTarget ? ['目標配速', racePaceTarget, '/km'] : null)
+      : totalMinutes ? ['預估時間', totalMinutes, '分'] : day.pace ? ['配速', day.pace, ''] : null,
   ].filter(Boolean);
   const statusClass = day.status === 'done' ? 'done-card' : day.status === 'missed' ? 'missed-card' : garminRun ? 'garmin-card' : '';
   const savedActivity = !garminRun && appData.log?.find((entry) => entry.date === day.dateStr && Number(entry.actualKm) > 0);
@@ -4348,7 +4382,7 @@ function renderDayDetail(day, rationale = '', source = 'baseline', nextCourse = 
     ${pending}
     <header class="dd-hero">
       <div class="dd-hero-text">
-        <div class="day-detail-meta"><span class="day-detail-type tone-${tone}">${reviewEscape(trainingTypeLabel(day.type, day.focus))}</span><span>${dateLabel}</span>${coachBadge ? `<span class="day-detail-source">${coachBadge.emoji} ${reviewEscape(coachBadge.label)}</span>` : ''}</div>
+        <div class="day-detail-meta"><span class="day-detail-type tone-${tone}">${reviewEscape(trainingTypeLabel(day.type, day.focus, day.dateStr))}</span><span>${dateLabel}</span>${coachBadge ? `<span class="day-detail-source">${coachBadge.emoji} ${reviewEscape(coachBadge.label)}</span>` : ''}</div>
         <h3 class="day-detail-title">${reviewEscape(headline)}</h3>
         ${subline ? `<p class="day-detail-sub">${reviewEscape(subline)}</p>` : ''}
       </div>
@@ -4382,7 +4416,7 @@ function renderDayCard(day, rationale = '', source = 'baseline') {
   const coachBadge = coachPlanBadge(day);
   const handwrittenCoachPlan = isHandwrittenCoachPlan(day);
   const badgeClass = coachBadge ? 'badge-coach' : { easy: 'badge-easy', tempo: 'badge-tempo', interval: 'badge-interval', long: 'badge-long', race: 'badge-long' }[day.type] || 'badge-rest';
-  const typeName = coachBadge ? `${coachBadge.label}｜${trainingTypeLabel(day.type, day.focus)}` : trainingTypeLabel(day.type, day.focus);
+  const typeName = coachBadge ? `${coachBadge.label}｜${trainingTypeLabel(day.type, day.focus, day.dateStr)}` : trainingTypeLabel(day.type, day.focus, day.dateStr);
   const taskText = trainingTaskTitle(day);
   const [taskTitle, taskIntent] = handwrittenCoachPlan ? taskText.split(/\s*[｜|]\s*/, 2) : [taskText, ''];
   const prescription = [
@@ -4421,7 +4455,7 @@ function removedWorkoutDetailDrawer(dateStr) {
   if (!body || !drawer || !backdrop) return;
   document.getElementById('workout-detail-drawer-title').textContent = title;
   body.innerHTML = `<div class="drawer-summary"><span>${DOW_NAMES[day.dow]} ${day.dateStr?.slice(5) || ''}</span><b>${workoutStatusLabel(day, garminRun)}</b></div>
-    <div class="drawer-metrics"><div><span>距離／時間</span><b>${day.km ? `${day.km} km` : day.duration || '依身體狀態'}</b></div><div><span>配速／心率</span><b>${[day.pace, day.hrTarget].filter(Boolean).join(' · ') || '舒適恢復'}</b></div><div><span>強度</span><b>${trainingTypeLabel(day.type, day.focus)}</b></div></div>
+    <div class="drawer-metrics"><div><span>距離／時間</span><b>${day.km ? `${day.km} km` : day.duration || '依身體狀態'}</b></div><div><span>配速／心率</span><b>${[day.pace, day.hrTarget].filter(Boolean).join(' · ') || '舒適恢復'}</b></div><div><span>強度</span><b>${trainingTypeLabel(day.type, day.focus, day.dateStr)}</b></div></div>
     ${dayWeatherLine(day)}
     <section class="drawer-section"><h3>課程內容</h3>${day.type === 'rest' ? renderSupportCards(day.supportBlocks) : renderStepCards(attachCourseGuides(day.steps, day.type))}</section>
     ${(day.injuryNote || day.recoveryProtection || day.heatNote || resolved.rationale) ? `<section class="drawer-section drawer-notes"><h3>執行提醒</h3>${resolved.rationale ? `<p>${reviewEscape(resolved.rationale)}</p>` : ''}${day.injuryNote ? `<p>🦶 ${reviewEscape(day.injuryNote)}</p>` : ''}${day.recoveryProtection ? `<p>🛡️ ${reviewEscape(day.recoveryProtection)}</p>` : ''}${day.heatNote ? `<p>☀️ ${reviewEscape(day.heatNote)}</p>` : ''}</section>` : ''}
@@ -4456,7 +4490,7 @@ function removedWeeklyWorkoutCard(day, rationale = '', source = 'baseline') {
     <div class="weekly-workout-title">${reviewEscape(title)}</div>
     <div class="weekly-workout-distance">${day.km ? `${day.km} km` : day.duration || '恢復日'}</div>
     <div class="weekly-workout-pace">${[day.pace, day.hrTarget].filter(Boolean).join(' · ') || '舒適恢復'}</div>
-    <div class="weekly-workout-footer"><span>${trainingTypeLabel(day.type, day.focus)}</span><b>${workoutStatusLabel(day, garminRun)}</b></div>
+    <div class="weekly-workout-footer"><span>${trainingTypeLabel(day.type, day.focus, day.dateStr)}</span><b>${workoutStatusLabel(day, garminRun)}</b></div>
   </article>`;
 }
 

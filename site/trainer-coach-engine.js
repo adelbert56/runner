@@ -286,12 +286,14 @@ function coachPrescription(day, ctx, week) {
         workoutStructureConfidence: 'coach',
         coachPlan: true
       },
-      rationale: '賽事調整：保留以賽代訓身份，Garmin 步驟採正式教練賽事處方。',
+      rationale: typeof appData !== 'undefined' && day.dateStr === appData?.profile?.targetDate
+        ? '目標賽：依正式教練賽事處方執行，配速以本卡策略為準。'
+        : '賽事調整：保留以賽代訓身份，Garmin 步驟採正式教練賽事處方。',
       source: 'race-adjustment'
     };
   }
   const prescribedType = coachEntryTrainingType(entry);
-  const headline = coachPlanHeadline(entry.plan).replace(/((?:E\s*)?主課\s*(?:約)?\s*)\d+(?:\.\d+)?\s*(?:km|公里)/i, `$1${mainKm} km`);
+  const headline = coachPlanHeadline(entry.plan, prescribedType).replace(/((?:E\s*)?主課\s*(?:約)?\s*)\d+(?:\.\d+)?\s*(?:km|公里)/i, `$1${mainKm} km`);
   const mainInstruction = coachPlanMainInstruction(entry.plan).replace(/((?:E\s*)?主課\s*(?:約)?\s*)\d+(?:\.\d+)?\s*(?:km|公里)/i, `$1${mainKm} km`);
   const existingSteps = (day.steps || []).map((step) => step.title === '主課'
     ? { ...step, dose: '', detail: mainInstruction, isCoachMain: true }
@@ -426,13 +428,26 @@ function resolveWeeklyDecision(ctx = buildContext(), week = ctx.plan[currentWeek
   const rows = (week.days || [])
     .map((day) => { const resolved = resolveCourse(day, ctx, week); return { day: resolved.course, resolved }; })
     .filter(({ day }) => day.type !== 'rest');
-  const thisWeekNext = rows.find(({ day }) => day.dateStr >= ctx.today);
-  const nextWeek = !thisWeekNext && ctx.plan.slice(Number(week.weekNum || currentWeek)).find((candidate) => (candidate.days || [])
-    .some((day) => day.type !== 'rest' && day.dateStr >= ctx.today));
-  const nextWeekDay = nextWeek?.days?.find((day) => day.type !== 'rest' && day.dateStr >= ctx.today);
-  const next = thisWeekNext || (nextWeekDay
-    ? { day: nextWeekDay, resolved: resolveCourse(nextWeekDay, ctx, nextWeek) }
-    : rows.at(-1));
+  const isUpcoming = (day) => day.type !== 'rest' && day.dateStr >= ctx.today
+    && day.status !== 'done' && day.status !== 'missed'
+    && !ctx.completion?.makeupCredits?.has(day.dateStr)
+    && !activityCompletesDay(day, ctx.activityByDate?.get(day.dateStr));
+  const thisWeekNext = rows.find(({ day }) => isUpcoming(day));
+  let nextWeekCourse;
+  if (!thisWeekNext) {
+    for (const candidate of ctx.plan.slice(Number(week.weekNum || currentWeek))) {
+      for (const day of candidate.days || []) {
+        if (day.dateStr < ctx.today) continue;
+        const resolved = resolveCourse(day, ctx, candidate);
+        if (isUpcoming(resolved.course)) {
+          nextWeekCourse = { day: resolved.course, resolved };
+          break;
+        }
+      }
+      if (nextWeekCourse) break;
+    }
+  }
+  const next = thisWeekNext || nextWeekCourse || rows.at(-1);
   const sourceCounts = rows.reduce((counts, { resolved }) => ({
     ...counts,
     [resolved.source]: (counts[resolved.source] || 0) + 1
@@ -442,7 +457,7 @@ function resolveWeeklyDecision(ctx = buildContext(), week = ctx.plan[currentWeek
     rows,
     sourceCounts,
     next,
-    focusLabel: thisWeekNext ? '下一堂' : nextWeekDay ? '下週第一堂' : '本週最後一堂',
+    focusLabel: thisWeekNext ? '下一堂' : nextWeekCourse ? '下週第一堂' : '本週最後一堂',
     coachNote: coachReviewForWeek(week)?.coachNote || '',
     planningNote: week.planningNote || ''
   };

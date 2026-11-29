@@ -281,7 +281,7 @@ function confirmedRaceDistanceKm(dateStr) {
   // 已定稿週報記錄的是跑者實際參賽組別，公開賽事列表則包含所有組別。
   const reviews = [coachReviewData?.nextWeek, ...(coachReviewData?.confirmedWeeks || [])];
   const entry = reviews.flatMap((review) => review?.menu || []).find((item) =>
-    item.date === dateStr && /路跑|賽事|比賽/.test(String(item.plan || '')));
+    item.date === dateStr && /路跑|賽事|比賽|馬拉松|半馬/.test(String(item.plan || '')));
   const main = entry?.steps?.find((step) => step.kind === 'main' && step.end?.type === 'distance');
   const km = Number(main?.end?.value) / 1000 || Number(entry?.totalKm) || 0;
   return km > 0 && km <= 110 ? km : 0;
@@ -518,7 +518,9 @@ function applyRegisteredSundayRaceReplacements(races) {
       raceDay.raceDistanceStatus = raceDay.raceDistanceKm > 0 ? 'confirmed' : 'unconfirmed';
       raceDay.focus = 'race';
       const directive = coachRaceDirective(dateStr);
-      raceDay.task = `${raceName}｜以賽代訓${directive?.role ? `｜${directive.role}` : ''}`;
+      // 主目標賽不是「以賽代訓」：跑者會照這張卡執行全程，標籤要說清楚。
+      const raceLabel = dateStr === appData.profile?.targetDate ? '目標賽' : '以賽代訓';
+      raceDay.task = `${raceName}｜${raceLabel}${directive?.role ? `｜${directive.role}` : ''}`;
       raceDay.pace = directive?.deferCalibration
         ? '受控階段檢測：不以半馬目標反推 10K 配速；賽後綜合近期實跑與恢復再決定後續處方'
         : readableRaceInstruction(directive?.summary, '本場以穩定完成與資料蒐集為主，不預設目標配速。');
@@ -549,6 +551,9 @@ function applyRegisteredSundayRaceReplacements(races) {
       raceDay.steps = freshSteps;
       raceDay.pace = freshPace;
       raceDay.hrTarget = '';
+      const freshTask = `${raceName}｜${dateStr === appData.profile?.targetDate ? '目標賽' : '以賽代訓'}${freshDirective?.role ? `｜${freshDirective.role}` : ''}`;
+      if (raceDay.task !== freshTask) changed = true;
+      raceDay.task = freshTask;
     }
 
     if (preRaceDay && preRaceDay.type === 'long' && preRaceDay.raceReplacement !== 'pre-race') {

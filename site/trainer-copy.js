@@ -3,7 +3,9 @@
 // Extracted from trainer.js (2026-07-19 refactor). Classic script; all
 // top-level functions stay global. Loaded before trainer.js so init() can call them.
 
-function trainingTypeLabel(type, focus = '') {
+// dateStr 選填：主目標賽當天不是「以賽代訓」，標成目標賽。
+function trainingTypeLabel(type, focus = '', dateStr = '') {
+  if (type === 'race' && dateStr && typeof appData !== 'undefined' && dateStr === appData?.profile?.targetDate) return '目標賽';
   return type === 'easy' && focus === 'recovery'
     ? TRAINING_TYPE_LABELS.recovery
     : TRAINING_TYPE_LABELS[type] || '訓練';
@@ -164,6 +166,7 @@ function coachPlanTrainingType(planText) {
   // 安全提醒會寫「非間歇／不排間歇」；分類前先移除否定詞，否則只要看見
   // 「間歇」兩字就會把 E 跑＋輕快步誤標成真正的 interval 課。
   const text = String(planText || '').trim()
+    .replace(/(?:^|[。；;\n])\s*(?:目的|重點)\s*[：:][^。；;\n]*/g, '')
     .replace(/(?:不(?:是|做|排|安排)?|非)\s*(?:(?:ST|坡跑|節奏(?:跑)?|間歇(?:跑)?|閾值(?:跑)?|快段|品質課)\s*(?:、|或|與|及|和|／|\/|，|,)\s*)*(?:ST|坡跑|節奏(?:跑)?|間歇(?:跑)?|閾值(?:跑)?|快段|品質課)/gi, '')
     .replace(/非間歇/g, '')
     .replace(/不(?:是|做|排|安排)?間歇/g, '');
@@ -174,13 +177,13 @@ function coachPlanTrainingType(planText) {
 }
 
 // 教練筆記完整處方只留在主課；卡片開頭只呈現方向與目的，避免重複。
-function coachPlanHeadline(planText) {
+function coachPlanHeadline(planText, courseType) {
   const text = String(planText || '').trim();
   if (!text) return '依主課完成今天訓練';
 
   const purposeMatch = text.match(/(?:目的|重點)\s*[：:]\s*([^。；;]+)/);
   const purpose = purposeMatch?.[1]?.trim();
-  const direction = TRAINING_TYPE_LABELS[coachPlanTrainingType(text)] || '今日訓練';
+  const direction = TRAINING_TYPE_LABELS[courseType || coachPlanTrainingType(text)] || '今日訓練';
   return purpose ? `${direction}｜${purpose}` : direction;
 }
 
