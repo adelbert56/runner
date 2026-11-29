@@ -124,6 +124,34 @@ assertEqual(coachPrescription({ dateStr: '2026-10-03', dow: 6, type: 'long', km:
 assertEqual(coachPrescription({ dateStr: '2026-10-04', dow: 0, type: 'race', raceReplacement: 'race' }, {}, {}).course.type, 'race', 'a rest-date constraint never cancels a registered race');
 racePrescriptionSandbox.coachReviewForWeek = () => null;
 
+const recoveryMenu = {
+  scheduledDow: 4, totalKm: 6,
+  plan: '跑步總量 6 km：E 跑 6 km（HR ≤150）。目的：HRV 近兩天失衡，本週撤除節奏感，只保留 E 跑。',
+  steps: [{ kind: 'main', title: 'E 跑' }],
+};
+const originalCoachMenu = racePrescriptionSandbox.coachDaysForWeek;
+racePrescriptionSandbox.coachDaysForWeek = () => [recoveryMenu];
+const recoveryCourse = coachPrescription({ dateStr: '2026-11-26', dow: 4, type: 'tempo', km: 6 }, {}, {})?.course;
+assertEqual(recoveryCourse?.type, 'easy', 'the formal recovery main step sets the course to easy');
+assertEqual(recoveryCourse?.task.split('｜')[0], '輕鬆跑', 'the coach headline uses the resolved course type instead of the stated purpose');
+assertEqual(coachPlanTrainingType(recoveryMenu.plan), 'easy', 'legacy text-only course classification ignores the stated purpose');
+racePrescriptionSandbox.coachDaysForWeek = originalCoachMenu;
+
+const decisionSandbox = {
+  currentWeek: 1, coachReviewForWeek: () => null,
+  resolveCourse: (day) => ({ course: day, source: 'coach-prescription' }),
+  activityCompletesDay: (day, activity) => Number(activity?.actualKm) >= day.km * 0.6,
+};
+vm.createContext(decisionSandbox);
+vm.runInContext(extractFunction(trainerCoachEngineJs, 'resolveWeeklyDecision'), decisionSandbox);
+const recoveryDay = { ...recoveryCourse, dateStr: '2026-11-26', status: 'planned', km: 6 };
+const saturdayLongRun = { dateStr: '2026-11-28', status: 'planned', type: 'long', km: 11 };
+const decisionWeek = { weekNum: 1, days: [recoveryDay, saturdayLongRun] };
+const decisionContext = { today: recoveryDay.dateStr, plan: [decisionWeek], activityByDate: new Map() };
+assertEqual(decisionSandbox.resolveWeeklyDecision(decisionContext, decisionWeek).next?.day.dateStr, recoveryDay.dateStr, 'today remains next until its formal course is completed');
+decisionContext.activityByDate.set(recoveryDay.dateStr, { actualKm: 8.01, source: 'garmin' });
+assertEqual(decisionSandbox.resolveWeeklyDecision(decisionContext, decisionWeek).next?.day.dateStr, saturdayLongRun.dateStr, 'the completed Garmin easy run is no longer the next course');
+
 // W16 must keep the dated coach recovery plan even if an older browser plan
 // still contains generic post-race replacement cards.
 const w16Menu = [

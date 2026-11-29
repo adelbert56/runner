@@ -60,9 +60,10 @@ function openExtraSessionGarminAssignment(dateStr, sessionId) {
 function openActivityAssignment(activityId) {
   const run = garminActivityRecords().find((item) => String(item.activityId) === String(activityId));
   if (!run) return;
-  const planDays = (appData.plan || []).flatMap((week) => week.days || []).filter((day) => day.type !== 'rest' && day.dateStr <= run.date && day.dateStr >= addDaysToDateStr(run.date, -7));
+  const latestDate = [todayStr(), addDaysToDateStr(run.date, 3)].sort()[0];
+  const planDays = (appData.plan || []).flatMap((week) => week.days || []).filter((day) => day.type !== 'rest' && day.dateStr <= latestDate && day.dateStr >= addDaysToDateStr(run.date, -7));
   const current = activityAssignmentFor(run);
-  const options = planDays.map((day) => `<option value="${day.dateStr}" ${day.dateStr === current.targetDate ? 'selected' : ''}>${day.dateStr} · ${trainingTypeLabel(day.type, day.focus)} · ${reviewEscape(trainingTaskTitle(day))}</option>`).join('');
+  const options = planDays.map((day) => `<option value="${day.dateStr}" ${day.dateStr === current.targetDate ? 'selected' : ''}>${day.dateStr} · ${trainingTypeLabel(day.type, day.focus, day.dateStr)} · ${reviewEscape(trainingTaskTitle(day))}</option>`).join('');
   showModal('修正這趟跑步的課程對應', `<p class="field-help" style="margin-top:0">系統預設會自動對應同日課程，或在休息日跑步時尋找 3 天內可安全認列的補跑；只有判斷不符合實際情況時才需要改。</p><div class="form-group"><label class="form-label" for="m-activity-assignment">對應的正式課程</label><select id="m-activity-assignment" class="form-input">${options}</select></div>`, [
     { label: '儲存對應', primary: true, action: () => { setActivityAssignment(run.activityId, document.getElementById('m-activity-assignment')?.value, document.getElementById('m-activity-assignment')?.value === run.date ? 'same-day' : 'makeup'); closeModal(); } },
     { label: '標示為額外跑', action: () => { appData.activityAssignments = normalizeActivityAssignments(appData.activityAssignments); appData.activityAssignments[String(run.activityId)] = { targetDate: run.date, mode: 'extra', source: 'runner', updatedAt: new Date().toISOString() }; saveData(appData); closeModal(); refreshCoachReviewPanels(); } },
