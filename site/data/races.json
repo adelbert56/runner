@@ -1907,14 +1907,14 @@
     ],
     "weather_forecast": {
       "forecast_for": "2026-12-05",
-      "updated_at": "2026-11-28T04:46:33.706Z",
+      "updated_at": "2026-11-29T03:49:01.714Z",
       "source": "Open-Meteo",
       "scope": "county",
       "location_label": "南投縣",
-      "summary": "南投縣縣市預報，有霧，13-29°C，降雨機率 0%，最大風速 8 km/h",
+      "summary": "南投縣縣市預報，有霧，13-28°C，降雨機率 0%，最大風速 8 km/h",
       "weather_code": 45,
-      "temperature_min_c": 12.5,
-      "temperature_max_c": 29.3,
+      "temperature_min_c": 12.7,
+      "temperature_max_c": 27.8,
       "precipitation_probability_max": 0,
       "wind_speed_max_kmh": 8.3
     }
@@ -1961,16 +1961,16 @@
     "scraped_at": "2026-11-26T15:33:54.937809+00:00",
     "weather_forecast": {
       "forecast_for": "2026-12-05",
-      "updated_at": "2026-11-28T04:46:33.725Z",
+      "updated_at": "2026-11-29T03:49:01.750Z",
       "source": "Open-Meteo",
       "scope": "county",
       "location_label": "臺中市",
-      "summary": "臺中市縣市預報，多雲，19-31°C，降雨機率 0%，最大風速 6 km/h",
-      "weather_code": 3,
-      "temperature_min_c": 18.7,
-      "temperature_max_c": 30.6,
+      "summary": "臺中市縣市預報，多雲，19-30°C，降雨機率 0%，最大風速 4 km/h",
+      "weather_code": 2,
+      "temperature_min_c": 19.3,
+      "temperature_max_c": 30,
       "precipitation_probability_max": 0,
-      "wind_speed_max_kmh": 6.1
+      "wind_speed_max_kmh": 4.1
     }
   },
   {
@@ -2016,7 +2016,20 @@
     "first_seen_at": "2026-05-16",
     "co_organizer": "晨禎營造、好事文創行銷股份有限公司、sNug給足呵護",
     "cancellation_notice": "",
-    "cancellation_notice_url": ""
+    "cancellation_notice_url": "",
+    "weather_forecast": {
+      "forecast_for": "2026-12-06",
+      "updated_at": "2026-11-29T03:49:01.785Z",
+      "source": "Open-Meteo",
+      "scope": "county",
+      "location_label": "臺中市",
+      "summary": "臺中市縣市預報，毛毛雨，21-32°C，降雨機率 20%，最大風速 7 km/h",
+      "weather_code": 51,
+      "temperature_min_c": 20.8,
+      "temperature_max_c": 32.1,
+      "precipitation_probability_max": 20,
+      "wind_speed_max_kmh": 7
+    }
   },
   {
     "race_id": "1b12335a-cf11-4ca1-92c7-6e04f4258cd8",
