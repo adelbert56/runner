@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T02:52:44.204Z",
+  "generated_at": "2026-11-30T04:21:49.717Z",
   "items": [
     {
       "id": "news-kenlu-net-2026-10-nike-caitlin-1-review",
@@ -662,26 +662,6 @@
       ]
     },
     {
-      "id": "news-www-don1don-com-archives-243467-e5-be-9e-e6-9d-be-e9-b6-b4-e8-b7-91-e4-b8-8a-e5-",
-      "type": "news",
-      "title": "從松鶴跑上八仙山 2027 TNF100 探索谷關之美",
-      "date": "2026-11-24",
-      "date_source": "first_seen",
-      "article_date": "",
-      "first_seen_at": "2026-11-24",
-      "source": "動一動",
-      "category": "跑步新聞",
-      "summary": "從大甲溪畔的泰雅部落出發，循著昔日的保線路與林道進山頭。2027 年 4 月 24 日至 25 日， TNF100 在臺中和平運動公園登場，從每人 4.1 公里的三人接力，到累計爬升 3,740 公尺的 60公里挑戰，追求競速的越野跑者、有意挑戰自我的越野玩家可。",
-      "url": "https://www.don1don.com/archives/243467/%e5%be%9e%e6%9d%be%e9%b6%b4%e8%b7%91%e4%b8%8a%e5%85%ab%e4%bb%99%e5%b1%b1-2027-tnf100-%e6%8e%a2%e7%b4%a2%e8%b0%b7%e9%97%9c%e4%b9%8b%e7%be%8e",
-      "score": 6,
-      "source_origin": "candidate",
-      "published_at": "2026-11-30",
-      "publish_status": "published",
-      "source_aliases": [
-        "動一動"
-      ]
-    },
-    {
       "id": "news-www-don1don-com-archives-243088-str-runcare-e8-b7-91-e8-80-85-e5-82-b7-e7-97-9b-",
       "type": "news",
       "title": "STR RunCare 跑者傷痛 AI 上線｜逾 6 成跑者同一部位反覆出狀況，30 題幫你判斷該找誰",
@@ -819,26 +799,6 @@
       "publish_status": "published",
       "source_aliases": [
         "IR SPORTS"
-      ]
-    },
-    {
-      "id": "news-www-womenshealthmag-com-tw-fitness-work-outs-a74516596-tennis-health-benefits-lo",
-      "type": "news",
-      "title": "不是深蹲、不是慢跑，研究證實「這運動」延長壽命近10年：保護心臟、強化肌肉，連大腦都變年輕",
-      "date": "2026-11-24",
-      "date_source": "source",
-      "article_date": "2026-11-24",
-      "first_seen_at": "2026-11-25",
-      "source": "Women's Health Taiwan",
-      "category": "跑步新聞",
-      "summary": "從保護心臟、強化肌肉到提升大腦認知能力，盤點5大健康益處。",
-      "url": "https://www.womenshealthmag.com/tw/fitness/work-outs/a74516596/tennis-health-benefits-longevity/",
-      "score": 4,
-      "source_origin": "candidate",
-      "published_at": "2026-11-30",
-      "publish_status": "published",
-      "source_aliases": [
-        "Women's Health Taiwan"
       ]
     },
     {
@@ -1042,6 +1002,40 @@
       ]
     },
     {
+      "id": "news-kenlu-net-2026-11-nike-caitlin-1-cave-stone-ep-release-info",
+      "type": "news",
+      "title": "上市速報 / 大地色象徵冷靜與沉著 Nike Caitlin 1 ‘Cave Stone’ EP 臺灣販售資訊整理",
+      "date": "2026-11-04",
+      "date_source": "first_seen",
+      "article_date": "",
+      "first_seen_at": "2026-11-04",
+      "source": "KENLU",
+      "category": "跑鞋裝備",
+      "summary": "Nike Caitlin 1 ‘Cave Stone’ EP 臺灣 11 月 3 日起發售，為大家整理已經公布販售資訊的店點，實際販售方式機制與地點異動請以店家公告為準，更多鞋款販售消息也可參考站內的上市速報。",
+      "url": "https://kenlu.net/2026/11/nike-caitlin-1-cave-stone-ep-release-info/",
+      "score": 22,
+      "source_origin": "archive",
+      "published_at": "2026-11-30",
+      "publish_status": "published"
+    },
+    {
+      "id": "news-kenlu-net-2026-09-adidas-adizero-dropset-seires-official-news",
+      "type": "news",
+      "title": "官分新聞 / 突破跑鞋與訓練鞋界線！adidas ADIZERO DROPSET 系列強勢登場！",
+      "date": "2026-09-05",
+      "date_source": "first_seen",
+      "article_date": "",
+      "first_seen_at": "2026-09-05",
+      "source": "KENLU",
+      "category": "跑鞋裝備",
+      "summary": "Hybrid Training（混合訓練）迅速崛起，並發展至熱門的 Hybrid Racing（混合競賽）等競技項目。",
+      "url": "https://kenlu.net/2026/09/adidas-adizero-dropset-seires-official-news/",
+      "score": 22,
+      "source_origin": "archive",
+      "published_at": "2026-11-30",
+      "publish_status": "published"
+    },
+    {
       "id": "news-www-tomsguide-com-wellness-running-i-ran-40-miles-in-the-brooks-hyperion-max-4-h",
       "type": "news",
       "title": "I ran 40 miles in the Brooks Hyperion Max 4 — here’s why I think it misses the mark",
@@ -1196,7 +1190,10 @@
       "score": 23,
       "source_origin": "archive",
       "published_at": "2026-11-30",
-      "publish_status": "published"
+      "publish_status": "published",
+      "source_aliases": [
+        "Tom's Guide Running"
+      ]
     },
     {
       "id": "shoe-www-hk01-com-e8-b7-91-e6-ad-a5-60412868-e8-b7-91-e9-9e-8b-e6-8e-a8-e8-96-a6-adid",
@@ -1271,26 +1268,6 @@
       "summary": "這雙鞋目前以「跑鞋新品」定位收錄。先看用途、腳感、穩定、重量與價格，再決定是否放進跑鞋輪替。",
       "url": "https://kenlu.net/2026/11/asics-blast-tenka-pack-release-info/",
       "score": 25,
-      "source_origin": "candidate",
-      "published_at": "2026-11-30",
-      "publish_status": "published",
-      "source_aliases": [
-        "KENLU"
-      ]
-    },
-    {
-      "id": "shoe-kenlu-net-2026-11-mizuno-wave-rider-30-2-unboxing",
-      "type": "shoe",
-      "title": "勘履訪客 / 跑完不必換鞋，MIZUNO WAVE RIDER 30.2 是拿掉 Logo 的都會慢跑鞋",
-      "date": "2026-11-19",
-      "date_source": "first_seen",
-      "article_date": "",
-      "first_seen_at": "2026-11-19",
-      "source": "KENLU",
-      "category": "日常訓練",
-      "summary": "這雙鞋目前以「日常訓練」定位收錄。適合輕鬆跑、恢復跑與日常累積里程，是多數跑者第一雙主力鞋的優先選項。",
-      "url": "https://kenlu.net/2026/11/mizuno-wave-rider-30-2-unboxing/",
-      "score": 23,
       "source_origin": "candidate",
       "published_at": "2026-11-30",
       "publish_status": "published",
@@ -2248,6 +2225,26 @@
       "summary": "這雙鞋目前以「日常訓練」定位收錄。適合輕鬆跑、恢復跑與日常累積里程，是多數跑者第一雙主力鞋的優先選項。",
       "url": "https://www.tomsguide.com/wellness/running/i-ran-40-miles-in-the-saucony-triumph-24-and-its-a-return-to-form-for-the-popular-cushioned-running-shoe",
       "score": 20,
+      "source_origin": "candidate",
+      "published_at": "2026-11-30",
+      "publish_status": "published",
+      "source_aliases": [
+        "Tom's Guide Running"
+      ]
+    },
+    {
+      "id": "shoe-www-tomsguide-com-best-picks-best-running-shoes",
+      "type": "shoe",
+      "title": "The best running shoes in 2026 — our top picks, tested by 3 runners",
+      "date": "2026-11-20",
+      "date_source": "source",
+      "article_date": "2026-11-20",
+      "first_seen_at": "2026-07-02",
+      "source": "Tom's Guide Running",
+      "category": "跑鞋新品",
+      "summary": "這雙鞋目前以「跑鞋新品」定位收錄。先看用途、腳感、穩定、重量與價格，再決定是否放進跑鞋輪替。",
+      "url": "https://www.tomsguide.com/best-picks/best-running-shoes#section-best-value-running-shoe",
+      "score": 29,
       "source_origin": "candidate",
       "published_at": "2026-11-30",
       "publish_status": "published",
