@@ -1,8 +1,8 @@
 {
-  "scrape_date": "2026-11-26 15:32",
+  "scrape_date": "2026-12-01 11:57",
   "added": 0,
   "updated": 0,
-  "total": 78,
+  "total": 77,
   "sources": [
     "運動筆記",
     "中華民國路跑協會",
@@ -13,7 +13,6 @@
   "has_errors": false,
   "enrichment_errors": [],
   "enrichment_blocked": [
-    "國立臺灣體育運動大學第34屆駱駝盃路跑賽||2026-11-21: bao-ming: parse failed (bot_gate: bao-ming returned a security challenge page)",
     "2026 Miaoli Fun Young！跑酷越野障礙賽||2026-12-19: bao-ming: parse failed (bot_gate: bao-ming returned a security challenge page)",
     "2027 第九屆龍虎鳳越野||2027-01-09: bao-ming: parse failed (bot_gate: bao-ming returned a security challenge page)",
     "2027 浪漫台三~戀戀大湖草莓文化嘉年華馬拉松||2027-02-27: bao-ming: parse failed (bot_gate: bao-ming returned a security challenge page)",
