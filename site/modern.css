@@ -274,9 +274,47 @@
   background: var(--soft);
 }
 
-/* 已報名、一週內比賽：左側綠色細條標示 */
-.race-card.race-row.race-registered-soon {
-  box-shadow: inset 4px 0 0 var(--green), 0 1px 2px rgba(31, 42, 36, 0.06), 0 4px 12px rgba(31, 42, 36, 0.05);
+.race-tag.weather {
+  background: #e4f0f7;
+  color: #1f5a78;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 卡片狀態色：左側色條 + 底色 + 日期色，一眼分出狀態 */
+.race-card.race-row[class*="tone-"] {
+  --row-tone: var(--green);
+  --row-tint: transparent;
+  background: linear-gradient(90deg, var(--row-tint), var(--surface) 60%);
+  box-shadow: inset 5px 0 0 var(--row-tone), 0 1px 2px rgba(31, 42, 36, 0.06), 0 4px 12px rgba(31, 42, 36, 0.05);
+}
+
+.race-card.race-row[class*="tone-"] .race-row-date b {
+  color: var(--row-tone);
+}
+
+.race-card.race-row.tone-race-today {
+  --row-tone: var(--orange);
+  --row-tint: #fde8dc;
+}
+
+.race-card.race-row.tone-race-soon {
+  --row-tone: var(--green);
+  --row-tint: #d9ede2;
+}
+
+.race-card.race-row.tone-registered {
+  --row-tone: var(--green);
+  --row-tint: #f0f7f3;
+}
+
+.race-card.race-row.tone-closing {
+  --row-tone: #c98a00;
+  --row-tint: #fdf1cf;
+}
+
+.race-card.race-row.tone-favorite {
+  --row-tone: #c99400;
+  --row-tint: transparent;
 }
 
 .race-card.race-row.race-expired {

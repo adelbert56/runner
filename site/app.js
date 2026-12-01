@@ -1759,6 +1759,23 @@ function weatherSummaryForRace(race) {
   return firstText(forecast.summary, forecast.text);
 }
 
+// 收合列上直接看得到的精簡天氣，例：「多雲 21-33°C · 降雨 8%」
+function weatherChipForRace(race) {
+  if (!weatherSummaryForRace(race)) {
+    return "";
+  }
+  const forecast = race.weather_forecast;
+  const min = Number(forecast.temperature_min_c);
+  const max = Number(forecast.temperature_max_c);
+  const rain = Number(forecast.precipitation_probability_max);
+  const condition = String(forecast.summary || "").split("，")[1] || "";
+  const parts = [
+    [condition, Number.isFinite(min) && Number.isFinite(max) ? `${Math.round(min)}-${Math.round(max)}°C` : ""].filter(Boolean).join(" "),
+    Number.isFinite(rain) ? `降雨 ${Math.round(rain)}%` : "",
+  ].filter(Boolean);
+  return parts.length ? `天氣 ${parts.join(" · ")}` : "";
+}
+
 function buildCalendarDetails(race) {
   const registrationTarget = getRegistrationTarget(race);
   const distances = (race.distances || []).join(" / ");
@@ -2038,9 +2055,23 @@ function renderRaceCard(race) {
     !registered && !closingSoon && !cancelled ? [status, statusClass === "status-open" ? "ok" : statusClass === "status-soon" ? "warn" : ""] : null,
     datesNeedCheck ? ["日期待查證", "warn"] : null,
     disappeared ? ["來源已下架", "warn"] : null,
+    !expired && weatherChipForRace(race) ? [weatherChipForRace(race), "weather"] : null,
   ].filter(Boolean);
+  const rowTone = cancelled || expired
+    ? ""
+    : registeredRaceToday
+      ? "tone-race-today"
+      : registeredRaceSoon
+        ? "tone-race-soon"
+        : registered
+          ? "tone-registered"
+          : closingSoon
+            ? "tone-closing"
+            : favorite
+              ? "tone-favorite"
+              : "";
   return `
-    <article id="${escapeHtml(raceDomId(race))}" class="race-card race-row ${expired ? "race-expired" : ""} ${status === "已截止" ? "registration-closed" : ""} ${registeredRaceSoon ? "race-registered-soon" : ""} ${registeredRaceToday ? "race-registered-today" : ""}">
+    <article id="${escapeHtml(raceDomId(race))}" class="race-card race-row ${expired ? "race-expired" : ""} ${status === "已截止" ? "registration-closed" : ""} ${registeredRaceSoon ? "race-registered-soon" : ""} ${registeredRaceToday ? "race-registered-today" : ""} ${rowTone}">
       <div class="race-row-head">
         <div class="race-row-date" aria-label="${escapeHtml(date.full)}"><b>${escapeHtml(date.day)}</b><small>${escapeHtml(date.weekday)}</small></div>
         <div class="race-row-body">
