@@ -1907,16 +1907,16 @@
     ],
     "weather_forecast": {
       "forecast_for": "2026-12-05",
-      "updated_at": "2026-11-30T02:49:13.995Z",
+      "updated_at": "2026-12-01T02:47:34.645Z",
       "source": "Open-Meteo",
       "scope": "county",
       "location_label": "南投縣",
-      "summary": "南投縣縣市預報，有霧，13-29°C，降雨機率 0%，最大風速 7 km/h",
+      "summary": "南投縣縣市預報，有霧，12-27°C，降雨機率 0%，最大風速 7 km/h",
       "weather_code": 45,
-      "temperature_min_c": 13.2,
-      "temperature_max_c": 28.6,
+      "temperature_min_c": 12.4,
+      "temperature_max_c": 27.2,
       "precipitation_probability_max": 0,
-      "wind_speed_max_kmh": 6.5
+      "wind_speed_max_kmh": 6.9
     }
   },
   {
@@ -1961,16 +1961,16 @@
     "scraped_at": "2026-11-26T15:33:54.937809+00:00",
     "weather_forecast": {
       "forecast_for": "2026-12-05",
-      "updated_at": "2026-11-30T02:49:14.031Z",
+      "updated_at": "2026-12-01T02:47:34.694Z",
       "source": "Open-Meteo",
       "scope": "county",
       "location_label": "臺中市",
-      "summary": "臺中市縣市預報，多雲，20-31°C，降雨機率 0%，最大風速 8 km/h",
-      "weather_code": 1,
-      "temperature_min_c": 20,
-      "temperature_max_c": 30.7,
+      "summary": "臺中市縣市預報，多雲，20-29°C，降雨機率 0%，最大風速 8 km/h",
+      "weather_code": 2,
+      "temperature_min_c": 19.5,
+      "temperature_max_c": 29.2,
       "precipitation_probability_max": 0,
-      "wind_speed_max_kmh": 7.6
+      "wind_speed_max_kmh": 8.1
     }
   },
   {
@@ -2019,16 +2019,16 @@
     "cancellation_notice_url": "",
     "weather_forecast": {
       "forecast_for": "2026-12-06",
-      "updated_at": "2026-11-30T02:49:14.066Z",
+      "updated_at": "2026-12-01T02:47:34.744Z",
       "source": "Open-Meteo",
       "scope": "county",
       "location_label": "臺中市",
-      "summary": "臺中市縣市預報，毛毛雨，20-32°C，降雨機率 8%，最大風速 8 km/h",
-      "weather_code": 51,
-      "temperature_min_c": 20.3,
-      "temperature_max_c": 32.3,
+      "summary": "臺中市縣市預報，多雲，21-33°C，降雨機率 8%，最大風速 6 km/h",
+      "weather_code": 3,
+      "temperature_min_c": 20.6,
+      "temperature_max_c": 32.9,
       "precipitation_probability_max": 8,
-      "wind_speed_max_kmh": 7.9
+      "wind_speed_max_kmh": 6.4
     }
   },
   {
