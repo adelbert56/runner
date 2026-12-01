@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T17:25:01.676Z",
+  "generated_at": "2026-12-01T19:53:23.538Z",
   "basis_date": "2026-12-02",
   "races": {
     "total": 77,
@@ -33,11 +33,11 @@
     "newest_shoe_date": "2026-12-02",
     "newest_news_date": "2026-12-02",
     "published_count": 120,
-    "candidate_count": 134,
+    "candidate_count": 137,
     "editorial_count": 4,
     "candidate_by_category": {
-      "跑鞋新品": 55,
-      "跑步新聞": 57,
+      "跑鞋新品": 53,
+      "跑步新聞": 62,
       "訓練": 10,
       "入門知識": 10,
       "補給": 2
@@ -54,7 +54,7 @@
         "status": "需補強",
         "ok": false,
         "candidate_count": 0,
-        "consecutive_failures": 61,
+        "consecutive_failures": 62,
         "base_priority": 5,
         "effective_priority": 4,
         "error_kind": "http",
@@ -146,7 +146,7 @@
         "status": "需補強",
         "ok": false,
         "candidate_count": 0,
-        "consecutive_failures": 31,
+        "consecutive_failures": 32,
         "base_priority": 2,
         "effective_priority": 1,
         "error_kind": "unknown",
@@ -190,7 +190,7 @@
         "source_type": "跑鞋評測 / 裝備情報",
         "status": "穩定",
         "ok": true,
-        "candidate_count": 72,
+        "candidate_count": 77,
         "consecutive_failures": 0,
         "base_priority": 5,
         "effective_priority": 6,

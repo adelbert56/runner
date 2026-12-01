@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T17:25:01.120Z",
+  "generated_at": "2026-12-01T19:53:23.034Z",
   "items": [
     {
       "id": "news-kenlu-net-2026-10-nike-caitlin-1-review",
@@ -1142,6 +1142,26 @@
       ]
     },
     {
+      "id": "news-www-tomsguide-com-wellness-running-i-ran-35-miles-in-the-adidas-adizero-adios-pr",
+      "type": "news",
+      "title": "I ran 35 miles in the Adidas Adizero Adios Pro Evo 3 — is the record-breaking carbon super-shoe worth its $500 price?",
+      "date": "2026-10-02",
+      "date_source": "source",
+      "article_date": "2026-10-02",
+      "first_seen_at": "2026-10-03",
+      "source": "Tom's Guide Running",
+      "category": "跑步新聞",
+      "summary": "The Pro Evo 3 burns bright and short。",
+      "url": "https://www.tomsguide.com/wellness/running/i-ran-35-miles-in-the-adidas-adizero-adios-pro-evo-3-is-the-record-breaking-carbon-super-shoe-worth-its-usd500-price",
+      "score": 15,
+      "source_origin": "candidate",
+      "published_at": "2026-12-02",
+      "publish_status": "published",
+      "source_aliases": [
+        "Tom's Guide Running"
+      ]
+    },
+    {
       "id": "news-www-tomsguide-com-wellness-running-saucony-hurricane-26-review",
       "type": "news",
       "title": "I ran 35 miles in the Saucony Hurricane 26 — here's my reasons to buy (and skip)",
@@ -1174,26 +1194,6 @@
       "summary": "Some of Hoka&rsquo;s most popular shoes are on sale。",
       "url": "https://www.tomsguide.com/wellness/running/ive-tested-almost-every-hoka-running-shoe-and-4-of-the-best-are-reduced-right-now-including-the-clifton-10",
       "score": 30,
-      "source_origin": "archive",
-      "published_at": "2026-12-02",
-      "publish_status": "published",
-      "source_aliases": [
-        "Tom's Guide Running"
-      ]
-    },
-    {
-      "id": "news-www-tomsguide-com-wellness-running-first-look-at-the-nike-vaporfly-5-everything-",
-      "type": "news",
-      "title": "Nike Vaporfly 5 first look: 5 big upgrades coming to Nike’s iconic carbon racing shoe",
-      "date": "2026-11-16",
-      "date_source": "source",
-      "article_date": "2026-11-16",
-      "first_seen_at": "2026-11-17",
-      "source": "Tom's Guide Running",
-      "category": "跑鞋裝備",
-      "summary": "Nike announces major redesign to its most popular shoe。",
-      "url": "https://www.tomsguide.com/wellness/running/first-look-at-the-nike-vaporfly-5-everything-we-know-about-nikes-update-to-its-most-popular-carbon-racing-shoe",
-      "score": 23,
       "source_origin": "archive",
       "published_at": "2026-12-02",
       "publish_status": "published",
@@ -1559,6 +1559,26 @@
       "publish_status": "published",
       "source_aliases": [
         "Women's Health Taiwan"
+      ]
+    },
+    {
+      "id": "shoe-global-hk01-com-e8-b7-91-e6-ad-a5-60415945-e6-b8-a3-e9-a9-ac-e5-a4-87-e6-88-98-e",
+      "type": "shoe",
+      "title": "跑鞋推荐｜Tempo Run跑鞋三大准则 资深教练点评有碳板Vs无碳板",
+      "date": "2026-11-29",
+      "date_source": "first_seen",
+      "article_date": "",
+      "first_seen_at": "2026-11-29",
+      "source": "HK01 跑步",
+      "category": "競速",
+      "summary": "這雙鞋目前以「競速」定位收錄。適合放在比賽日、節奏跑與間歇課，週跑量還不穩時不要拿來天天穿。",
+      "url": "https://global.hk01.com/%E8%B7%91%E6%AD%A5/60415945/%E6%B8%A3%E9%A9%AC%E5%A4%87%E6%88%98%E8%B7%91%E9%9E%8B%E6%8E%A8%E8%8D%90-tempo-run%E9%80%89%E9%9E%8B%E4%B8%89%E5%A4%A7%E5%87%86%E5%88%99%E4%B8%8E%E6%95%99%E7%BB%83%E7%82%B9%E8%AF%84%E7%A2%B3%E6%9D%BF%E5%B7%AE%E5%BC%82",
+      "score": 15,
+      "source_origin": "candidate",
+      "published_at": "2026-12-02",
+      "publish_status": "published",
+      "source_aliases": [
+        "HK01 跑步"
       ]
     },
     {
@@ -2196,26 +2216,6 @@
       "publish_status": "published",
       "source_aliases": [
         "KENLU"
-      ]
-    },
-    {
-      "id": "shoe-www-runnersworld-com-gear-a74424951-on-cloudsurfer-3-review",
-      "type": "shoe",
-      "title": "On Cloudsurfer 3 Review: A Firm-Soft Daily Trainer for Long, Easy Miles",
-      "date": "2026-11-14",
-      "date_source": "first_seen",
-      "article_date": "",
-      "first_seen_at": "2026-11-14",
-      "source": "Runner's World",
-      "category": "跑鞋新品",
-      "summary": "這雙鞋目前以「跑鞋新品」定位收錄。先看用途、腳感、穩定、重量與價格，再決定是否放進跑鞋輪替。",
-      "url": "https://www.runnersworld.com/gear/a74424951/on-cloudsurfer-3-review/",
-      "score": 26,
-      "source_origin": "candidate",
-      "published_at": "2026-12-02",
-      "publish_status": "published",
-      "source_aliases": [
-        "Runner's World"
       ]
     },
     {

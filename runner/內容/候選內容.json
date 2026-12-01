@@ -25,7 +25,13 @@
     "suggested_for": "待判斷",
     "runner_takeaway": "待代理人摘要",
     "publish_status": "candidate",
-    "description": "編輯戶外實穿 Nike Caitlin 1 6 小時：Opticast 鞋面不用磨合，前掌 Air Zoom Turbo，鞋帶要收緊腳踝才穩，臺灣 EP 版定價 4,300 元。"
+    "description": "編輯戶外實穿 Nike Caitlin 1 6 小時：Opticast 鞋面不用磨合，前掌 Air Zoom Turbo，鞋帶要收緊腳踝才穩，臺灣 EP 版定價 4,300 元。",
+    "source_aliases": [
+      "KENLU"
+    ],
+    "first_seen_at": "2026-12-02",
+    "last_seen_at": "2026-12-02",
+    "seen_count": 2
   },
   {
     "checked_at": "2026-12-02",
@@ -316,20 +322,6 @@
     "checked_at": "2026-12-02",
     "source": "動一動",
     "source_type": "跑鞋新品 / 跑步專題",
-    "title": "ASICS GEL-NIMBUS 29 舒適穩定再進化 TAIPEI WAKE UP RUN 應援馬拉松賽季 邀請跑者暢跑城市",
-    "url": "https://www.don1don.com/archives/243510/asics-gel-nimbus-29-%e8%88%92%e9%81%a9%e7%a9%a9%e5%ae%9a%e5%86%8d%e9%80%b2%e5%8c%96-taipei-wake-up-run-%e6%87%89%e6%8f%b4%e9%a6%ac%e6%8b%89%e6%9d%be%e8%b3%bd%e5%ad%a3-%e9%82%80%e8%ab%8b%e8%b7%91",
-    "category": "跑鞋新品",
-    "score": 14,
-    "article_date": "",
-    "suggested_for": "待判斷",
-    "runner_takeaway": "待代理人摘要",
-    "publish_status": "candidate",
-    "description": "ASICS 將於 12 月 4 日（五）推出新一代旗艦緩震型跑鞋 GEL-NIMBUS 29 。鞋款採用全新 FF LUXE PLUS 泡棉搭配全新中底幾何結構，打造厚實柔軟腳感，即使長時間跑動，仍能感受到舒適穩定。鞋款外形設計則以「Soaring Clouds（漫步雲端）」為概念，融合日本古典畫作的線條美學，呼應 GEL-NIMBUS 系列一貫帶給跑者的舒適感受"
-  },
-  {
-    "checked_at": "2026-12-02",
-    "source": "動一動",
-    "source_type": "跑鞋新品 / 跑步專題",
     "title": "長距離跑者必備神鞋再進化 BROOKS「超級甘油」GLYCERIN MAX 3 全新上市",
     "url": "https://www.don1don.com/archives/243641/%e9%95%b7%e8%b7%9d%e9%9b%a2%e8%b7%91%e8%80%85%e5%bf%85%e5%82%99%e7%a5%9e%e9%9e%8b%e5%86%8d%e9%80%b2%e5%8c%96-brooks%e3%80%8c%e8%b6%85%e7%b4%9a%e7%94%98%e6%b2%b9%e3%80%8dglycerin-max-3-%e5%85%a8",
     "category": "跑步新聞",
@@ -344,7 +336,7 @@
     ],
     "first_seen_at": "2026-12-02",
     "last_seen_at": "2026-12-02",
-    "seen_count": 3
+    "seen_count": 4
   },
   {
     "checked_at": "2026-12-02",
@@ -914,7 +906,13 @@
     "suggested_for": "待判斷",
     "runner_takeaway": "待代理人摘要",
     "publish_status": "candidate",
-    "description": "跑步教練阿祥用三種課表實測 SKECHERS AERO ELITE：HYPER BURST PRO 中底配全掌碳板，男款單鞋約 165g，臺灣定價男款 8,990 元。"
+    "description": "跑步教練阿祥用三種課表實測 SKECHERS AERO ELITE：HYPER BURST PRO 中底配全掌碳板，男款單鞋約 165g，臺灣定價男款 8,990 元。",
+    "source_aliases": [
+      "KENLU"
+    ],
+    "first_seen_at": "2026-12-02",
+    "last_seen_at": "2026-12-02",
+    "seen_count": 2
   },
   {
     "checked_at": "2026-12-02",
@@ -928,7 +926,13 @@
     "suggested_for": "待判斷",
     "runner_takeaway": "待代理人摘要",
     "publish_status": "candidate",
-    "description": "中前鋒 Blake Chang 實測 UA Fox 3 ‘Arctic Fox’：緩震 9 分、包覆 8 分、閃電紋外底抓地 10 分，鞋身偏窄長，寬腳建議加大半號。"
+    "description": "中前鋒 Blake Chang 實測 UA Fox 3 ‘Arctic Fox’：緩震 9 分、包覆 8 分、閃電紋外底抓地 10 分，鞋身偏窄長，寬腳建議加大半號。",
+    "source_aliases": [
+      "KENLU"
+    ],
+    "first_seen_at": "2026-12-02",
+    "last_seen_at": "2026-12-02",
+    "seen_count": 2
   },
   {
     "checked_at": "2026-12-02",
@@ -956,7 +960,13 @@
     "suggested_for": "待判斷",
     "runner_takeaway": "待代理人摘要",
     "publish_status": "candidate",
-    "description": "網友 Bruce Lee 實測 UA Fox 3，室內連打四小時：包覆與鞋帶系統紮實、直線滾動順暢，但重心偏高，前掌發力的小後衛啟動較慢，較適合鋒線與力量型後衛。"
+    "description": "網友 Bruce Lee 實測 UA Fox 3，室內連打四小時：包覆與鞋帶系統紮實、直線滾動順暢，但重心偏高，前掌發力的小後衛啟動較慢，較適合鋒線與力量型後衛。",
+    "source_aliases": [
+      "KENLU"
+    ],
+    "first_seen_at": "2026-12-02",
+    "last_seen_at": "2026-12-02",
+    "seen_count": 2
   },
   {
     "checked_at": "2026-12-02",
@@ -984,7 +994,13 @@
     "suggested_for": "待判斷",
     "runner_takeaway": "待代理人摘要",
     "publish_status": "candidate",
-    "description": "曾穿初代的網友 Jacky Wu Lin 實測 UA Fox 3：包覆與抓地力維持水準，變向急停穩定，最有感的是緩震與起跳回饋升級，適合速度型後衛。"
+    "description": "曾穿初代的網友 Jacky Wu Lin 實測 UA Fox 3：包覆與抓地力維持水準，變向急停穩定，最有感的是緩震與起跳回饋升級，適合速度型後衛。",
+    "source_aliases": [
+      "KENLU"
+    ],
+    "first_seen_at": "2026-12-02",
+    "last_seen_at": "2026-12-02",
+    "seen_count": 2
   },
   {
     "checked_at": "2026-12-02",
@@ -1615,6 +1631,48 @@
   },
   {
     "checked_at": "2026-12-02",
+    "source": "Women's Health Taiwan",
+    "source_type": "跑鞋選購 / 健康訓練",
+    "title": "Client Challenge",
+    "url": "https://www.womenshealthmag.com/tw/fashion/equipment/g71266783/new-balance-grey-days-2026/",
+    "category": "跑步新聞",
+    "score": 4,
+    "article_date": "",
+    "suggested_for": "待判斷",
+    "runner_takeaway": "待代理人摘要",
+    "publish_status": "candidate",
+    "description": ""
+  },
+  {
+    "checked_at": "2026-12-02",
+    "source": "Women's Health Taiwan",
+    "source_type": "跑鞋選購 / 健康訓練",
+    "title": "Client Challenge",
+    "url": "https://www.womenshealthmag.com/tw/fashion/equipment/g71313659/pikminbloom-shoes/",
+    "category": "跑步新聞",
+    "score": 4,
+    "article_date": "",
+    "suggested_for": "待判斷",
+    "runner_takeaway": "待代理人摘要",
+    "publish_status": "candidate",
+    "description": ""
+  },
+  {
+    "checked_at": "2026-12-02",
+    "source": "Women's Health Taiwan",
+    "source_type": "跑鞋選購 / 健康訓練",
+    "title": "Client Challenge",
+    "url": "https://www.womenshealthmag.com/tw/fashion/equipment/g71691331/world-cup-players-best-sneakers-2026/",
+    "category": "跑步新聞",
+    "score": 4,
+    "article_date": "",
+    "suggested_for": "待判斷",
+    "runner_takeaway": "待代理人摘要",
+    "publish_status": "candidate",
+    "description": ""
+  },
+  {
+    "checked_at": "2026-12-02",
     "source": "運動科學網",
     "source_type": "訓練知識 / 運動科學",
     "title": "人類為什麼這麼會跑？答案可能藏在小腿後面",
@@ -1695,20 +1753,6 @@
     "runner_takeaway": "待代理人摘要",
     "publish_status": "candidate",
     "description": "IR SPORTS 跑創運動"
-  },
-  {
-    "checked_at": "2026-12-02",
-    "source": "Runner's World",
-    "source_type": "英文跑鞋評測 / 訓練知識",
-    "title": "On Cloudsurfer 3 Review: A Firm-Soft Daily Trainer for Long, Easy Miles",
-    "url": "https://www.runnersworld.com/gear/a74424951/on-cloudsurfer-3-review/",
-    "category": "跑鞋新品",
-    "score": 26,
-    "article_date": "",
-    "suggested_for": "待判斷",
-    "runner_takeaway": "待代理人摘要",
-    "publish_status": "candidate",
-    "description": "Our testers found a secure, comfy fit—especially for high arches and wide feet."
   },
   {
     "checked_at": "2026-12-02",
@@ -1930,20 +1974,6 @@
   },
   {
     "checked_at": "2026-12-02",
-    "source": "Runner's World",
-    "source_type": "英文跑鞋評測 / 訓練知識",
-    "title": "The Brooks Launch 12 Helps You Run Fast—and Save Big",
-    "url": "https://www.runnersworld.com/gear/a71107239/brooks-launch-12-review/",
-    "category": "跑步新聞",
-    "score": 22,
-    "article_date": "",
-    "suggested_for": "待判斷",
-    "runner_takeaway": "待代理人摘要",
-    "publish_status": "candidate",
-    "description": "The $120 shoe has racing shoe foam, making it primed for fast workouts and 5K to 10K."
-  },
-  {
-    "checked_at": "2026-12-02",
     "source": "Tom's Guide Running",
     "source_type": "英文跑鞋評測 / 鞋款整理",
     "title": "I ran 40 miles in the Saucony Triumph 24 and it’s a return to form for the popular cushioned running shoe",
@@ -1961,20 +1991,6 @@
     "first_seen_at": "2026-12-02",
     "last_seen_at": "2026-12-02",
     "seen_count": 3
-  },
-  {
-    "checked_at": "2026-12-02",
-    "source": "Runner's World",
-    "source_type": "英文跑鞋評測 / 訓練知識",
-    "title": "Salomon Aero Blaze 4 Grvl GTX Review: Built for Wet, Gritty Miles",
-    "url": "https://www.runnersworld.com/gear/a74336328/salomon-aero-blaze-4-grvl-gtx-review/",
-    "category": "訓練",
-    "score": 19,
-    "article_date": "",
-    "suggested_for": "待判斷",
-    "runner_takeaway": "待代理人摘要",
-    "publish_status": "candidate",
-    "description": "Pick the GTX for cold, wet runs; stick with the standard Grvl for warmer, drier miles."
   },
   {
     "checked_at": "2026-12-02",
@@ -2018,6 +2034,20 @@
   },
   {
     "checked_at": "2026-12-02",
+    "source": "Runner's World",
+    "source_type": "英文跑鞋評測 / 訓練知識",
+    "title": "Client Challenge",
+    "url": "https://www.runnersworld.com/gear/a71107239/brooks-launch-12-review/",
+    "category": "跑步新聞",
+    "score": 16,
+    "article_date": "",
+    "suggested_for": "待判斷",
+    "runner_takeaway": "待代理人摘要",
+    "publish_status": "candidate",
+    "description": ""
+  },
+  {
+    "checked_at": "2026-12-02",
     "source": "Tom's Guide Running",
     "source_type": "英文跑鞋評測 / 鞋款整理",
     "title": "I ran 40 miles in the Brooks Ghost Amp, and I’d actually buy it over the Ghost 18",
@@ -2035,6 +2065,48 @@
     "first_seen_at": "2026-12-02",
     "last_seen_at": "2026-12-02",
     "seen_count": 3
+  },
+  {
+    "checked_at": "2026-12-02",
+    "source": "Tom's Guide Running",
+    "source_type": "英文跑鞋評測 / 鞋款整理",
+    "title": "I ran 35 miles in the Adidas Adizero Adios Pro Evo 3 — is the record-breaking carbon super-shoe worth its $500 price?",
+    "url": "https://www.tomsguide.com/wellness/running/i-ran-35-miles-in-the-adidas-adizero-adios-pro-evo-3-is-the-record-breaking-carbon-super-shoe-worth-its-usd500-price",
+    "category": "訓練",
+    "score": 14,
+    "article_date": "2026-10-02",
+    "suggested_for": "待判斷",
+    "runner_takeaway": "待代理人摘要",
+    "publish_status": "candidate",
+    "description": "The Pro Evo 3 burns bright and short"
+  },
+  {
+    "checked_at": "2026-12-02",
+    "source": "Runner's World",
+    "source_type": "英文跑鞋評測 / 訓練知識",
+    "title": "Client Challenge",
+    "url": "https://www.runnersworld.com/gear/a74424951/on-cloudsurfer-3-review/",
+    "category": "跑步新聞",
+    "score": 13,
+    "article_date": "",
+    "suggested_for": "待判斷",
+    "runner_takeaway": "待代理人摘要",
+    "publish_status": "candidate",
+    "description": ""
+  },
+  {
+    "checked_at": "2026-12-02",
+    "source": "Runner's World",
+    "source_type": "英文跑鞋評測 / 訓練知識",
+    "title": "Client Challenge",
+    "url": "https://www.runnersworld.com/gear/a74336328/salomon-aero-blaze-4-grvl-gtx-review/",
+    "category": "跑步新聞",
+    "score": 12,
+    "article_date": "",
+    "suggested_for": "待判斷",
+    "runner_takeaway": "待代理人摘要",
+    "publish_status": "candidate",
+    "description": ""
   },
   {
     "checked_at": "2026-12-02",
