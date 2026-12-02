@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T19:53:23.034Z",
+  "generated_at": "2026-12-02T07:57:34.648Z",
   "items": [
     {
       "id": "news-kenlu-net-2026-10-nike-caitlin-1-review",
@@ -302,6 +302,46 @@
       ]
     },
     {
+      "id": "news-kenlu-net-2026-12-puma-hybrid-rcn-hyrox-nitro-elite-official-news",
+      "type": "news",
+      "title": "官方新聞 / 專為混合健身打造！PUMA 聯手 HYROX 推出 HYBRID RCN HYROX NITRO ELITE，12/5 官網開賣",
+      "date": "2026-12-02",
+      "date_source": "first_seen",
+      "article_date": "",
+      "first_seen_at": "2026-12-02",
+      "source": "KENLU",
+      "category": "跑鞋裝備",
+      "summary": "PUMA 與 HYROX 聯手推出賽事鞋 HYBRID RCN HYROX NITRO ELITE，建議售價 NT$8,380，12/5 11:00 起在 PUMA 台灣官網極限量開賣。",
+      "url": "https://kenlu.net/2026/12/puma-hybrid-rcn-hyrox-nitro-elite-official-news/",
+      "score": 17,
+      "source_origin": "candidate",
+      "published_at": "2026-12-02",
+      "publish_status": "published",
+      "source_aliases": [
+        "KENLU"
+      ]
+    },
+    {
+      "id": "news-kenlu-net-2026-12-puma-tacklette-tackle-christmas-gift-box-2026",
+      "type": "news",
+      "title": "官方新聞 / PUMA Tacklette 聖誕限定禮盒登場！12 月 3 日起買 Tackle 系列送愛心絨毛鏡掛飾",
+      "date": "2026-10-27",
+      "date_source": "source",
+      "article_date": "2026-10-27",
+      "first_seen_at": "2026-12-02",
+      "source": "KENLU",
+      "category": "跑鞋裝備",
+      "summary": "PUMA「Sincerely, PUMA」聖誕限定禮盒 12 月 3 日至 31 日登場，購買任一 Tackle 或 Tacklette 系列鞋款，就送限定禮盒包裝、愛心絨毛鏡子掛飾與限定卡片，數量有限送完為止。",
+      "url": "https://kenlu.net/2026/12/puma-tacklette-tackle-christmas-gift-box-2026/",
+      "score": 17,
+      "source_origin": "candidate",
+      "published_at": "2026-12-02",
+      "publish_status": "published",
+      "source_aliases": [
+        "KENLU"
+      ]
+    },
+    {
       "id": "news-bouncin-net-p-news-new-stuff-6315-puma-hybrid-rcn-hyrox-nitro-elite-release-info",
       "type": "news",
       "title": "PUMA 推出 HYROX 專屬競速戰靴 HYBRID RCN HYROX NITRO™ ELITE",
@@ -394,46 +434,6 @@
       "summary": "On 與 Sky High Farm Goods 推出防水懶人鞋 Cloud Low WP，由農夫參與開發並下田測試，搭載雙層 Helion 泡棉與草莓彎月鞋齒外底，定價 240 美元，有全黑、棗棕兩色。",
       "url": "https://kenlu.net/2026/11/on-sky-high-goods-cloud-low-wp-shg-news/",
       "score": 15,
-      "source_origin": "candidate",
-      "published_at": "2026-12-02",
-      "publish_status": "published",
-      "source_aliases": [
-        "KENLU"
-      ]
-    },
-    {
-      "id": "news-kenlu-net-2026-10-loewe-x-on-cloudsolo-hikercloudtilt-cosmic-news",
-      "type": "news",
-      "title": "LOEWE × On 聯名登山鞋登場！Cloudsolo Hiker、Cloudtilt Cosmic 10/15 上市",
-      "date": "2026-10-14",
-      "date_source": "source",
-      "article_date": "2026-10-14",
-      "first_seen_at": "2026-10-16",
-      "source": "KENLU",
-      "category": "跑步新聞",
-      "summary": "持續合作多年的 LOEWE 與 On，正式發表 2026 秋冬全新鞋履與服裝系列。本季以藝術探索與身體律動為核心，推出兩款全新鞋履，以及兼具機能性與設計感的服裝單品。",
-      "url": "https://kenlu.net/2026/10/loewe-x-on-cloudsolo-hikercloudtilt-cosmic-news/",
-      "score": 15,
-      "source_origin": "candidate",
-      "published_at": "2026-12-02",
-      "publish_status": "published",
-      "source_aliases": [
-        "KENLU"
-      ]
-    },
-    {
-      "id": "news-kenlu-net-2026-11-nike-caitlin-1-christmas-ja4289-300-news",
-      "type": "news",
-      "title": "新聞分享 / Caitlin Clark 首個聖誕配色！Nike Caitlin 1 ‘Christmas’ 實鞋曝光",
-      "date": "2026-12-01",
-      "date_source": "first_seen",
-      "article_date": "",
-      "first_seen_at": "2026-12-01",
-      "source": "KENLU",
-      "category": "跑鞋裝備",
-      "summary": "Nike Caitlin 1 ‘Christmas’ 型號 JA4289-300，螢光綠鞋身、鞋舌內側寫上 Nice，定價美金 140 元，預計 12 月在國外 Nike 官網登場。",
-      "url": "https://kenlu.net/2026/11/nike-caitlin-1-christmas-ja4289-300-news/",
-      "score": 13,
       "source_origin": "candidate",
       "published_at": "2026-12-02",
       "publish_status": "published",
@@ -559,26 +559,6 @@
       "publish_status": "published",
       "source_aliases": [
         "HK01 跑步"
-      ]
-    },
-    {
-      "id": "news-kenlu-net-2026-10-la-new-gore-tex-hiking-shoes",
-      "type": "news",
-      "title": "官方新聞 / LA NEW GORE-TEX 旗艦新品吸千人搶先體驗 邀登山嚮導提供選鞋指南",
-      "date": "2026-10-07",
-      "date_source": "first_seen",
-      "article_date": "",
-      "first_seen_at": "2026-10-07",
-      "source": "KENLU",
-      "category": "跑步新聞",
-      "summary": "LA NEW 30 周年於台北戶外用品展發表旗艦「GORE-TEX 霸道 2.0 雙旋扣登山鞋」，雙旋扣可分區調整鬆緊，預計 2026 年 12 月底直營門市上市。",
-      "url": "https://kenlu.net/2026/10/la-new-gore-tex-hiking-shoes/",
-      "score": 9,
-      "source_origin": "candidate",
-      "published_at": "2026-12-02",
-      "publish_status": "published",
-      "source_aliases": [
-        "KENLU"
       ]
     },
     {
@@ -802,26 +782,6 @@
       ]
     },
     {
-      "id": "news-kenlu-net-2026-09-merrell-the-moab-ment-event-news",
-      "type": "news",
-      "title": "一雙鞋走過城市會有什麼聲音？MERRELL 把 MOAB 3 的腳步聲做成展覽",
-      "date": "2026-09-21",
-      "date_source": "source",
-      "article_date": "2026-09-21",
-      "first_seen_at": "2026-09-22",
-      "source": "KENLU",
-      "category": "跑步新聞",
-      "summary": "走路是人天生就會的行為，每天都會走在不同環境、材質的路上，但你有注意過每一步踩夏實發出的聲音嗎？MERRELL 這次反過來從「聽」出發，以經典戶外鞋 MOAB 3 為主角，找來聲景採集師暨聲響藝術家 Jez Fang，把鞋子踩過草地、碎石、泥土、落葉與城市路面時產生的聲音一一收錄，最後變成《THE。",
-      "url": "https://kenlu.net/2026/09/merrell-the-moab-ment-event-news/",
-      "score": 6,
-      "source_origin": "candidate",
-      "published_at": "2026-12-02",
-      "publish_status": "published",
-      "source_aliases": [
-        "KENLU"
-      ]
-    },
-    {
       "id": "news-www-womenshealthmag-com-tw-fitness-work-outs-g74561865-best-exercise-prevent-hyp",
       "type": "news",
       "title": "不是走路、不是跑步，日本研究證實「這1運動」更能預防高血壓、遠離慢性病！就連醫師也點頭認同",
@@ -833,26 +793,6 @@
       "category": "跑步新聞",
       "summary": "比走路更輕鬆、卻比走路更健康的運動方式！",
       "url": "https://www.womenshealthmag.com/tw/fitness/work-outs/g74561865/best-exercise-prevent-hypertension/",
-      "score": 5,
-      "source_origin": "candidate",
-      "published_at": "2026-12-02",
-      "publish_status": "published",
-      "source_aliases": [
-        "Women's Health Taiwan"
-      ]
-    },
-    {
-      "id": "news-www-womenshealthmag-com-tw-fitness-work-outs-g74545506-popular-sports-fitness-tr",
-      "type": "news",
-      "title": "今年最紅的運動是什麼？2026年度熱門運動TOP 7：跑步、皮拉提斯、HYROX都上榜！",
-      "date": "2026-11-27",
-      "date_source": "source",
-      "article_date": "2026-11-27",
-      "first_seen_at": "2026-11-28",
-      "source": "Women's Health Taiwan",
-      "category": "跑步新聞",
-      "summary": "整理全球熱門運動課程排行榜，看看哪些運動持續受到關注。",
-      "url": "https://www.womenshealthmag.com/tw/fitness/work-outs/g74545506/popular-sports-fitness-trends-2026/",
       "score": 5,
       "source_origin": "candidate",
       "published_at": "2026-12-02",
@@ -899,26 +839,6 @@
       "publish_status": "published",
       "source_aliases": [
         "IR SPORTS"
-      ]
-    },
-    {
-      "id": "news-www-sportscience-com-tw-article-detail-e4-ba-ba-e9-a1-9e-e7-82-ba-e4-bb-80-e9-ba",
-      "type": "news",
-      "title": "人類為什麼這麼會跑？答案可能藏在小腿後面",
-      "date": "2026-09-09",
-      "date_source": "source",
-      "article_date": "2026-09-09",
-      "first_seen_at": "2026-09-10",
-      "source": "運動科學網",
-      "category": "跑步新聞",
-      "summary": "研究透過數位模擬讓人類祖先露西「跑起來」，發現阿基里斯腱的長度與小腿結構，可能是人類提升跑步速度、效率與耐力的重要演化關鍵。",
-      "url": "https://www.sportscience.com.tw/article/detail/%E4%BA%BA%E9%A1%9E%E7%82%BA%E4%BB%80%E9%BA%BC%E9%80%99%E9%BA%BC%E6%9C%83%E8%B7%91%EF%BC%9F%E7%AD%94%E6%A1%88%E5%8F%AF%E8%83%BD%E8%97%8F%E5%9C%A8%E5%B0%8F%E8%85%BF%E5%BE%8C%E9%9D%A2",
-      "score": 4,
-      "source_origin": "candidate",
-      "published_at": "2026-12-02",
-      "publish_status": "published",
-      "source_aliases": [
-        "運動科學網"
       ]
     },
     {
@@ -1082,6 +1002,40 @@
       ]
     },
     {
+      "id": "news-kenlu-net-2026-11-nike-caitlin-1-cave-stone-ep-release-info",
+      "type": "news",
+      "title": "上市速報 / 大地色象徵冷靜與沉著 Nike Caitlin 1 ‘Cave Stone’ EP 臺灣販售資訊整理",
+      "date": "2026-11-04",
+      "date_source": "first_seen",
+      "article_date": "",
+      "first_seen_at": "2026-11-04",
+      "source": "KENLU",
+      "category": "跑鞋裝備",
+      "summary": "Nike Caitlin 1 ‘Cave Stone’ EP 臺灣 11 月 3 日起發售，為大家整理已經公布販售資訊的店點，實際販售方式機制與地點異動請以店家公告為準，更多鞋款販售消息也可參考站內的上市速報。",
+      "url": "https://kenlu.net/2026/11/nike-caitlin-1-cave-stone-ep-release-info/",
+      "score": 22,
+      "source_origin": "archive",
+      "published_at": "2026-12-02",
+      "publish_status": "published"
+    },
+    {
+      "id": "news-kenlu-net-2026-09-adidas-adizero-dropset-seires-official-news",
+      "type": "news",
+      "title": "官分新聞 / 突破跑鞋與訓練鞋界線！adidas ADIZERO DROPSET 系列強勢登場！",
+      "date": "2026-09-05",
+      "date_source": "first_seen",
+      "article_date": "",
+      "first_seen_at": "2026-09-05",
+      "source": "KENLU",
+      "category": "跑鞋裝備",
+      "summary": "Hybrid Training（混合訓練）迅速崛起，並發展至熱門的 Hybrid Racing（混合競賽）等競技項目。",
+      "url": "https://kenlu.net/2026/09/adidas-adizero-dropset-seires-official-news/",
+      "score": 22,
+      "source_origin": "archive",
+      "published_at": "2026-12-02",
+      "publish_status": "published"
+    },
+    {
       "id": "news-www-tomsguide-com-wellness-running-i-ran-40-miles-in-the-brooks-hyperion-max-4-h",
       "type": "news",
       "title": "I ran 40 miles in the Brooks Hyperion Max 4 — here’s why I think it misses the mark",
@@ -1200,6 +1154,40 @@
       "source_aliases": [
         "Tom's Guide Running"
       ]
+    },
+    {
+      "id": "news-www-tomsguide-com-wellness-running-first-look-at-the-nike-vaporfly-5-everything-",
+      "type": "news",
+      "title": "Nike Vaporfly 5 first look: 5 big upgrades coming to Nike’s iconic carbon racing shoe",
+      "date": "2026-11-16",
+      "date_source": "source",
+      "article_date": "2026-11-16",
+      "first_seen_at": "2026-11-17",
+      "source": "Tom's Guide Running",
+      "category": "跑鞋裝備",
+      "summary": "Nike announces major redesign to its most popular shoe。",
+      "url": "https://www.tomsguide.com/wellness/running/first-look-at-the-nike-vaporfly-5-everything-we-know-about-nikes-update-to-its-most-popular-carbon-racing-shoe",
+      "score": 23,
+      "source_origin": "archive",
+      "published_at": "2026-12-02",
+      "publish_status": "published"
+    },
+    {
+      "id": "news-www-tomsguide-com-wellness-running-ive-tested-the-hoka-clifton-11-vs-hoka-bondi-",
+      "type": "news",
+      "title": "I&rsquo;ve tested the Hoka Clifton 11 vs Hoka Bondi 9 and this is the one I&rsquo;d buy",
+      "date": "2026-10-08",
+      "date_source": "source",
+      "article_date": "2026-10-08",
+      "first_seen_at": "2026-10-09",
+      "source": "Tom's Guide Running",
+      "category": "跑鞋裝備",
+      "summary": "Two classic Hoka sneakers tested head-to-head。",
+      "url": "https://www.tomsguide.com/wellness/running/ive-tested-the-hoka-clifton-11-vs-hoka-bondi-9-and-this-is-the-one-id-buy",
+      "score": 23,
+      "source_origin": "archive",
+      "published_at": "2026-12-02",
+      "publish_status": "published"
     },
     {
       "id": "shoe-www-hk01-com-e8-b7-91-e6-ad-a5-60412868-e8-b7-91-e9-9e-8b-e6-8e-a8-e8-96-a6-adid",
@@ -1502,26 +1490,6 @@
       ]
     },
     {
-      "id": "shoe-kenlu-net-2026-09-saucony-daikanyama-collection-official-news",
-      "type": "shoe",
-      "title": "官方新聞 / 以東京代官山美學重新演繹經典跑鞋，SAUCONY DAIKANYAMA Collection 本週末登台",
-      "date": "2026-09-21",
-      "date_source": "first_seen",
-      "article_date": "",
-      "first_seen_at": "2026-09-21",
-      "source": "KENLU",
-      "category": "跑鞋新品",
-      "summary": "這雙鞋目前以「跑鞋新品」定位收錄。先看用途、腳感、穩定、重量與價格，再決定是否放進跑鞋輪替。",
-      "url": "https://kenlu.net/2026/09/saucony-daikanyama-collection-official-news/",
-      "score": 17,
-      "source_origin": "candidate",
-      "published_at": "2026-12-02",
-      "publish_status": "published",
-      "source_aliases": [
-        "KENLU"
-      ]
-    },
-    {
       "id": "shoe-kenlu-net-2026-11-skechers-aero-elite-review-by-coach-hsiang",
       "type": "shoe",
       "title": "勘履鞋評 / 阿祥教練破風實測 SKECHERS AERO ELITE，三種課表感受它的快！",
@@ -1559,26 +1527,6 @@
       "publish_status": "published",
       "source_aliases": [
         "Women's Health Taiwan"
-      ]
-    },
-    {
-      "id": "shoe-global-hk01-com-e8-b7-91-e6-ad-a5-60415945-e6-b8-a3-e9-a9-ac-e5-a4-87-e6-88-98-e",
-      "type": "shoe",
-      "title": "跑鞋推荐｜Tempo Run跑鞋三大准则 资深教练点评有碳板Vs无碳板",
-      "date": "2026-11-29",
-      "date_source": "first_seen",
-      "article_date": "",
-      "first_seen_at": "2026-11-29",
-      "source": "HK01 跑步",
-      "category": "競速",
-      "summary": "這雙鞋目前以「競速」定位收錄。適合放在比賽日、節奏跑與間歇課，週跑量還不穩時不要拿來天天穿。",
-      "url": "https://global.hk01.com/%E8%B7%91%E6%AD%A5/60415945/%E6%B8%A3%E9%A9%AC%E5%A4%87%E6%88%98%E8%B7%91%E9%9E%8B%E6%8E%A8%E8%8D%90-tempo-run%E9%80%89%E9%9E%8B%E4%B8%89%E5%A4%A7%E5%87%86%E5%88%99%E4%B8%8E%E6%95%99%E7%BB%83%E7%82%B9%E8%AF%84%E7%A2%B3%E6%9D%BF%E5%B7%AE%E5%BC%82",
-      "score": 15,
-      "source_origin": "candidate",
-      "published_at": "2026-12-02",
-      "publish_status": "published",
-      "source_aliases": [
-        "HK01 跑步"
       ]
     },
     {
@@ -2219,6 +2167,26 @@
       ]
     },
     {
+      "id": "shoe-www-runnersworld-com-gear-a74424951-on-cloudsurfer-3-review",
+      "type": "shoe",
+      "title": "On Cloudsurfer 3 Review: A Firm-Soft Daily Trainer for Long, Easy Miles",
+      "date": "2026-11-14",
+      "date_source": "first_seen",
+      "article_date": "",
+      "first_seen_at": "2026-11-14",
+      "source": "Runner's World",
+      "category": "跑鞋新品",
+      "summary": "這雙鞋目前以「跑鞋新品」定位收錄。先看用途、腳感、穩定、重量與價格，再決定是否放進跑鞋輪替。",
+      "url": "https://www.runnersworld.com/gear/a74424951/on-cloudsurfer-3-review/",
+      "score": 26,
+      "source_origin": "candidate",
+      "published_at": "2026-12-02",
+      "publish_status": "published",
+      "source_aliases": [
+        "Runner's World"
+      ]
+    },
+    {
       "id": "shoe-www-tomsguide-com-wellness-running-i-ran-40-miles-in-the-saucony-triumph-24-and-",
       "type": "shoe",
       "title": "I ran 40 miles in the Saucony Triumph 24 and it’s a return to form for the popular cushioned running shoe",
@@ -2231,6 +2199,26 @@
       "summary": "這雙鞋目前以「日常訓練」定位收錄。適合輕鬆跑、恢復跑與日常累積里程，是多數跑者第一雙主力鞋的優先選項。",
       "url": "https://www.tomsguide.com/wellness/running/i-ran-40-miles-in-the-saucony-triumph-24-and-its-a-return-to-form-for-the-popular-cushioned-running-shoe",
       "score": 20,
+      "source_origin": "candidate",
+      "published_at": "2026-12-02",
+      "publish_status": "published",
+      "source_aliases": [
+        "Tom's Guide Running"
+      ]
+    },
+    {
+      "id": "shoe-www-tomsguide-com-best-picks-best-running-shoes",
+      "type": "shoe",
+      "title": "The best running shoes in 2026 — our top picks, tested by 3 runners",
+      "date": "2026-12-01",
+      "date_source": "source",
+      "article_date": "2026-12-01",
+      "first_seen_at": "2026-07-02",
+      "source": "Tom's Guide Running",
+      "category": "跑鞋新品",
+      "summary": "這雙鞋目前以「跑鞋新品」定位收錄。先看用途、腳感、穩定、重量與價格，再決定是否放進跑鞋輪替。",
+      "url": "https://www.tomsguide.com/best-picks/best-running-shoes#section-best-value-running-shoe",
+      "score": 29,
       "source_origin": "candidate",
       "published_at": "2026-12-02",
       "publish_status": "published",
