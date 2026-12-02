@@ -1907,16 +1907,16 @@
     ],
     "weather_forecast": {
       "forecast_for": "2026-12-05",
-      "updated_at": "2026-12-02T18:17:37.790Z",
+      "updated_at": "2026-12-02T21:58:29.009Z",
       "source": "Open-Meteo",
       "scope": "county",
       "location_label": "南投縣",
       "summary": "南投縣縣市預報，有霧，12-27°C，降雨機率 0%，最大風速 7 km/h",
       "weather_code": 45,
-      "temperature_min_c": 12.3,
-      "temperature_max_c": 26.8,
+      "temperature_min_c": 12.2,
+      "temperature_max_c": 27.2,
       "precipitation_probability_max": 0,
-      "wind_speed_max_kmh": 6.7
+      "wind_speed_max_kmh": 6.9
     }
   },
   {
@@ -1961,16 +1961,16 @@
     "scraped_at": "2026-12-02T07:57:32.700478+00:00",
     "weather_forecast": {
       "forecast_for": "2026-12-05",
-      "updated_at": "2026-12-02T18:17:37.825Z",
+      "updated_at": "2026-12-02T21:58:29.023Z",
       "source": "Open-Meteo",
       "scope": "county",
       "location_label": "臺中市",
-      "summary": "臺中市縣市預報，有霧，20-29°C，降雨機率 0%，最大風速 9 km/h",
-      "weather_code": 45,
-      "temperature_min_c": 19.6,
-      "temperature_max_c": 29.2,
+      "summary": "臺中市縣市預報，多雲，19-29°C，降雨機率 0%，最大風速 9 km/h",
+      "weather_code": 1,
+      "temperature_min_c": 19.2,
+      "temperature_max_c": 29.4,
       "precipitation_probability_max": 0,
-      "wind_speed_max_kmh": 9
+      "wind_speed_max_kmh": 8.7
     }
   },
   {
@@ -2019,16 +2019,16 @@
     "cancellation_notice_url": "",
     "weather_forecast": {
       "forecast_for": "2026-12-06",
-      "updated_at": "2026-12-02T18:17:37.858Z",
+      "updated_at": "2026-12-02T21:58:29.035Z",
       "source": "Open-Meteo",
       "scope": "county",
       "location_label": "臺中市",
-      "summary": "臺中市縣市預報，毛毛雨，20-33°C，降雨機率 12%，最大風速 6 km/h",
-      "weather_code": 51,
-      "temperature_min_c": 20.2,
-      "temperature_max_c": 32.6,
+      "summary": "臺中市縣市預報，有霧，20-32°C，降雨機率 12%，最大風速 7 km/h",
+      "weather_code": 45,
+      "temperature_min_c": 19.6,
+      "temperature_max_c": 32.4,
       "precipitation_probability_max": 12,
-      "wind_speed_max_kmh": 5.8
+      "wind_speed_max_kmh": 7.1
     }
   },
   {
