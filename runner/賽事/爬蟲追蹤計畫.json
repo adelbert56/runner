@@ -10,9 +10,9 @@
     "tracking": {
       "status": "due_now",
       "status_label": "現在該重爬",
-      "next_check_date": "2026-12-03",
+      "next_check_date": "2026-12-04",
       "cadence": "weekly",
-      "reason": "距離賽事 108 天且開報日未知，應每週追蹤報名頁是否釋出。"
+      "reason": "距離賽事 107 天且開報日未知，應每週追蹤報名頁是否釋出。"
     },
     "missing": [
       "official_registration_link",
@@ -42,7 +42,7 @@
     "tracking": {
       "status": "archive_gap",
       "status_label": "賽事已過，低頻補齊",
-      "next_check_date": "2026-12-03",
+      "next_check_date": "2026-12-04",
       "cadence": "manual",
       "reason": "賽事已過但仍缺：官方報名連結、開報時間、報名截止時間、各距離開跑時間、費用、名額。除非要補歷史資料，優先度較低。"
     },
@@ -75,7 +75,7 @@
       "status_label": "每月追蹤",
       "next_check_date": "2026-12-15",
       "cadence": "monthly_1_15",
-      "reason": "距離賽事 135 天，可能尚未釋出完整資訊，先固定每月 1 號與 15 號檢查。"
+      "reason": "距離賽事 134 天，可能尚未釋出完整資訊，先固定每月 1 號與 15 號檢查。"
     },
     "missing": [
       "official_registration_link",
@@ -94,7 +94,7 @@
     }
   },
   {
-    "race_id": "b93576b8-61a6-4773-a9d2-25bcd80d9b58",
+    "race_id": "fa68ecf5-0f3b-4a6d-aaed-424ca34ee4f9",
     "race_name": "2027 中興新村半程馬拉松",
     "race_date": "2027-05-23",
     "race_county": "南投縣",
@@ -106,7 +106,7 @@
       "status_label": "每月追蹤",
       "next_check_date": "2026-12-15",
       "cadence": "monthly_1_15",
-      "reason": "距離賽事 171 天，可能尚未釋出完整資訊，先固定每月 1 號與 15 號檢查。"
+      "reason": "距離賽事 170 天，可能尚未釋出完整資訊，先固定每月 1 號與 15 號檢查。"
     },
     "missing": [
       "official_registration_link",
@@ -137,7 +137,7 @@
       "status_label": "未來再查",
       "next_check_date": "2027-06-07",
       "cadence": "future",
-      "reason": "距離賽事 367 天，先排到賽前約 180 天再追。"
+      "reason": "距離賽事 366 天，先排到賽前約 180 天再追。"
     },
     "missing": [
       "official_registration_link",
@@ -166,9 +166,9 @@
     "tracking": {
       "status": "pre_race_recheck",
       "status_label": "賽前 14 天複查",
-      "next_check_date": "2026-12-03",
+      "next_check_date": "2026-12-04",
       "cadence": "every_3_days_until_race",
-      "reason": "距離賽事 10 天，賽前兩週需重查公告、起跑時間、場地、交通與停辦異動。仍缺：開報時間、報名截止時間、各距離開跑時間、費用、名額。"
+      "reason": "距離賽事 9 天，賽前兩週需重查公告、起跑時間、場地、交通與停辦異動。仍缺：開報時間、報名截止時間、各距離開跑時間、費用、名額。"
     },
     "missing": [
       "registration_opens_at",
@@ -186,36 +186,6 @@
     }
   },
   {
-    "race_id": "0a247a14-6a06-4d3d-8466-58f1722ec9ab",
-    "race_name": "2027 台中都會國際半程馬拉松",
-    "race_date": "2027-01-17",
-    "race_county": "臺中市",
-    "source_platform": "CTRun",
-    "is_official_direct": true,
-    "priority_score": 9,
-    "tracking": {
-      "status": "due_now",
-      "status_label": "現在該重爬",
-      "next_check_date": "2026-12-03",
-      "cadence": "weekly",
-      "reason": "距離賽事 45 天且開報日未知，應每週追蹤報名頁是否釋出。"
-    },
-    "missing": [
-      "registration_opens_at",
-      "registration_deadline",
-      "start_times",
-      "fees",
-      "quota"
-    ],
-    "current_links": {
-      "registration_link": "https://ctrun.tw/MZ270117",
-      "official_event_url": "https://ctrun.tw/MZ270117",
-      "detail_url": "https://ctrun.tw/MZ270117",
-      "source_registration_link": "",
-      "facebook_search_url": ""
-    }
-  },
-  {
     "race_id": "a5278744-091a-4aae-9a59-eedde05a39fe",
     "race_name": "115 年運動i臺灣2.0計畫-北屯區路跑樂活嘉年華",
     "race_date": "2026-06-28",
@@ -226,7 +196,7 @@
     "tracking": {
       "status": "archive_gap",
       "status_label": "賽事已過，低頻補齊",
-      "next_check_date": "2026-12-03",
+      "next_check_date": "2026-12-04",
       "cadence": "manual",
       "reason": "賽事已過但仍缺：開報時間、報名截止時間。除非要補歷史資料，優先度較低。"
     },
@@ -253,7 +223,7 @@
     "tracking": {
       "status": "archive_gap",
       "status_label": "賽事已過，低頻補齊",
-      "next_check_date": "2026-12-03",
+      "next_check_date": "2026-12-04",
       "cadence": "manual",
       "reason": "賽事已過但仍缺：官方報名連結。除非要補歷史資料，優先度較低。"
     },
@@ -279,7 +249,7 @@
     "tracking": {
       "status": "archive_gap",
       "status_label": "賽事已過，低頻補齊",
-      "next_check_date": "2026-12-03",
+      "next_check_date": "2026-12-04",
       "cadence": "manual",
       "reason": "賽事已過但仍缺：各距離開跑時間、費用、名額。除非要補歷史資料，優先度較低。"
     },
@@ -307,7 +277,7 @@
     "tracking": {
       "status": "archive_gap",
       "status_label": "賽事已過，低頻補齊",
-      "next_check_date": "2026-12-03",
+      "next_check_date": "2026-12-04",
       "cadence": "manual",
       "reason": "賽事已過但仍缺：各距離開跑時間、費用。除非要補歷史資料，優先度較低。"
     },
@@ -334,7 +304,7 @@
     "tracking": {
       "status": "closed_gap",
       "status_label": "已截止，低頻補齊",
-      "next_check_date": "2026-12-03",
+      "next_check_date": "2026-12-04",
       "cadence": "manual",
       "reason": "報名已截止但仍缺：各距離開跑時間、名額。保留供歷史資料補齊。"
     },
@@ -361,7 +331,7 @@
     "tracking": {
       "status": "archive_gap",
       "status_label": "賽事已過，低頻補齊",
-      "next_check_date": "2026-12-03",
+      "next_check_date": "2026-12-04",
       "cadence": "manual",
       "reason": "賽事已過但仍缺：各距離開跑時間。除非要補歷史資料，優先度較低。"
     },
@@ -387,7 +357,7 @@
     "tracking": {
       "status": "archive_gap",
       "status_label": "賽事已過，低頻補齊",
-      "next_check_date": "2026-12-03",
+      "next_check_date": "2026-12-04",
       "cadence": "manual",
       "reason": "賽事已過但仍缺：各距離開跑時間。除非要補歷史資料，優先度較低。"
     },
@@ -413,7 +383,7 @@
     "tracking": {
       "status": "archive_gap",
       "status_label": "賽事已過，低頻補齊",
-      "next_check_date": "2026-12-03",
+      "next_check_date": "2026-12-04",
       "cadence": "manual",
       "reason": "賽事已過但仍缺：名額。除非要補歷史資料，優先度較低。"
     },
@@ -439,7 +409,7 @@
     "tracking": {
       "status": "archive_gap",
       "status_label": "賽事已過，低頻補齊",
-      "next_check_date": "2026-12-03",
+      "next_check_date": "2026-12-04",
       "cadence": "manual",
       "reason": "賽事已過但仍缺：名額。除非要補歷史資料，優先度較低。"
     },
@@ -465,7 +435,7 @@
     "tracking": {
       "status": "archive_gap",
       "status_label": "賽事已過，低頻補齊",
-      "next_check_date": "2026-12-03",
+      "next_check_date": "2026-12-04",
       "cadence": "manual",
       "reason": "賽事已過但仍缺：名額。除非要補歷史資料，優先度較低。"
     },
@@ -491,7 +461,7 @@
     "tracking": {
       "status": "archive_gap",
       "status_label": "賽事已過，低頻補齊",
-      "next_check_date": "2026-12-03",
+      "next_check_date": "2026-12-04",
       "cadence": "manual",
       "reason": "賽事已過但仍缺：名額。除非要補歷史資料，優先度較低。"
     },
@@ -517,7 +487,7 @@
     "tracking": {
       "status": "archive_gap",
       "status_label": "賽事已過，低頻補齊",
-      "next_check_date": "2026-12-03",
+      "next_check_date": "2026-12-04",
       "cadence": "manual",
       "reason": "賽事已過但仍缺：各距離開跑時間。除非要補歷史資料，優先度較低。"
     },
@@ -543,7 +513,7 @@
     "tracking": {
       "status": "archive_gap",
       "status_label": "賽事已過，低頻補齊",
-      "next_check_date": "2026-12-03",
+      "next_check_date": "2026-12-04",
       "cadence": "manual",
       "reason": "賽事已過但仍缺：名額。除非要補歷史資料，優先度較低。"
     },
@@ -569,7 +539,7 @@
     "tracking": {
       "status": "archive_gap",
       "status_label": "賽事已過，低頻補齊",
-      "next_check_date": "2026-12-03",
+      "next_check_date": "2026-12-04",
       "cadence": "manual",
       "reason": "賽事已過但仍缺：名額。除非要補歷史資料，優先度較低。"
     },
@@ -595,7 +565,7 @@
     "tracking": {
       "status": "monitor_weekly",
       "status_label": "每週追蹤",
-      "next_check_date": "2026-12-03",
+      "next_check_date": "2026-12-04",
       "cadence": "biweekly",
       "reason": "開報日已過，仍缺：名額。"
     },
@@ -621,7 +591,7 @@
     "tracking": {
       "status": "closed_gap",
       "status_label": "已截止，低頻補齊",
-      "next_check_date": "2026-12-03",
+      "next_check_date": "2026-12-04",
       "cadence": "manual",
       "reason": "報名已截止但仍缺：名額。保留供歷史資料補齊。"
     },
@@ -637,8 +607,8 @@
     }
   },
   {
-    "race_id": "50008e8f-2980-4d35-8b81-c9929bc41d44",
-    "race_name": "2027 台中 MIZUNO 都會國際半程馬拉松",
+    "race_id": "0a247a14-6a06-4d3d-8466-58f1722ec9ab",
+    "race_name": "2027 台中都會國際半程馬拉松",
     "race_date": "2027-01-17",
     "race_county": "臺中市",
     "source_platform": "CTRun、運動筆記",
@@ -647,7 +617,7 @@
     "tracking": {
       "status": "closed_gap",
       "status_label": "已截止，低頻補齊",
-      "next_check_date": "2026-12-03",
+      "next_check_date": "2026-12-04",
       "cadence": "manual",
       "reason": "報名已截止但仍缺：名額。保留供歷史資料補齊。"
     },
@@ -657,9 +627,9 @@
     "current_links": {
       "registration_link": "https://www.ctrun.com.tw/Activity?EventMain_ID=362&Register=true&ActionStr=Create&Team=false",
       "official_event_url": "https://www.ctrun.com.tw/Activity?EventMain_ID=362&Register=true&ActionStr=Create&Team=false",
-      "detail_url": "https://running.biji.co/index.php?q=competition&act=info&cid=13183&subtitle=2027+%E5%8F%B0%E4%B8%AD+MIZUNO+%E5%9C%8B%E9%9A%9B%E5%8D%8A%E7%A8%8B%E9%A6%AC%E6%8B%89%E6%9D%BE",
+      "detail_url": "https://running.biji.co/index.php?q=competition&act=info&cid=13183&subtitle=2027+%E5%8F%B0%E4%B8%AD%E9%83%BD%E6%9C%83%E5%9C%8B%E9%9A%9B%E5%8D%8A%E7%A8%8B%E9%A6%AC%E6%8B%89%E6%9D%BE",
       "source_registration_link": "https://running.biji.co/index.php?q=member&act=form_comp_record&cid=13183",
-      "facebook_search_url": "https://www.facebook.com/search/top?q=2027%20%E5%8F%B0%E4%B8%AD%20MIZUNO%20%E9%83%BD%E6%9C%83%E5%9C%8B%E9%9A%9B%E5%8D%8A%E7%A8%8B%E9%A6%AC%E6%8B%89%E6%9D%BE"
+      "facebook_search_url": "https://www.facebook.com/search/top?q=2027%20%E5%8F%B0%E4%B8%AD%E9%83%BD%E6%9C%83%E5%9C%8B%E9%9A%9B%E5%8D%8A%E7%A8%8B%E9%A6%AC%E6%8B%89%E6%9D%BE"
     }
   },
   {
@@ -673,7 +643,7 @@
     "tracking": {
       "status": "monitor_weekly",
       "status_label": "每週追蹤",
-      "next_check_date": "2026-12-03",
+      "next_check_date": "2026-12-04",
       "cadence": "biweekly",
       "reason": "開報日已過，仍缺：名額。"
     },
@@ -699,7 +669,7 @@
     "tracking": {
       "status": "due_now",
       "status_label": "現在該重爬",
-      "next_check_date": "2026-12-03",
+      "next_check_date": "2026-12-04",
       "cadence": "every_3_days",
       "reason": "開報窗口已到，應重爬官方報名、地點、主辦、費用與名額。缺：名額。"
     },
@@ -725,7 +695,7 @@
     "tracking": {
       "status": "monitor_weekly",
       "status_label": "每週追蹤",
-      "next_check_date": "2026-12-03",
+      "next_check_date": "2026-12-04",
       "cadence": "biweekly",
       "reason": "開報日已過，仍缺：費用。"
     },
@@ -751,9 +721,9 @@
     "tracking": {
       "status": "pre_race_recheck",
       "status_label": "賽前 14 天複查",
-      "next_check_date": "2026-12-03",
+      "next_check_date": "2026-12-04",
       "cadence": "every_3_days_until_race",
-      "reason": "距離賽事 2 天，即使資料已完整也需重查公告、起跑時間、場地、交通與停辦異動。"
+      "reason": "距離賽事 1 天，即使資料已完整也需重查公告、起跑時間、場地、交通與停辦異動。"
     },
     "missing": [],
     "current_links": {
@@ -775,9 +745,9 @@
     "tracking": {
       "status": "pre_race_recheck",
       "status_label": "賽前 14 天複查",
-      "next_check_date": "2026-12-03",
+      "next_check_date": "2026-12-04",
       "cadence": "every_3_days_until_race",
-      "reason": "距離賽事 2 天，即使資料已完整也需重查公告、起跑時間、場地、交通與停辦異動。"
+      "reason": "距離賽事 1 天，即使資料已完整也需重查公告、起跑時間、場地、交通與停辦異動。"
     },
     "missing": [],
     "current_links": {
@@ -799,9 +769,9 @@
     "tracking": {
       "status": "pre_race_recheck",
       "status_label": "賽前 14 天複查",
-      "next_check_date": "2026-12-03",
+      "next_check_date": "2026-12-04",
       "cadence": "every_3_days_until_race",
-      "reason": "距離賽事 3 天，即使資料已完整也需重查公告、起跑時間、場地、交通與停辦異動。"
+      "reason": "距離賽事 2 天，即使資料已完整也需重查公告、起跑時間、場地、交通與停辦異動。"
     },
     "missing": [],
     "current_links": {
@@ -823,9 +793,9 @@
     "tracking": {
       "status": "pre_race_recheck",
       "status_label": "賽前 14 天複查",
-      "next_check_date": "2026-12-03",
+      "next_check_date": "2026-12-04",
       "cadence": "every_3_days_until_race",
-      "reason": "距離賽事 10 天，即使資料已完整也需重查公告、起跑時間、場地、交通與停辦異動。"
+      "reason": "距離賽事 9 天，即使資料已完整也需重查公告、起跑時間、場地、交通與停辦異動。"
     },
     "missing": [],
     "current_links": {
@@ -847,9 +817,9 @@
     "tracking": {
       "status": "pre_race_recheck",
       "status_label": "賽前 14 天複查",
-      "next_check_date": "2026-12-03",
+      "next_check_date": "2026-12-04",
       "cadence": "every_3_days_until_race",
-      "reason": "距離賽事 10 天，即使資料已完整也需重查公告、起跑時間、場地、交通與停辦異動。"
+      "reason": "距離賽事 9 天，即使資料已完整也需重查公告、起跑時間、場地、交通與停辦異動。"
     },
     "missing": [],
     "current_links": {
@@ -871,9 +841,9 @@
     "tracking": {
       "status": "pre_race_recheck",
       "status_label": "賽前 14 天複查",
-      "next_check_date": "2026-12-03",
+      "next_check_date": "2026-12-04",
       "cadence": "every_3_days_until_race",
-      "reason": "距離賽事 10 天，即使資料已完整也需重查公告、起跑時間、場地、交通與停辦異動。"
+      "reason": "距離賽事 9 天，即使資料已完整也需重查公告、起跑時間、場地、交通與停辦異動。"
     },
     "missing": [],
     "current_links": {
