@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T01:29:06.372Z",
+  "generated_at": "2026-12-04T02:00:58.891Z",
   "items": [
     {
       "id": "news-kenlu-net-2026-10-nike-caitlin-1-review",
@@ -359,6 +359,26 @@
       "publish_status": "published",
       "source_aliases": [
         "Bounce"
+      ]
+    },
+    {
+      "id": "news-kenlu-net-2026-12-adidas-harden-vol-11-year-of-the-goat-release-info",
+      "type": "news",
+      "title": "上市速報 / adidas Harden Vol. 11 羊年配色臺灣發售資訊整理",
+      "date": "2026-12-04",
+      "date_source": "first_seen",
+      "article_date": "",
+      "first_seen_at": "2026-12-04",
+      "source": "KENLU",
+      "category": "跑步新聞",
+      "summary": "adidas Harden Vol.11 羊年配色臺灣現已發售，定價 NT$5,090，型號 LB3188，可在臺灣 adidas 官網購買，整理販售資訊。",
+      "url": "https://kenlu.net/2026/12/adidas-harden-vol-11-year-of-the-goat-release-info/",
+      "score": 17,
+      "source_origin": "candidate",
+      "published_at": "2026-12-04",
+      "publish_status": "published",
+      "source_aliases": [
+        "KENLU"
       ]
     },
     {
@@ -1134,26 +1154,6 @@
       "summary": "The Amp breathes new energy into the Ghost line-up。",
       "url": "https://www.tomsguide.com/wellness/running/i-ran-40-miles-in-the-brooks-ghost-amp-and-id-actually-buy-it-over-the-ghost-18",
       "score": 16,
-      "source_origin": "candidate",
-      "published_at": "2026-12-04",
-      "publish_status": "published",
-      "source_aliases": [
-        "Tom's Guide Running"
-      ]
-    },
-    {
-      "id": "news-www-tomsguide-com-wellness-running-i-ran-35-miles-in-the-adidas-adizero-adios-pr",
-      "type": "news",
-      "title": "I ran 35 miles in the Adidas Adizero Adios Pro Evo 3 — is the record-breaking carbon super-shoe worth its $500 price?",
-      "date": "2026-10-02",
-      "date_source": "source",
-      "article_date": "2026-10-02",
-      "first_seen_at": "2026-10-03",
-      "source": "Tom's Guide Running",
-      "category": "跑步新聞",
-      "summary": "The Pro Evo 3 burns bright and short。",
-      "url": "https://www.tomsguide.com/wellness/running/i-ran-35-miles-in-the-adidas-adizero-adios-pro-evo-3-is-the-record-breaking-carbon-super-shoe-worth-its-usd500-price",
-      "score": 15,
       "source_origin": "candidate",
       "published_at": "2026-12-04",
       "publish_status": "published",
