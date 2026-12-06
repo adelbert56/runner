@@ -1993,15 +1993,15 @@
     "cancellation_notice_url": "",
     "weather_forecast": {
       "forecast_for": "2026-12-06",
-      "updated_at": "2026-12-06T00:42:23.165Z",
+      "updated_at": "2026-12-06T04:02:54.259Z",
       "source": "Open-Meteo",
       "scope": "county",
       "location_label": "臺中市",
-      "summary": "臺中市縣市預報，毛毛雨，21-31°C，降雨機率 65%，最大風速 9 km/h",
+      "summary": "臺中市縣市預報，毛毛雨，21-31°C，降雨機率 55%，最大風速 9 km/h",
       "weather_code": 53,
       "temperature_min_c": 21.4,
       "temperature_max_c": 31.4,
-      "precipitation_probability_max": 65,
+      "precipitation_probability_max": 55,
       "wind_speed_max_kmh": 9.1
     }
   },
@@ -2052,7 +2052,7 @@
     ],
     "weather_forecast": {
       "forecast_for": "2026-12-13",
-      "updated_at": "2026-12-06T00:42:23.181Z",
+      "updated_at": "2026-12-06T04:02:54.278Z",
       "source": "Open-Meteo",
       "scope": "county",
       "location_label": "苗栗縣",
@@ -2105,7 +2105,7 @@
     "cancellation_notice_url": "",
     "weather_forecast": {
       "forecast_for": "2026-12-13",
-      "updated_at": "2026-12-06T00:42:23.194Z",
+      "updated_at": "2026-12-06T04:02:54.297Z",
       "source": "Open-Meteo",
       "scope": "county",
       "location_label": "臺中市",
@@ -2155,7 +2155,7 @@
     "scraped_at": "2026-12-04T07:08:45.052834+00:00",
     "weather_forecast": {
       "forecast_for": "2026-12-13",
-      "updated_at": "2026-12-06T00:42:23.208Z",
+      "updated_at": "2026-12-06T04:02:54.316Z",
       "source": "Open-Meteo",
       "scope": "county",
       "location_label": "南投縣",
@@ -2206,7 +2206,7 @@
     "scraped_at": "2026-12-04T07:08:45.052889+00:00",
     "weather_forecast": {
       "forecast_for": "2026-12-13",
-      "updated_at": "2026-12-06T00:42:23.221Z",
+      "updated_at": "2026-12-06T04:02:54.334Z",
       "source": "Open-Meteo",
       "scope": "county",
       "location_label": "南投縣",
