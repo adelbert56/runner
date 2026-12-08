@@ -1,5 +1,5 @@
 {
-  "scrape_date": "2026-12-04 07:08",
+  "scrape_date": "2026-12-08 11:12",
   "added": 1,
   "updated": 0,
   "total": 80,
@@ -9,14 +9,30 @@
     "台灣越野跑協會",
     "跑者廣場全國賽會"
   ],
-  "errors": [],
-  "has_errors": false,
-  "enrichment_errors": [],
+  "errors": [
+    "2026 第二屆麗晨臺中國際馬拉松||2026-12-06: iRunner: 403 Client Error: Forbidden for url: https://irunner.biji.co/2026-2livetruemarathon",
+    "第四屆國姓鹿跑—四鹿尋境・漫跑國姓||2026-12-13: iRunner: 403 Client Error: Forbidden for url: https://irunner.biji.co/2026Guomatathon?page=5667",
+    "第四屆國姓鹿跑—四鹿尋境・漫跑國姓||2026-12-13: iRunner: 403 Client Error: Forbidden for url: https://irunner.biji.co/2026Guomatathon/signup",
+    "2026 第二屆食安盃馬拉松||2026-12-19: iRunner: 403 Client Error: Forbidden for url: https://irunner.biji.co/2026Foodsafetymarathon?page=5254",
+    "2027 第九屆臺中資訊盃公益馬拉松||2027-01-24: iRunner: 403 Client Error: Forbidden for url: https://irunner.biji.co/2027TCCA/signup",
+    "2027 彰化同濟盃全國馬拉松暨兒童親子路跑||2027-02-28: iRunner: 403 Client Error: Forbidden for url: https://irunner.biji.co/2027Changhua/signup",
+    "2027 集集濁水溪半程國際馬拉松||2027-03-21: iRunner: 403 Client Error: Forbidden for url: https://irunner.biji.co/JijiTownship2027/signup"
+  ],
+  "has_errors": true,
+  "enrichment_errors": [
+    "2026 第二屆麗晨臺中國際馬拉松||2026-12-06: iRunner: 403 Client Error: Forbidden for url: https://irunner.biji.co/2026-2livetruemarathon",
+    "第四屆國姓鹿跑—四鹿尋境・漫跑國姓||2026-12-13: iRunner: 403 Client Error: Forbidden for url: https://irunner.biji.co/2026Guomatathon?page=5667",
+    "第四屆國姓鹿跑—四鹿尋境・漫跑國姓||2026-12-13: iRunner: 403 Client Error: Forbidden for url: https://irunner.biji.co/2026Guomatathon/signup",
+    "2026 第二屆食安盃馬拉松||2026-12-19: iRunner: 403 Client Error: Forbidden for url: https://irunner.biji.co/2026Foodsafetymarathon?page=5254",
+    "2027 第九屆臺中資訊盃公益馬拉松||2027-01-24: iRunner: 403 Client Error: Forbidden for url: https://irunner.biji.co/2027TCCA/signup",
+    "2027 彰化同濟盃全國馬拉松暨兒童親子路跑||2027-02-28: iRunner: 403 Client Error: Forbidden for url: https://irunner.biji.co/2027Changhua/signup",
+    "2027 集集濁水溪半程國際馬拉松||2027-03-21: iRunner: 403 Client Error: Forbidden for url: https://irunner.biji.co/JijiTownship2027/signup"
+  ],
   "enrichment_blocked": [
     "2026 Miaoli Fun Young！跑酷越野障礙賽||2026-12-19: bao-ming: parse failed (bot_gate: bao-ming returned a security challenge page)",
     "2027 第九屆龍虎鳳越野||2027-01-09: bao-ming: parse failed (bot_gate: bao-ming returned a security challenge page)",
     "2027 浪漫台三~戀戀大湖草莓文化嘉年華馬拉松||2027-02-27: bao-ming: parse failed (bot_gate: bao-ming returned a security challenge page)",
     "2027 The North Face 100 谷關越野挑戰賽||2027-04-25: bao-ming: parse failed (bot_gate: bao-ming returned a security challenge page)"
   ],
-  "has_enrichment_errors": false
+  "has_enrichment_errors": true
 }

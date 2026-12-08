@@ -1,33 +1,33 @@
 {
-  "generated_at": "2026-12-04T07:10:13.811Z",
-  "basis_date": "2026-12-04",
+  "generated_at": "2026-12-08T11:16:18.847Z",
+  "basis_date": "2026-12-08",
   "items": [
     {
       "platform": "運動筆記",
-      "total": 16,
-      "official_direct": 12,
+      "total": 17,
+      "official_direct": 13,
       "verified": 16,
-      "missing": 7,
+      "missing": 8,
       "opened_gap": 0,
       "date_anomaly": 0,
-      "due_now": 1,
+      "due_now": 2,
       "sample_races": [
+        "追火星熱身馬拉松",
         "2026 KOF拳皇公益主題路跑",
-        "TOYOTA RUN 台中 視障專場",
-        "2026 第五屆泰安烏嘎彥原鄉秘境森林馬拉松"
+        "TOYOTA RUN 台中 視障專場"
       ],
-      "complete_rate": "56%",
-      "official_direct_rate": "75%",
-      "verified_rate": "100%",
-      "score": 78,
+      "complete_rate": "53%",
+      "official_direct_rate": "76%",
+      "verified_rate": "94%",
+      "score": 76,
       "status": "可用需觀察"
     },
     {
       "platform": "Lohas",
-      "total": 15,
+      "total": 14,
       "official_direct": 14,
-      "verified": 15,
-      "missing": 2,
+      "verified": 14,
+      "missing": 1,
       "opened_gap": 0,
       "date_anomaly": 0,
       "due_now": 2,
@@ -36,10 +36,10 @@
         "2026年FUN電多巴胺路跑嘉年華",
         "2026 臺中國際馬拉松-酷城市．酷運動 水岸花都"
       ],
-      "complete_rate": "87%",
-      "official_direct_rate": "93%",
+      "complete_rate": "93%",
+      "official_direct_rate": "100%",
       "verified_rate": "100%",
-      "score": 94,
+      "score": 98,
       "status": "穩定"
     },
     {
@@ -70,7 +70,7 @@
       "missing": 4,
       "opened_gap": 0,
       "date_anomaly": 0,
-      "due_now": 0,
+      "due_now": 1,
       "sample_races": [
         "2026 BOBDOG RUN(台中場)",
         "2026 松鶴越野",
@@ -90,7 +90,7 @@
       "missing": 7,
       "opened_gap": 0,
       "date_anomaly": 0,
-      "due_now": 3,
+      "due_now": 1,
       "sample_races": [
         "夏日馬拉松 - 南投埔里場",
         "2026 梨山水蜜桃路跑",
