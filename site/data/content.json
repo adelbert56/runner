@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T01:31:34.171Z",
+  "generated_at": "2026-12-09T12:48:17.161Z",
   "items": [
     {
       "id": "news-kenlu-net-2026-10-nike-caitlin-1-review",
@@ -382,26 +382,6 @@
       ]
     },
     {
-      "id": "news-kenlu-net-2026-10-loewe-x-on-cloudsolo-hikercloudtilt-cosmic-news",
-      "type": "news",
-      "title": "LOEWE × On 聯名登山鞋登場！Cloudsolo Hiker、Cloudtilt Cosmic 10/15 上市",
-      "date": "2026-10-14",
-      "date_source": "source",
-      "article_date": "2026-10-14",
-      "first_seen_at": "2026-10-16",
-      "source": "KENLU",
-      "category": "跑步新聞",
-      "summary": "持續合作多年的 LOEWE 與 On，正式發表 2026 秋冬全新鞋履與服裝系列。本季以藝術探索與身體律動為核心，推出兩款全新鞋履，以及兼具機能性與設計感的服裝單品。",
-      "url": "https://kenlu.net/2026/10/loewe-x-on-cloudsolo-hikercloudtilt-cosmic-news/",
-      "score": 15,
-      "source_origin": "candidate",
-      "published_at": "2026-12-09",
-      "publish_status": "published",
-      "source_aliases": [
-        "KENLU"
-      ]
-    },
-    {
       "id": "news-bouncin-net-p-news-new-stuff-6322-puma-sincerely-christmas-gift-box-2026",
       "type": "news",
       "title": "PUMA 推出「Sincerely, PUMA」聖誕限定禮盒 Tackle、Tacklette 系列鞋款搭配專屬節日好禮",
@@ -602,23 +582,43 @@
       ]
     },
     {
-      "id": "news-kenlu-net-2026-12-2027-nat-geo-run-trash-news",
+      "id": "news-www-don1don-com-archives-243837-e6-8a-8a-e6-8f-a1-e8-b3-bd-e5-ad-a3-e5-be-8c-e7-",
       "type": "news",
-      "title": "官方新聞 / 2027 國家地理路跑 3 月 14 日開跑！金曲樂團 TRASH 賽後開唱，報名 1 月 7 日截止",
-      "date": "2026-12-08",
+      "title": "把握賽季後的訓練黃金期！全面提升馬拉松備戰實力，BROOKS《春季跑力進化訓練營》開放報名",
+      "date": "2026-12-09",
       "date_source": "first_seen",
       "article_date": "",
-      "first_seen_at": "2026-12-08",
-      "source": "KENLU",
+      "first_seen_at": "2026-12-09",
+      "source": "動一動",
       "category": "賽事資訊",
-      "summary": "2027 國家地理路跑 3 月 14 日在台北舉行，設 21K、10K、5K 共五組，報名至 1 月 7 日 23:59 截止；寄物改用大會衣保袋，賽後由 TRASH 演出，完賽獎牌以石虎為主題。",
-      "url": "https://kenlu.net/2026/12/2027-nat-geo-run-trash-news/",
+      "summary": "跑步的進步，從來不是一蹴可幾，而是來自每一次訓練的累積，以及對自己身體與能力的持續認識。",
+      "url": "https://www.don1don.com/archives/243837/%e6%8a%8a%e6%8f%a1%e8%b3%bd%e5%ad%a3%e5%be%8c%e7%9a%84%e8%a8%93%e7%b7%b4%e9%bb%83%e9%87%91%e6%9c%9f%ef%bc%81%e5%85%a8%e9%9d%a2%e6%8f%90%e5%8d%87%e9%a6%ac%e6%8b%89%e6%9d%be%e5%82%99%e6%88%b0%e5%af%a6",
+      "score": 8,
+      "source_origin": "candidate",
+      "published_at": "2026-12-09",
+      "publish_status": "published",
+      "source_aliases": [
+        "動一動"
+      ]
+    },
+    {
+      "id": "news-www-don1don-com-archives-243831-e9-87-91-e6-9b-b2-e6-a8-82-e5-9c-98trash-e3-80-8",
+      "type": "news",
+      "title": "金曲樂團TRASH《2027 國家地理路跑》賽後登台演出！ 報名人數破萬進入最終倒數，熱邀跑者一起為永續狂歡",
+      "date": "2026-12-09",
+      "date_source": "first_seen",
+      "article_date": "",
+      "first_seen_at": "2026-12-09",
+      "source": "動一動",
+      "category": "賽事資訊",
+      "summary": "一年一度的《2027 國家地理路跑 NAT GEO RUN》將於2027年3月14日在台北盛大登場！活動消息公布至今，已吸引超過萬人熱情響應報名，延續國家地理路跑「為地球而跑」的核心精神，以實際行動支持環境永續，同時享受跑步帶來的運動樂趣。",
+      "url": "https://www.don1don.com/archives/243831/%e9%87%91%e6%9b%b2%e6%a8%82%e5%9c%98trash%e3%80%8a2027-%e5%9c%8b%e5%ae%b6%e5%9c%b0%e7%90%86%e8%b7%af%e8%b7%91%e3%80%8b%e8%b3%bd%e5%be%8c%e7%99%bb%e5%8f%b0%e6%bc%94%e5%87%ba%ef%bc%81-%e5%a0%b1%e5%90%8d",
       "score": 7,
       "source_origin": "candidate",
       "published_at": "2026-12-09",
       "publish_status": "published",
       "source_aliases": [
-        "KENLU"
+        "動一動"
       ]
     },
     {
@@ -659,26 +659,6 @@
       "publish_status": "published",
       "source_aliases": [
         "KENLU"
-      ]
-    },
-    {
-      "id": "news-www-womenshealthmag-com-tw-fitness-work-outs-a74601459-squat-benefits-proper-for",
-      "type": "news",
-      "title": "最該做的運動不是跑步、不是跳繩！每天做「這動作」強化下半身肌力，還有5大好處一次看",
-      "date": "2026-12-03",
-      "date_source": "source",
-      "article_date": "2026-12-03",
-      "first_seen_at": "2026-12-04",
-      "source": "Women's Health Taiwan",
-      "category": "入門知識",
-      "summary": "一次了解深蹲5大好處、正確姿勢與初學者訓練建議。",
-      "url": "https://www.womenshealthmag.com/tw/fitness/work-outs/a74601459/squat-benefits-proper-form/",
-      "score": 7,
-      "source_origin": "candidate",
-      "published_at": "2026-12-09",
-      "publish_status": "published",
-      "source_aliases": [
-        "Women's Health Taiwan"
       ]
     },
     {
@@ -922,6 +902,26 @@
       ]
     },
     {
+      "id": "news-www-womenshealthmag-com-tw-fitness-work-outs-a74645467-vigorous-exercise-intensi",
+      "type": "news",
+      "title": "不是跑越久越健康！歐洲頂級期刊揭：「運動強度」是抗老關鍵，5分鐘高強度訓練降低慢性病風險",
+      "date": "2026-12-09",
+      "date_source": "source",
+      "article_date": "2026-12-09",
+      "first_seen_at": "2026-12-09",
+      "source": "Women's Health Taiwan",
+      "category": "訓練",
+      "summary": "想提升跑步表現、維持心血管健康，不一定只能增加跑步里程！",
+      "url": "https://www.womenshealthmag.com/tw/fitness/work-outs/a74645467/vigorous-exercise-intensity-health-benefits/",
+      "score": 5,
+      "source_origin": "candidate",
+      "published_at": "2026-12-09",
+      "publish_status": "published",
+      "source_aliases": [
+        "Women's Health Taiwan"
+      ]
+    },
+    {
       "id": "news-www-womenshealthmag-com-tw-fitness-celeb-workoutsecret-g74637326-twice-tzuyu-wei",
       "type": "news",
       "title": "不是靠挨餓、也不是瘋狂跑步！TWICE子瑜170cm水蛇腰養成術：6招減脂飲食與皮拉提斯秘訣大公開",
@@ -1042,26 +1042,6 @@
       ]
     },
     {
-      "id": "news-www-womenshealthmag-com-tw-fitness-work-outs-g74606822-run-then-walk-benefit",
-      "type": "news",
-      "title": "比超慢跑更燃脂！哈佛期刊大推「1運動」，跑1分鐘走4分鐘速瘦減腰圍",
-      "date": "2026-12-04",
-      "date_source": "source",
-      "article_date": "2026-12-04",
-      "first_seen_at": "2026-12-05",
-      "source": "Women's Health Taiwan",
-      "category": "跑步新聞",
-      "summary": "跑走法（Run then walk）是什麼？跟超慢跑有什麼差別？",
-      "url": "https://www.womenshealthmag.com/tw/fitness/work-outs/g74606822/run-then-walk-benefit/",
-      "score": 4,
-      "source_origin": "candidate",
-      "published_at": "2026-12-09",
-      "publish_status": "published",
-      "source_aliases": [
-        "Women's Health Taiwan"
-      ]
-    },
-    {
       "id": "news-irsports-com-tw-w-bd-1575",
       "type": "news",
       "title": "IR跑步科學｜賽前三週，跑量要怎麼減？ | 部落格 | IR SPORTS 跑創運動",
@@ -1120,6 +1100,23 @@
       "source_aliases": [
         "運動筆記"
       ]
+    },
+    {
+      "id": "news-kenlu-net-2026-09-on-lightspray-cloudmonster-3-hyper-review-by-sam",
+      "type": "news",
+      "title": "勘履鞋評 / 從三小時到三分鐘，On Cloudmonster 3 Hyper LS 不單純只想做雙更好的鞋，它開了一條新路",
+      "date": "2026-09-23",
+      "date_source": "first_seen",
+      "article_date": "",
+      "first_seen_at": "2026-09-23",
+      "source": "KENLU",
+      "category": "跑鞋裝備",
+      "summary": "大家好，我是勘履的 Sam。身為一位編輯，平常滿喜歡換穿各家跑鞋，這次卻遇上了新考驗！就像是電動車，沒開過特斯拉也騎過 WEMO，幾乎是從靜止出發的瞬間，你就知道那體驗大大不同；想當年(?)馬車遇到汽車、汽車遇到電車，總是會有不少問題讓人懷疑、也有大批質疑得克服，On 創新總監 Scott Magu...",
+      "url": "https://kenlu.net/2026/09/on-lightspray-cloudmonster-3-hyper-review-by-sam/",
+      "score": 30,
+      "source_origin": "archive",
+      "published_at": "2026-12-09",
+      "publish_status": "published"
     },
     {
       "id": "news-www-tomsguide-com-wellness-running-i-ran-40-miles-in-the-brooks-hyperion-max-4-h",
@@ -1202,26 +1199,6 @@
       ]
     },
     {
-      "id": "shoe-kenlu-net-2026-12-the-running-event-2026-hoka-running-shoes-news",
-      "type": "shoe",
-      "title": "勘履滑手機 / The Running Event 登場！HOKA 2027 年四款跑鞋搶先看，中底全面換新",
-      "date": "2026-12-08",
-      "date_source": "first_seen",
-      "article_date": "",
-      "first_seen_at": "2026-12-08",
-      "source": "KENLU",
-      "category": "跑鞋新品",
-      "summary": "這雙鞋目前以「跑鞋新品」定位收錄。先看用途、腳感、穩定、重量與價格，再決定是否放進跑鞋輪替。",
-      "url": "https://kenlu.net/2026/12/the-running-event-2026-hoka-running-shoes-news/",
-      "score": 25,
-      "source_origin": "candidate",
-      "published_at": "2026-12-09",
-      "publish_status": "published",
-      "source_aliases": [
-        "KENLU"
-      ]
-    },
-    {
       "id": "shoe-www-womenshealthmag-com-tw-fashion-equipment-a74565685-adidas-adizero-evo-sl-2",
       "type": "shoe",
       "title": "adidas ADIZERO EVO SL 2 登場！全新中底科技、重量、售價一次看【跑鞋速報】",
@@ -1294,6 +1271,46 @@
       "summary": "這雙鞋目前以「跑鞋新品」定位收錄。先看用途、腳感、穩定、重量與價格，再決定是否放進跑鞋輪替。",
       "url": "https://kenlu.net/2026/11/asics-blast-tenka-pack-release-info/",
       "score": 25,
+      "source_origin": "candidate",
+      "published_at": "2026-12-09",
+      "publish_status": "published",
+      "source_aliases": [
+        "KENLU"
+      ]
+    },
+    {
+      "id": "shoe-kenlu-net-2026-12-the-running-event-2026-brooks-running-shoes-news",
+      "type": "shoe",
+      "title": "勘履滑手機 / Ghost、Glycerin 全換 DNA RISE TUNED 中底！BROOKS 2027 年五款跑鞋搶先看",
+      "date": "2026-12-09",
+      "date_source": "first_seen",
+      "article_date": "",
+      "first_seen_at": "2026-12-09",
+      "source": "KENLU",
+      "category": "日常訓練",
+      "summary": "這雙鞋目前以「日常訓練」定位收錄。適合輕鬆跑、恢復跑與日常累積里程，是多數跑者第一雙主力鞋的優先選項。",
+      "url": "https://kenlu.net/2026/12/the-running-event-2026-brooks-running-shoes-news/",
+      "score": 23,
+      "source_origin": "candidate",
+      "published_at": "2026-12-09",
+      "publish_status": "published",
+      "source_aliases": [
+        "KENLU"
+      ]
+    },
+    {
+      "id": "shoe-kenlu-net-2026-12-the-running-event-2026-on-running-line-up-news",
+      "type": "shoe",
+      "title": "勘履滑手機 / 中底泡棉迎來大換血！On 2027 年跑鞋重點總整理，Cloudmonster 4 搶先看",
+      "date": "2026-12-09",
+      "date_source": "first_seen",
+      "article_date": "",
+      "first_seen_at": "2026-12-09",
+      "source": "KENLU",
+      "category": "長距離緩震",
+      "summary": "這雙鞋目前以「長距離緩震」定位收錄。適合長跑、恢復跑與累積里程，挑選時要看後段穩定，不只看剛試穿的彈感。",
+      "url": "https://kenlu.net/2026/12/the-running-event-2026-on-running-line-up-news/",
+      "score": 23,
       "source_origin": "candidate",
       "published_at": "2026-12-09",
       "publish_status": "published",
@@ -1542,26 +1559,6 @@
       ]
     },
     {
-      "id": "shoe-global-hk01-com-e8-b7-91-e6-ad-a5-60401024-e8-b7-91-e9-9e-8b-e6-8e-a8-e8-8d-90-a",
-      "type": "shoe",
-      "title": "跑鞋推荐｜ASICS YOGIRI SPEED实测 硬朗跑感适合短途配速跑",
-      "date": "2026-10-19",
-      "date_source": "first_seen",
-      "article_date": "",
-      "first_seen_at": "2026-10-19",
-      "source": "HK01 跑步",
-      "category": "跑鞋新品",
-      "summary": "這雙鞋目前以「跑鞋新品」定位收錄。先看用途、腳感、穩定、重量與價格，再決定是否放進跑鞋輪替。",
-      "url": "https://global.hk01.com/%E8%B7%91%E6%AD%A5/60401024/%E8%B7%91%E9%9E%8B%E6%8E%A8%E8%8D%90-asics-yogiri-speed%E5%AE%9E%E6%B5%8B-%E7%A1%AC%E6%9C%97%E8%B7%91%E6%84%9F%E9%80%82%E5%90%88%E7%9F%AD%E9%80%94%E9%85%8D%E9%80%9F%E8%B7%91",
-      "score": 15,
-      "source_origin": "candidate",
-      "published_at": "2026-12-09",
-      "publish_status": "published",
-      "source_aliases": [
-        "HK01 跑步"
-      ]
-    },
-    {
       "id": "shoe-kenlu-net-2026-11-skechers-aero-elite-review-by-coach-hsiang",
       "type": "shoe",
       "title": "勘履鞋評 / 阿祥教練破風實測 SKECHERS AERO ELITE，三種課表感受它的快！",
@@ -1622,23 +1619,23 @@
       ]
     },
     {
-      "id": "shoe-www-hk01-com-e8-b7-91-e6-ad-a5-60415945-e6-b8-a3-e9-a6-ac-e5-82-99-e6-88-b0-e8-b",
+      "id": "shoe-kenlu-net-2026-12-the-running-event-2026-hoka-running-shoes-news",
       "type": "shoe",
-      "title": "跑鞋推薦｜Tempo Run跑鞋三大準則 資深教練點評有碳板Vs無碳板",
-      "date": "2026-11-29",
+      "title": "勘履滑手機 / The Running Event 登場！HOKA 2027 年四款跑鞋搶先看，中底全面換新",
+      "date": "2026-12-08",
       "date_source": "first_seen",
       "article_date": "",
-      "first_seen_at": "2026-11-29",
-      "source": "HK01 跑步",
-      "category": "競速",
-      "summary": "這雙鞋目前以「競速」定位收錄。適合放在比賽日、節奏跑與間歇課，週跑量還不穩時不要拿來天天穿。",
-      "url": "https://www.hk01.com/%E8%B7%91%E6%AD%A5/60415945/%E6%B8%A3%E9%A6%AC%E5%82%99%E6%88%B0%E8%B7%91%E9%9E%8B%E6%8E%A8%E8%96%A6-tempo-run%E9%81%B8%E9%9E%8B%E4%B8%89%E5%A4%A7%E6%BA%96%E5%89%87%E8%88%87%E6%95%99%E7%B7%B4%E9%BB%9E%E8%A9%95%E7%A2%B3%E6%9D%BF%E5%B7%AE%E7%95%B0",
-      "score": 15,
-      "source_origin": "candidate",
+      "first_seen_at": "2026-12-08",
+      "source": "KENLU",
+      "category": "跑鞋新品",
+      "summary": "這雙鞋目前以「跑鞋新品」定位收錄。先看用途、腳感、穩定、重量與價格，再決定是否放進跑鞋輪替。",
+      "url": "https://kenlu.net/2026/12/the-running-event-2026-hoka-running-shoes-news/",
+      "score": 24,
+      "source_origin": "archive",
       "published_at": "2026-12-09",
       "publish_status": "published",
       "source_aliases": [
-        "HK01 跑步"
+        "KENLU"
       ]
     },
     {
