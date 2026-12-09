@@ -2074,7 +2074,7 @@
     ],
     "weather_forecast": {
       "forecast_for": "2026-12-13",
-      "updated_at": "2026-12-08T23:40:14.912Z",
+      "updated_at": "2026-12-09T00:06:02.227Z",
       "source": "Open-Meteo",
       "scope": "county",
       "location_label": "苗栗縣",
@@ -2127,7 +2127,7 @@
     "cancellation_notice_url": "",
     "weather_forecast": {
       "forecast_for": "2026-12-13",
-      "updated_at": "2026-12-08T23:40:14.948Z",
+      "updated_at": "2026-12-09T00:06:02.249Z",
       "source": "Open-Meteo",
       "scope": "county",
       "location_label": "臺中市",
@@ -2177,7 +2177,7 @@
     "scraped_at": "2026-12-08T11:12:47.204273+00:00",
     "weather_forecast": {
       "forecast_for": "2026-12-13",
-      "updated_at": "2026-12-08T23:40:14.984Z",
+      "updated_at": "2026-12-09T00:06:02.270Z",
       "source": "Open-Meteo",
       "scope": "county",
       "location_label": "南投縣",
@@ -2228,7 +2228,7 @@
     "scraped_at": "2026-12-08T11:12:47.204344+00:00",
     "weather_forecast": {
       "forecast_for": "2026-12-13",
-      "updated_at": "2026-12-08T23:40:15.018Z",
+      "updated_at": "2026-12-09T00:06:02.291Z",
       "source": "Open-Meteo",
       "scope": "county",
       "location_label": "南投縣",
