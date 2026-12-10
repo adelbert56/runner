@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-08T11:16:18.847Z",
-  "basis_date": "2026-12-08",
+  "generated_at": "2026-12-10T11:24:49.586Z",
+  "basis_date": "2026-12-10",
   "items": [
     {
       "platform": "運動筆記",
@@ -9,7 +9,7 @@
       "verified": 16,
       "missing": 8,
       "opened_gap": 0,
-      "date_anomaly": 0,
+      "date_anomaly": 1,
       "due_now": 2,
       "sample_races": [
         "追火星熱身馬拉松",
@@ -19,14 +19,14 @@
       "complete_rate": "53%",
       "official_direct_rate": "76%",
       "verified_rate": "94%",
-      "score": 76,
+      "score": 75,
       "status": "可用需觀察"
     },
     {
       "platform": "Lohas",
-      "total": 14,
-      "official_direct": 14,
-      "verified": 14,
+      "total": 15,
+      "official_direct": 15,
+      "verified": 15,
       "missing": 1,
       "opened_gap": 0,
       "date_anomaly": 0,
@@ -64,22 +64,22 @@
     },
     {
       "platform": "bao-ming",
-      "total": 11,
-      "official_direct": 11,
-      "verified": 11,
-      "missing": 4,
+      "total": 12,
+      "official_direct": 12,
+      "verified": 12,
+      "missing": 5,
       "opened_gap": 0,
       "date_anomaly": 0,
-      "due_now": 1,
+      "due_now": 2,
       "sample_races": [
         "2026 BOBDOG RUN(台中場)",
         "2026 松鶴越野",
         "115 年運動i臺灣2.0計畫-北屯區路跑樂活嘉年華"
       ],
-      "complete_rate": "64%",
+      "complete_rate": "58%",
       "official_direct_rate": "100%",
       "verified_rate": "100%",
-      "score": 87,
+      "score": 85,
       "status": "穩定"
     },
     {
