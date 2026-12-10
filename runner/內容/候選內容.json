@@ -87,13 +87,7 @@
     "suggested_for": "待判斷",
     "runner_takeaway": "待代理人摘要",
     "publish_status": "candidate",
-    "description": "Team ASICS 周鴻宇實測 GEL-SLOWCUSH 恢復跑：FF LUXE+ 中底配後跟 PureGEL+，前掌 40mm、後跟 48mm，臺灣定價 5,980 元。",
-    "source_aliases": [
-      "KENLU"
-    ],
-    "first_seen_at": "2026-12-10",
-    "last_seen_at": "2026-12-10",
-    "seen_count": 2
+    "description": "Team ASICS 周鴻宇實測 GEL-SLOWCUSH 恢復跑：FF LUXE+ 中底配後跟 PureGEL+，前掌 40mm、後跟 48mm，臺灣定價 5,980 元。"
   },
   {
     "checked_at": "2026-12-10",
@@ -184,7 +178,7 @@
     ],
     "first_seen_at": "2026-12-10",
     "last_seen_at": "2026-12-10",
-    "seen_count": 3
+    "seen_count": 2
   },
   {
     "checked_at": "2026-12-10",
@@ -225,6 +219,20 @@
     "checked_at": "2026-12-10",
     "source": "KENLU",
     "source_type": "跑鞋評測 / 裝備情報",
+    "title": "勘履滑手機 / 日訓鞋也有競速腳感？MIZUNO 2027 年跑鞋總整理 從 NEO ZEN 3 看起",
+    "url": "https://kenlu.net/2026/12/the-running-event-2026-mizuno-line-up-news/",
+    "category": "跑鞋新品",
+    "score": 21,
+    "article_date": "",
+    "suggested_for": "待判斷",
+    "runner_takeaway": "待代理人摘要",
+    "publish_status": "candidate",
+    "description": "MIZUNO 在 The Running Event 2026 展出 2027 年新鞋，NEO ZEN 3 前掌首度加入 ENERZY XP，定價 160 美金；WAVE SKY 10 則以 170 美金、明年 2 月登場。"
+  },
+  {
+    "checked_at": "2026-12-10",
+    "source": "KENLU",
+    "source_type": "跑鞋評測 / 裝備情報",
     "title": "勘履滑手機 / 怕你跑步熱到，Nike 直接做了兩雙洞洞跑鞋！",
     "url": "https://kenlu.net/2026/11/nike-radical-airflow-pegasus-plus-2-trail-news/",
     "category": "跑鞋新品",
@@ -260,20 +268,6 @@
     "checked_at": "2026-12-10",
     "source": "KENLU",
     "source_type": "跑鞋評測 / 裝備情報",
-    "title": "上市速報 / Nike Ja 4 High ‘Ja-Mas’ EP 臺灣販售資訊整理",
-    "url": "https://kenlu.net/2026/12/nike-ja-4-high-ja-mas-ep-release-info/",
-    "category": "跑步新聞",
-    "score": 21,
-    "article_date": "",
-    "suggested_for": "待判斷",
-    "runner_takeaway": "待代理人摘要",
-    "publish_status": "candidate",
-    "description": "Nike Ja 4 High ‘Ja-Mas’ EP（IZ2536-300）12 月 4 日起臺灣發售，售價 NT$5,000，摩曼頓 Momentum 已公布販售資訊。"
-  },
-  {
-    "checked_at": "2026-12-10",
-    "source": "KENLU",
-    "source_type": "跑鞋評測 / 裝備情報",
     "title": "官方新聞 / ASICS 年度壓軸鉅獻 GEL-NIMBUS 23 緩震進化再升級",
     "url": "https://kenlu.net/2020/12/asics-gel-nimbus-23-official-images/",
     "category": "跑鞋新品",
@@ -283,6 +277,20 @@
     "runner_takeaway": "待代理人摘要",
     "publish_status": "candidate",
     "description": "ASICS 於 2020 年末壓軸推出全新一代旗艦緩衝型跑鞋 GEL-NIMBUS 23，以提供長距離跑步的舒適和保護效果著名，新一代不但強化中底支撐結構，增加亞瑟膠含量，且針對不同性別的差異化設計，將柔軟緩震和運動效能提升到全新層次，帶給跑者全面升級的舒適腳感體驗。"
+  },
+  {
+    "checked_at": "2026-12-10",
+    "source": "KENLU",
+    "source_type": "跑鞋評測 / 裝備情報",
+    "title": "新聞分享 / 鞋底踩出 King 的爪印！Tekken x Nike Air Max 1 Low Poly ‘King’ 與系列服飾登場",
+    "url": "https://kenlu.net/2026/12/tekken-nike-air-max-1-low-poly-king-news/",
+    "category": "跑步新聞",
+    "score": 19,
+    "article_date": "",
+    "suggested_for": "待判斷",
+    "runner_takeaway": "待代理人摘要",
+    "publish_status": "candidate",
+    "description": "Tekken x Nike Air Max 1 Low Poly ‘King’ 以《鐵拳 3》摔角手 King 為題，豹紋馬毛配上爪印大底，鞋款與系列服飾 12 月 18 日於臺灣 Nike 官網推出。"
   },
   {
     "checked_at": "2026-12-10",
@@ -448,6 +456,20 @@
     "checked_at": "2026-12-10",
     "source": "KENLU",
     "source_type": "跑鞋評測 / 裝備情報",
+    "title": "新聞分享 / Nike PG 2.5 復刻消息公開，Paul George 已在場上穿回",
+    "url": "https://kenlu.net/2026/12/nike-pg-2-5-retro/",
+    "category": "跑步新聞",
+    "score": 13,
+    "article_date": "",
+    "suggested_for": "待判斷",
+    "runner_takeaway": "待代理人摘要",
+    "publish_status": "candidate",
+    "description": "Nike PG 2.5 復刻商品照曝光，兩款都是元祖配色，外電指出以 EP 版推出、定價 110 美金，據傳在中國上市；Paul George 近期比賽也穿回 PG 2.5。"
+  },
+  {
+    "checked_at": "2026-12-10",
+    "source": "KENLU",
+    "source_type": "跑鞋評測 / 裝備情報",
     "title": "漫步雲端的新感受 / ASICS GEL-NIMBUS 29 從腳感到視覺全面進化",
     "url": "https://kenlu.net/2026/12/asics-gel-nimbus-29-feature/",
     "category": "補給",
@@ -604,17 +626,17 @@
   },
   {
     "checked_at": "2026-12-10",
-    "source": "KENLU",
-    "source_type": "跑鞋評測 / 裝備情報",
-    "title": "勘履滑手機 / Ghost、Glycerin 全換 DNA RISE TUNED 中底！BROOKS 2027 年五款跑鞋搶先看",
-    "url": "https://kenlu.net/2026/12/the-running-event-2026-brooks-running-shoes-news/",
+    "source": "動一動",
+    "source_type": "跑鞋新品 / 跑步專題",
+    "title": "SAUCONY 輕量競速鞋 ENDORPHIN SPEED 6 馬拉松運動博覽會限量首賣",
+    "url": "https://www.don1don.com/archives/243881/saucony-%e8%bc%95%e9%87%8f%e7%ab%b6%e9%80%9f%e9%9e%8b-endorphin-speed-6-%e9%a6%ac%e6%8b%89%e6%9d%be%e9%81%8b%e5%8b%95%e5%8d%9a%e8%a6%bd%e6%9c%83%e9%99%90%e9%87%8f%e9%a6%96%e8%b3%a3",
     "category": "跑鞋新品",
-    "score": 23,
+    "score": 18,
     "article_date": "",
     "suggested_for": "待判斷",
     "runner_takeaway": "待代理人摘要",
     "publish_status": "candidate",
-    "description": "BROOKS 在 The Running Event 2026 公開 2027 年五款跑鞋，Ghost 19、Glycerin 24 等全換 DNA RISE 中底，Glycerin 24 定價美金 175 元、2027 年 2 月發售。"
+    "description": "12月正值台灣路跑賽事高峰，年度體壇盛事「臺北馬拉松」也將於12月20日熱血開跑。美國百年專業跑鞋品牌 SAUCONY 宣布，將於本屆「馬拉松運動博覽會」搶先曝光品牌輕量競速系列最新力作——ENDORPHIN SPEED 6（CITRON限定配色），一雙兼具競速效率、速度訓練與日"
   },
   {
     "checked_at": "2026-12-10",
@@ -1125,6 +1147,26 @@
   },
   {
     "checked_at": "2026-12-10",
+    "source": "動一動",
+    "source_type": "跑鞋新品 / 跑步專題",
+    "title": "東吳國際超級馬拉松 選手跑 24 小時要穿甚麼鞋",
+    "url": "https://www.don1don.com/archives/243889/%e6%9d%b1%e5%90%b3%e5%9c%8b%e9%9a%9b%e8%b6%85%e7%b4%9a%e9%a6%ac%e6%8b%89%e6%9d%be-%e9%81%b8%e6%89%8b%e8%b7%91-24-%e5%b0%8f%e6%99%82%e8%a6%81%e7%a9%bf%e7%94%9a%e9%ba%bc%e9%9e%8b",
+    "category": "訓練",
+    "score": 7,
+    "article_date": "",
+    "suggested_for": "待判斷",
+    "runner_takeaway": "待代理人摘要",
+    "publish_status": "candidate",
+    "description": "今年總共有 37 位選手，所有跑鞋累積了一共 7332.8 公里，共有九位選手達到國際超級馬拉松總會（IAU）國際級成績標準，男子組由印度選手阿瑪爾．辛格．德萬達 Amar Singh DEVANDA 以 290.8 公里奪冠，他穿著的",
+    "source_aliases": [
+      "動一動"
+    ],
+    "first_seen_at": "2026-12-10",
+    "last_seen_at": "2026-12-10",
+    "seen_count": 4
+  },
+  {
+    "checked_at": "2026-12-10",
     "source": "KENLU",
     "source_type": "跑鞋評測 / 裝備情報",
     "title": "勘履特搜 / 愛到想再來一雙？！盤點 2026 年那些讓編輯們想備份的鞋款",
@@ -1213,6 +1255,20 @@
     "runner_takeaway": "待代理人摘要",
     "publish_status": "candidate",
     "description": "旋鈕鞋帶比傳統鞋帶更適合跑步嗎？從足背壓力、脛前肌活化、穿脫效率與舒適度，解析不同鞋帶系統對跑步體驗的影響。"
+  },
+  {
+    "checked_at": "2026-12-10",
+    "source": "Women's Health Taiwan",
+    "source_type": "跑鞋選購 / 健康訓練",
+    "title": "走路腰酸背痛怎麼辦？足科醫師推薦7雙「久走不累鞋」，HOKA、New Balance都上榜",
+    "url": "https://www.womenshealthmag.com/tw/fashion/equipment/a73237702/best-shoes-for-back-pain-recommend/",
+    "category": "入門知識",
+    "score": 11,
+    "article_date": "2026-12-03",
+    "suggested_for": "待判斷",
+    "runner_takeaway": "待代理人摘要",
+    "publish_status": "candidate",
+    "description": "一雙具備良好支撐與緩震設計的鞋子，可能就是改善不適的關鍵。"
   },
   {
     "checked_at": "2026-12-10",
@@ -1314,27 +1370,6 @@
   },
   {
     "checked_at": "2026-12-10",
-    "source": "KENLU",
-    "source_type": "跑鞋評測 / 裝備情報",
-    "title": "蘇格蘭粗花呢遇上戶外鞋！MERRELL × HARRIS TWEED 登場，台灣引進 2 款",
-    "url": "https://kenlu.net/2026/10/merrell-x-harris-tweed-2026-collaboration-news/",
-    "category": "跑步新聞",
-    "score": 11,
-    "article_date": "2026-10-20",
-    "suggested_for": "待判斷",
-    "runner_takeaway": "待代理人摘要",
-    "publish_status": "candidate",
-    "description": "當戶外鞋遇上了主要是在保暖的毛呢，會是什麼樣的光景，MERRELL 與來自蘇格蘭西北部的 HARRIS TWEED 的合作，給了最新的示範，MERRELL × HARRIS TWEED 包括了CHAM REDUX SE、JUNGLE MOC、MOAB2 SLIDE SE 與 RELAY LACE",
-    "source_aliases": [
-      "KENLU",
-      "KENLU 越野"
-    ],
-    "first_seen_at": "2026-12-10",
-    "last_seen_at": "2026-12-10",
-    "seen_count": 2
-  },
-  {
-    "checked_at": "2026-12-10",
     "source": "動一動",
     "source_type": "跑鞋新品 / 跑步專題",
     "title": "MOMENTUM RUN 跑步體驗店登場 台北台南雙站開跑 打造跑者新基地",
@@ -1373,7 +1408,13 @@
     "suggested_for": "待判斷",
     "runner_takeaway": "待代理人摘要",
     "publish_status": "candidate",
-    "description": "一年一度的《2027 國家地理路跑 NAT GEO RUN》將於2027年3月14日在台北盛大登場！活動消息公布至今，已吸引超過萬人熱情響應報名，延續國家地理路跑「為地球而跑」的核心精神，以實際行動支持環境永續，同時享受跑步帶來的運動樂趣。賽後更邀請到金曲樂團 TRASH 登台開唱，透過音樂與熱情號召更多人一同響應環保，讓每一步都成為守護地球的力量。目前活動報名已進入最後倒數，將於1月7日（四）23:59截止，想參與這場年度路跑盛事的朋友們，千萬別錯過最後報名機會！"
+    "description": "一年一度的《2027 國家地理路跑 NAT GEO RUN》將於2027年3月14日在台北盛大登場！活動消息公布至今，已吸引超過萬人熱情響應報名，延續國家地理路跑「為地球而跑」的核心精神，以實際行動支持環境永續，同時享受跑步帶來的運動樂趣。賽後更邀請到金曲樂團 TRASH 登台開唱，透過音樂與熱情號召更多人一同響應環保，讓每一步都成為守護地球的力量。目前活動報名已進入最後倒數，將於1月7日（四）23:59截止，想參與這場年度路跑盛事的朋友們，千萬別錯過最後報名機會！",
+    "source_aliases": [
+      "動一動"
+    ],
+    "first_seen_at": "2026-12-10",
+    "last_seen_at": "2026-12-10",
+    "seen_count": 2
   },
   {
     "checked_at": "2026-12-10",
@@ -1463,7 +1504,7 @@
     ],
     "first_seen_at": "2026-12-10",
     "last_seen_at": "2026-12-10",
-    "seen_count": 4
+    "seen_count": 2
   },
   {
     "checked_at": "2026-12-10",
@@ -1517,7 +1558,7 @@
     ],
     "first_seen_at": "2026-12-10",
     "last_seen_at": "2026-12-10",
-    "seen_count": 4
+    "seen_count": 2
   },
   {
     "checked_at": "2026-12-10",
@@ -1551,20 +1592,6 @@
     "checked_at": "2026-12-10",
     "source": "Women's Health Taiwan",
     "source_type": "跑鞋選購 / 健康訓練",
-    "title": "Client Challenge",
-    "url": "https://www.womenshealthmag.com/tw/fashion/equipment/a71104782/saucony-omni-23-st/",
-    "category": "跑步新聞",
-    "score": 13,
-    "article_date": "",
-    "suggested_for": "待判斷",
-    "runner_takeaway": "待代理人摘要",
-    "publish_status": "candidate",
-    "description": ""
-  },
-  {
-    "checked_at": "2026-12-10",
-    "source": "Women's Health Taiwan",
-    "source_type": "跑鞋選購 / 健康訓練",
     "title": "「赤足鞋」是什麼？編輯與足科醫師實測推薦：6 雙最好穿的赤足鞋",
     "url": "https://www.womenshealthmag.com/tw/fashion/equipment/g69589892/best-barefoot-shoes-for-women/",
     "category": "跑步新聞",
@@ -1574,20 +1601,6 @@
     "runner_takeaway": "待代理人摘要",
     "publish_status": "candidate",
     "description": "穿著進行重訓也沒有問題！"
-  },
-  {
-    "checked_at": "2026-12-10",
-    "source": "Women's Health Taiwan",
-    "source_type": "跑鞋選購 / 健康訓練",
-    "title": "Client Challenge",
-    "url": "https://www.womenshealthmag.com/tw/fashion/equipment/a73237702/best-shoes-for-back-pain-recommend/",
-    "category": "跑步新聞",
-    "score": 8,
-    "article_date": "",
-    "suggested_for": "待判斷",
-    "runner_takeaway": "待代理人摘要",
-    "publish_status": "candidate",
-    "description": ""
   },
   {
     "checked_at": "2026-12-10",
@@ -1655,29 +1668,15 @@
     "checked_at": "2026-12-10",
     "source": "Women's Health Taiwan",
     "source_type": "跑鞋選購 / 健康訓練",
-    "title": "Client Challenge",
+    "title": "不是跑越久越健康！歐洲頂級期刊揭：「運動強度」是抗老關鍵，5分鐘高強度訓練降低慢性病風險",
     "url": "https://www.womenshealthmag.com/tw/fitness/work-outs/a74645467/vigorous-exercise-intensity-health-benefits/",
-    "category": "跑步新聞",
+    "category": "入門知識",
     "score": 5,
-    "article_date": "",
+    "article_date": "2026-12-09",
     "suggested_for": "待判斷",
     "runner_takeaway": "待代理人摘要",
     "publish_status": "candidate",
-    "description": ""
-  },
-  {
-    "checked_at": "2026-12-10",
-    "source": "Women's Health Taiwan",
-    "source_type": "跑鞋選購 / 健康訓練",
-    "title": "Client Challenge",
-    "url": "https://www.womenshealthmag.com/tw/fitness/work-outs/a74626382/running-vs-walking-fat-loss/",
-    "category": "跑步新聞",
-    "score": 5,
-    "article_date": "",
-    "suggested_for": "待判斷",
-    "runner_takeaway": "待代理人摘要",
-    "publish_status": "candidate",
-    "description": ""
+    "description": "想提升跑步表現、維持心血管健康，不一定只能增加跑步里程！"
   },
   {
     "checked_at": "2026-12-10",
@@ -1697,15 +1696,15 @@
     "checked_at": "2026-12-10",
     "source": "Women's Health Taiwan",
     "source_type": "跑鞋選購 / 健康訓練",
-    "title": "不是走路、不是跑步，日本研究證實「這1運動」更能預防高血壓、遠離慢性病！就連醫師也點頭認同",
-    "url": "https://www.womenshealthmag.com/tw/fitness/work-outs/g74609453/japan-study-exercise-prevent-hypertension/",
-    "category": "跑步新聞",
+    "title": "跑步真的比走路更瘦嗎？專家解析兩者燃脂效率差別，結果顛覆你的減肥迷思！",
+    "url": "https://www.womenshealthmag.com/tw/fitness/work-outs/a74626382/running-vs-walking-fat-loss/",
+    "category": "入門知識",
     "score": 5,
-    "article_date": "2026-12-05",
+    "article_date": "2026-12-07",
     "suggested_for": "待判斷",
     "runner_takeaway": "待代理人摘要",
     "publish_status": "candidate",
-    "description": "比走路更輕鬆、卻比走路更健康的運動方式！"
+    "description": "專家教你這樣靠「走路」與「跑步」達到減重效果！"
   },
   {
     "checked_at": "2026-12-10",
@@ -1734,62 +1733,6 @@
     "runner_takeaway": "待代理人摘要",
     "publish_status": "candidate",
     "description": "每天需要站上6、8甚至10个小时的人，下班最有感的通常不是累，而是脚底、小腿和腰开始酸痛。这时不少人第一个念头，就是去找一双“最软”的鞋。不过"
-  },
-  {
-    "checked_at": "2026-12-10",
-    "source": "Women's Health Taiwan",
-    "source_type": "跑鞋選購 / 健康訓練",
-    "title": "Client Challenge",
-    "url": "https://www.womenshealthmag.com/tw/fashion/equipment/g70216367/go-youn-jung-sneaker-collection/",
-    "category": "跑步新聞",
-    "score": 4,
-    "article_date": "",
-    "suggested_for": "待判斷",
-    "runner_takeaway": "待代理人摘要",
-    "publish_status": "candidate",
-    "description": ""
-  },
-  {
-    "checked_at": "2026-12-10",
-    "source": "Women's Health Taiwan",
-    "source_type": "跑鞋選購 / 健康訓練",
-    "title": "Client Challenge",
-    "url": "https://www.womenshealthmag.com/tw/fashion/equipment/g65570054/2025-waterproof-sneakers/",
-    "category": "跑步新聞",
-    "score": 4,
-    "article_date": "",
-    "suggested_for": "待判斷",
-    "runner_takeaway": "待代理人摘要",
-    "publish_status": "candidate",
-    "description": ""
-  },
-  {
-    "checked_at": "2026-12-10",
-    "source": "Women's Health Taiwan",
-    "source_type": "跑鞋選購 / 健康訓練",
-    "title": "Client Challenge",
-    "url": "https://www.womenshealthmag.com/tw/fashion/equipment/a70217892/2026-sneaker-trends/",
-    "category": "跑步新聞",
-    "score": 4,
-    "article_date": "",
-    "suggested_for": "待判斷",
-    "runner_takeaway": "待代理人摘要",
-    "publish_status": "candidate",
-    "description": ""
-  },
-  {
-    "checked_at": "2026-12-10",
-    "source": "Women's Health Taiwan",
-    "source_type": "跑鞋選購 / 健康訓練",
-    "title": "Client Challenge",
-    "url": "https://www.womenshealthmag.com/tw/fashion/equipment/g71313659/pikminbloom-shoes/",
-    "category": "跑步新聞",
-    "score": 4,
-    "article_date": "",
-    "suggested_for": "待判斷",
-    "runner_takeaway": "待代理人摘要",
-    "publish_status": "candidate",
-    "description": ""
   },
   {
     "checked_at": "2026-12-10",
@@ -2050,20 +1993,6 @@
     "checked_at": "2026-12-10",
     "source": "Runner's World",
     "source_type": "英文跑鞋評測 / 訓練知識",
-    "title": "The Hoka Mach 7 Has a Sporty New Look and Still Promotes Snappy Rides",
-    "url": "https://www.runnersworld.com/gear/a71138816/hoka-mach-7-review/",
-    "category": "跑步新聞",
-    "score": 14,
-    "article_date": "",
-    "suggested_for": "待判斷",
-    "runner_takeaway": "待代理人摘要",
-    "publish_status": "candidate",
-    "description": "An updated upper gives the shoe a modernized edge, along with an improved fit and responsive cushioning."
-  },
-  {
-    "checked_at": "2026-12-10",
-    "source": "Runner's World",
-    "source_type": "英文跑鞋評測 / 訓練知識",
     "title": "Salomon Aero Blaze 4 Grvl GTX Review: Built for Wet, Gritty Miles",
     "url": "https://www.runnersworld.com/gear/a74336328/salomon-aero-blaze-4-grvl-gtx-review/",
     "category": "訓練",
@@ -2133,5 +2062,19 @@
     "first_seen_at": "2026-12-10",
     "last_seen_at": "2026-12-10",
     "seen_count": 3
+  },
+  {
+    "checked_at": "2026-12-10",
+    "source": "Runner's World",
+    "source_type": "英文跑鞋評測 / 訓練知識",
+    "title": "Client Challenge",
+    "url": "https://www.runnersworld.com/gear/a71138816/hoka-mach-7-review/",
+    "category": "跑步新聞",
+    "score": 12,
+    "article_date": "",
+    "suggested_for": "待判斷",
+    "runner_takeaway": "待代理人摘要",
+    "publish_status": "candidate",
+    "description": ""
   }
 ]
