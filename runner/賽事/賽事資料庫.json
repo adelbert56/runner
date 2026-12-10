@@ -2074,16 +2074,16 @@
     ],
     "weather_forecast": {
       "forecast_for": "2026-12-13",
-      "updated_at": "2026-12-10T00:48:26.888Z",
+      "updated_at": "2026-12-10T11:21:05.373Z",
       "source": "Open-Meteo",
       "scope": "county",
       "location_label": "苗栗縣",
-      "summary": "苗栗縣縣市預報，有霧，18-26°C，降雨機率 6%，最大風速 11 km/h",
-      "weather_code": 45,
-      "temperature_min_c": 18.3,
+      "summary": "苗栗縣縣市預報，多雲，18-26°C，降雨機率 8%，最大風速 11 km/h",
+      "weather_code": 3,
+      "temperature_min_c": 17.6,
       "temperature_max_c": 25.7,
-      "precipitation_probability_max": 6,
-      "wind_speed_max_kmh": 11
+      "precipitation_probability_max": 8,
+      "wind_speed_max_kmh": 10.6
     }
   },
   {
@@ -2127,16 +2127,16 @@
     "cancellation_notice_url": "",
     "weather_forecast": {
       "forecast_for": "2026-12-13",
-      "updated_at": "2026-12-10T00:48:27.551Z",
+      "updated_at": "2026-12-10T11:21:05.417Z",
       "source": "Open-Meteo",
       "scope": "county",
       "location_label": "臺中市",
-      "summary": "臺中市縣市預報，有霧，19-28°C，降雨機率 6%，最大風速 8 km/h",
-      "weather_code": 45,
-      "temperature_min_c": 18.6,
-      "temperature_max_c": 27.7,
+      "summary": "臺中市縣市預報，毛毛雨，19-28°C，降雨機率 6%，最大風速 6 km/h",
+      "weather_code": 51,
+      "temperature_min_c": 18.7,
+      "temperature_max_c": 28.2,
       "precipitation_probability_max": 6,
-      "wind_speed_max_kmh": 8
+      "wind_speed_max_kmh": 6.4
     }
   },
   {
@@ -2177,16 +2177,16 @@
     "scraped_at": "2026-12-08T11:12:47.204273+00:00",
     "weather_forecast": {
       "forecast_for": "2026-12-13",
-      "updated_at": "2026-12-10T00:48:27.587Z",
+      "updated_at": "2026-12-10T11:21:05.462Z",
       "source": "Open-Meteo",
       "scope": "county",
       "location_label": "南投縣",
-      "summary": "南投縣縣市預報，有霧，14-28°C，降雨機率 12%，最大風速 9 km/h",
+      "summary": "南投縣縣市預報，有霧，15-27°C，降雨機率 4%，最大風速 9 km/h",
       "weather_code": 45,
-      "temperature_min_c": 14.4,
-      "temperature_max_c": 27.5,
-      "precipitation_probability_max": 12,
-      "wind_speed_max_kmh": 9.1
+      "temperature_min_c": 15.4,
+      "temperature_max_c": 27.1,
+      "precipitation_probability_max": 4,
+      "wind_speed_max_kmh": 8.8
     }
   },
   {
@@ -2228,16 +2228,16 @@
     "scraped_at": "2026-12-08T11:12:47.204344+00:00",
     "weather_forecast": {
       "forecast_for": "2026-12-13",
-      "updated_at": "2026-12-10T00:48:27.656Z",
+      "updated_at": "2026-12-10T11:21:05.506Z",
       "source": "Open-Meteo",
       "scope": "county",
       "location_label": "南投縣",
-      "summary": "南投縣縣市預報，有霧，14-28°C，降雨機率 12%，最大風速 9 km/h",
+      "summary": "南投縣縣市預報，有霧，15-27°C，降雨機率 4%，最大風速 9 km/h",
       "weather_code": 45,
-      "temperature_min_c": 14.4,
-      "temperature_max_c": 27.5,
-      "precipitation_probability_max": 12,
-      "wind_speed_max_kmh": 9.1
+      "temperature_min_c": 15.4,
+      "temperature_max_c": 27.1,
+      "precipitation_probability_max": 4,
+      "wind_speed_max_kmh": 8.8
     }
   },
   {
