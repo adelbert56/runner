@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T17:14:33.481Z",
+  "generated_at": "2026-12-11T03:16:08.443Z",
   "items": [
     {
       "id": "news-kenlu-net-2026-10-nike-caitlin-1-review",
@@ -333,26 +333,6 @@
       "category": "跑鞋裝備",
       "summary": "PUMA x 247 BY REPRESENT 第三度聯名 12 月 12 日晚上 6 點全球開賣，碳板競速鞋 Deviate NITRO Elite 4 冷冽白、無碳板 Deviate Pure NITRO 極簡黑兩雙同步登場。",
       "url": "https://kenlu.net/2026/12/puma-247-represent-deviate-nitro-elite-4-pure-nitro/",
-      "score": 17,
-      "source_origin": "candidate",
-      "published_at": "2026-12-11",
-      "publish_status": "published",
-      "source_aliases": [
-        "KENLU"
-      ]
-    },
-    {
-      "id": "news-kenlu-net-2026-12-adidas-harden-vol-11-year-of-the-goat-release-info",
-      "type": "news",
-      "title": "上市速報 / adidas Harden Vol. 11 羊年配色臺灣發售資訊整理",
-      "date": "2026-12-04",
-      "date_source": "first_seen",
-      "article_date": "",
-      "first_seen_at": "2026-12-04",
-      "source": "KENLU",
-      "category": "跑步新聞",
-      "summary": "adidas Harden Vol.11 羊年配色臺灣現已發售，定價 NT$5,090，型號 LB3188，可在臺灣 adidas 官網購買，整理販售資訊。",
-      "url": "https://kenlu.net/2026/12/adidas-harden-vol-11-year-of-the-goat-release-info/",
       "score": 17,
       "source_origin": "candidate",
       "published_at": "2026-12-11",
@@ -1120,6 +1100,23 @@
       "source_aliases": [
         "運動筆記"
       ]
+    },
+    {
+      "id": "news-running-biji-co-index-php-q-news-act-info-id-114793-subtitle-e3-80-90-e7-b7-a8-e",
+      "type": "news",
+      "title": "【編輯開箱】簡潔的藝術 On LightSpray Cloudmonster 3 Hyper",
+      "date": "2026-10-06",
+      "date_source": "source",
+      "article_date": "2026-10-06",
+      "first_seen_at": "2026-10-06",
+      "source": "運動筆記",
+      "category": "跑步新聞",
+      "summary": "LightSpray&trade; 這項技術第一次出現時，就引起了相當高的話題度，編輯將這項技術稱之為「一體式噴製鞋面科技」。沒有鞋帶、沒有鞋舌，也沒有常見的網布拼接，整體概念有些類似過去常見的一體成形針織襪套式鞋面，非常簡潔。根據 On .",
+      "url": "https://running.biji.co/index.php?q=news&act=info&id=114793&subtitle=%E3%80%90%E7%B7%A8%E8%BC%AF%E9%96%8B%E7%AE%B1%E3%80%91%E7%B0%A1%E6%BD%94%E7%9A%84%E8%97%9D%E8%A1%93%20On%20LightSpray%20Cloudmonster%203%20Hyper&label=all",
+      "score": 30,
+      "source_origin": "archive",
+      "published_at": "2026-12-11",
+      "publish_status": "published"
     },
     {
       "id": "news-www-tomsguide-com-wellness-running-brooks-glycerin-max-3-review",

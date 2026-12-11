@@ -25,7 +25,13 @@
     "suggested_for": "待判斷",
     "runner_takeaway": "待代理人摘要",
     "publish_status": "candidate",
-    "description": "編輯戶外實穿 Nike Caitlin 1 6 小時：Opticast 鞋面不用磨合，前掌 Air Zoom Turbo，鞋帶要收緊腳踝才穩，臺灣 EP 版定價 4,300 元。"
+    "description": "編輯戶外實穿 Nike Caitlin 1 6 小時：Opticast 鞋面不用磨合，前掌 Air Zoom Turbo，鞋帶要收緊腳踝才穩，臺灣 EP 版定價 4,300 元。",
+    "source_aliases": [
+      "KENLU"
+    ],
+    "first_seen_at": "2026-12-11",
+    "last_seen_at": "2026-12-11",
+    "seen_count": 2
   },
   {
     "checked_at": "2026-12-11",
@@ -416,20 +422,6 @@
     "first_seen_at": "2026-12-11",
     "last_seen_at": "2026-12-11",
     "seen_count": 2
-  },
-  {
-    "checked_at": "2026-12-11",
-    "source": "KENLU",
-    "source_type": "跑鞋評測 / 裝備情報",
-    "title": "上市速報 / adidas Harden Vol. 11 羊年配色臺灣發售資訊整理",
-    "url": "https://kenlu.net/2026/12/adidas-harden-vol-11-year-of-the-goat-release-info/",
-    "category": "跑步新聞",
-    "score": 17,
-    "article_date": "",
-    "suggested_for": "待判斷",
-    "runner_takeaway": "待代理人摘要",
-    "publish_status": "candidate",
-    "description": "adidas Harden Vol. 11 羊年配色臺灣現已發售，定價 NT$5,090，型號 LB3188，可在臺灣 adidas 官網購買，整理販售資訊。"
   },
   {
     "checked_at": "2026-12-11",
@@ -1000,7 +992,13 @@
     "suggested_for": "待判斷",
     "runner_takeaway": "待代理人摘要",
     "publish_status": "candidate",
-    "description": "跑步教練阿祥用三種課表實測 SKECHERS AERO ELITE：HYPER BURST PRO 中底配全掌碳板，男款單鞋約 165g，臺灣定價男款 8,990 元。"
+    "description": "跑步教練阿祥用三種課表實測 SKECHERS AERO ELITE：HYPER BURST PRO 中底配全掌碳板，男款單鞋約 165g，臺灣定價男款 8,990 元。",
+    "source_aliases": [
+      "KENLU"
+    ],
+    "first_seen_at": "2026-12-11",
+    "last_seen_at": "2026-12-11",
+    "seen_count": 2
   },
   {
     "checked_at": "2026-12-11",
@@ -1014,7 +1012,13 @@
     "suggested_for": "待判斷",
     "runner_takeaway": "待代理人摘要",
     "publish_status": "candidate",
-    "description": "中前鋒 Blake Chang 實測 UA Fox 3 ‘Arctic Fox’：緩震 9 分、包覆 8 分、閃電紋外底抓地 10 分，鞋身偏窄長，寬腳建議加大半號。"
+    "description": "中前鋒 Blake Chang 實測 UA Fox 3 ‘Arctic Fox’：緩震 9 分、包覆 8 分、閃電紋外底抓地 10 分，鞋身偏窄長，寬腳建議加大半號。",
+    "source_aliases": [
+      "KENLU"
+    ],
+    "first_seen_at": "2026-12-11",
+    "last_seen_at": "2026-12-11",
+    "seen_count": 2
   },
   {
     "checked_at": "2026-12-11",
@@ -1042,7 +1046,13 @@
     "suggested_for": "待判斷",
     "runner_takeaway": "待代理人摘要",
     "publish_status": "candidate",
-    "description": "網友 Bruce Lee 實測 UA Fox 3，室內連打四小時：包覆與鞋帶系統紮實、直線滾動順暢，但重心偏高，前掌發力的小後衛啟動較慢，較適合鋒線與力量型後衛。"
+    "description": "網友 Bruce Lee 實測 UA Fox 3，室內連打四小時：包覆與鞋帶系統紮實、直線滾動順暢，但重心偏高，前掌發力的小後衛啟動較慢，較適合鋒線與力量型後衛。",
+    "source_aliases": [
+      "KENLU"
+    ],
+    "first_seen_at": "2026-12-11",
+    "last_seen_at": "2026-12-11",
+    "seen_count": 2
   },
   {
     "checked_at": "2026-12-11",
@@ -1070,7 +1080,13 @@
     "suggested_for": "待判斷",
     "runner_takeaway": "待代理人摘要",
     "publish_status": "candidate",
-    "description": "曾穿初代的網友 Jacky Wu Lin 實測 UA Fox 3：包覆與抓地力維持水準，變向急停穩定，最有感的是緩震與起跳回饋升級，適合速度型後衛。"
+    "description": "曾穿初代的網友 Jacky Wu Lin 實測 UA Fox 3：包覆與抓地力維持水準，變向急停穩定，最有感的是緩震與起跳回饋升級，適合速度型後衛。",
+    "source_aliases": [
+      "KENLU"
+    ],
+    "first_seen_at": "2026-12-11",
+    "last_seen_at": "2026-12-11",
+    "seen_count": 2
   },
   {
     "checked_at": "2026-12-11",
@@ -1548,7 +1564,7 @@
     ],
     "first_seen_at": "2026-12-11",
     "last_seen_at": "2026-12-11",
-    "seen_count": 3
+    "seen_count": 4
   },
   {
     "checked_at": "2026-12-11",
