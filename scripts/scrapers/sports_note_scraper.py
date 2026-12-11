@@ -6,8 +6,7 @@ import logging
 import json
 import subprocess
 from dataclasses import dataclass, field
-from datetime import date, datetime
-from zoneinfo import ZoneInfo
+from datetime import date, datetime, timedelta, timezone
 from urllib.parse import quote, urljoin, urlparse
 
 import requests
@@ -88,7 +87,7 @@ def _resolve_deadline_label(status: str, opens_at: str, deadline: str) -> str:
     # '01-10截止' describes a deadline, not an already closed registration.
     if not re.fullmatch(r"\d{1,2}-\d{1,2}\s*截止", status):
         return status
-    today = datetime.now(ZoneInfo("Asia/Taipei")).date().isoformat()
+    today = datetime.now(timezone(timedelta(hours=8))).date().isoformat()
     if deadline and today > deadline:
         return "已截止"
     if opens_at and today < opens_at:
