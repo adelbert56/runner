@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T03:17:30.344Z",
+  "generated_at": "2026-12-12T15:37:21.239Z",
   "items": [
     {
       "id": "news-kenlu-net-2026-10-nike-caitlin-1-review",
@@ -1042,26 +1042,6 @@
       ]
     },
     {
-      "id": "news-www-womenshealthmag-com-tw-fitness-work-outs-a74626382-running-vs-walking-fat-lo",
-      "type": "news",
-      "title": "跑步真的比走路更瘦嗎？專家解析兩者燃脂效率差別，結果顛覆你的減肥迷思！",
-      "date": "2026-12-07",
-      "date_source": "source",
-      "article_date": "2026-12-07",
-      "first_seen_at": "2026-12-08",
-      "source": "Women's Health Taiwan",
-      "category": "跑步新聞",
-      "summary": "專家教你這樣靠「走路」與「跑步」達到減重效果！",
-      "url": "https://www.womenshealthmag.com/tw/fitness/work-outs/a74626382/running-vs-walking-fat-loss/",
-      "score": 5,
-      "source_origin": "candidate",
-      "published_at": "2026-12-12",
-      "publish_status": "published",
-      "source_aliases": [
-        "Women's Health Taiwan"
-      ]
-    },
-    {
       "id": "news-www-hk01-com-e8-b7-91-e6-ad-a5-60418167-e6-b8-a3-e6-89-93-e9-a6-ac-e6-8b-89-e6-9",
       "type": "news",
       "title": "渣打馬拉松2027｜新增公眾投選十大最撐跑手小店 即日起展開提名",
@@ -1200,6 +1180,23 @@
       "source_aliases": [
         "Tom's Guide Running"
       ]
+    },
+    {
+      "id": "news-www-tomsguide-com-wellness-running-ive-tested-almost-every-hoka-running-shoe-and",
+      "type": "news",
+      "title": "I&rsquo;ve tested almost every Hoka running shoe and 4 of the best are reduced right now, including the Clifton 10",
+      "date": "2026-10-07",
+      "date_source": "source",
+      "article_date": "2026-10-07",
+      "first_seen_at": "2026-10-09",
+      "source": "Tom's Guide Running",
+      "category": "跑鞋裝備",
+      "summary": "Some of Hoka&rsquo;s most popular shoes are on sale。",
+      "url": "https://www.tomsguide.com/wellness/running/ive-tested-almost-every-hoka-running-shoe-and-4-of-the-best-are-reduced-right-now-including-the-clifton-10",
+      "score": 30,
+      "source_origin": "archive",
+      "published_at": "2026-12-12",
+      "publish_status": "published"
     },
     {
       "id": "shoe-www-hk01-com-e8-b7-91-e6-ad-a5-60398282-e8-b7-91-e9-9e-8b-e6-8e-a8-e8-96-a62026-",
