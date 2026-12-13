@@ -331,20 +331,6 @@
     "checked_at": "2026-12-13",
     "source": "KENLU",
     "source_type": "跑鞋評測 / 裝備情報",
-    "title": "上市速報 / Nike KD19 ‘Christmas’ EP 臺灣販售資訊整理",
-    "url": "https://kenlu.net/2026/12/nike-kd19-christmas-ep-release-info/",
-    "category": "跑步新聞",
-    "score": 17,
-    "article_date": "",
-    "suggested_for": "待判斷",
-    "runner_takeaway": "待代理人摘要",
-    "publish_status": "candidate",
-    "description": "Nike KD19 ‘Christmas’ EP 2026 年 12 月在臺發售，定價 5,400 元，型號 IO8108-300，摩曼頓與 Nike Taipei 101 販售。"
-  },
-  {
-    "checked_at": "2026-12-13",
-    "source": "KENLU",
-    "source_type": "跑鞋評測 / 裝備情報",
     "title": "ASICS TENKA PACK 點燃跑步熱情！/ FST 跑團用一群人的力量，讓每一步都更有意思",
     "url": "https://kenlu.net/2026/11/asics-tenka-pack-fst-run-club/",
     "category": "跑鞋新品",
@@ -521,6 +507,20 @@
   },
   {
     "checked_at": "2026-12-13",
+    "source": "Bounce",
+    "source_type": "跑鞋新品",
+    "title": "BROOKS 台北馬 EXPO 新品登場 GLYCERIN MAX 3、HYPERION ELITE 6 新色登場",
+    "url": "https://bouncin.net/p/news/new-stuff/6338/brooks-taipei-marathon-expo-glycerin-max-3",
+    "category": "跑步新聞",
+    "score": 22,
+    "article_date": "2026-12-13",
+    "suggested_for": "待判斷",
+    "runner_takeaway": "待代理人摘要",
+    "publish_status": "candidate",
+    "description": "臺北馬拉松賽前一天舉辦 Shakeout Run，邀請 10 位 BROOKS Elite Team 菁英選手親自領跑，陪伴跑者以輕鬆節奏完成賽前暖身。"
+  },
+  {
+    "checked_at": "2026-12-13",
     "source": "Women's Health Taiwan",
     "source_type": "跑鞋選購 / 健康訓練",
     "title": "adidas ADIZERO EVO SL 2 登場！全新中底科技、重量、售價一次看【跑鞋速報】",
@@ -584,20 +584,6 @@
   },
   {
     "checked_at": "2026-12-13",
-    "source": "KENLU",
-    "source_type": "跑鞋評測 / 裝備情報",
-    "title": "官方新聞 / 鞋衣全面 8 折起！BROOKS 進駐 2026 台北馬拉松 EXPO，GLYCERIN MAX 3、HYPERION ELITE 6 新色同場亮相",
-    "url": "https://kenlu.net/2026/12/brooks-2026-taipei-marathon-expo-official-news/",
-    "category": "跑鞋新品",
-    "score": 25,
-    "article_date": "",
-    "suggested_for": "待判斷",
-    "runner_takeaway": "待代理人摘要",
-    "publish_status": "candidate",
-    "description": "BROOKS 12 月 17 日至 19 日進駐 2026 台北馬拉松 EXPO 攤位 240，鞋衣全面 8 折起、滿額送贈品；12 月 19 日另有 10 位菁英選手領跑 Shakeout Run。"
-  },
-  {
-    "checked_at": "2026-12-13",
     "source": "動一動",
     "source_type": "跑鞋新品 / 跑步專題",
     "title": "SAUCONY 輕量競速鞋 ENDORPHIN SPEED 6 馬拉松運動博覽會限量首賣",
@@ -608,13 +594,7 @@
     "suggested_for": "待判斷",
     "runner_takeaway": "待代理人摘要",
     "publish_status": "candidate",
-    "description": "12月正值台灣路跑賽事高峰，年度體壇盛事「臺北馬拉松」也將於12月20日熱血開跑。美國百年專業跑鞋品牌 SAUCONY 宣布，將於本屆「馬拉松運動博覽會」搶先曝光品牌輕量競速系列最新力作——ENDORPHIN SPEED 6（CITRON限定配色），一雙兼具競速效率、速度訓練與日",
-    "source_aliases": [
-      "動一動"
-    ],
-    "first_seen_at": "2026-12-13",
-    "last_seen_at": "2026-12-13",
-    "seen_count": 2
+    "description": "12月正值台灣路跑賽事高峰，年度體壇盛事「臺北馬拉松」也將於12月20日熱血開跑。美國百年專業跑鞋品牌 SAUCONY 宣布，將於本屆「馬拉松運動博覽會」搶先曝光品牌輕量競速系列最新力作——ENDORPHIN SPEED 6（CITRON限定配色），一雙兼具競速效率、速度訓練與日"
   },
   {
     "checked_at": "2026-12-13",
@@ -716,20 +696,6 @@
   },
   {
     "checked_at": "2026-12-13",
-    "source": "動一動",
-    "source_type": "跑鞋新品 / 跑步專題",
-    "title": "把握賽季後的訓練黃金期！全面提升馬拉松備戰實力，BROOKS《春季跑力進化訓練營》開放報名",
-    "url": "https://www.don1don.com/archives/243837/%e6%8a%8a%e6%8f%a1%e8%b3%bd%e5%ad%a3%e5%be%8c%e7%9a%84%e8%a8%93%e7%b7%b4%e9%bb%83%e9%87%91%e6%9c%9f%ef%bc%81%e5%85%a8%e9%9d%a2%e6%8f%90%e5%8d%87%e9%a6%ac%e6%8b%89%e6%9d%be%e5%82%99%e6%88%b0%e5%af%a6",
-    "category": "跑鞋新品",
-    "score": 8,
-    "article_date": "",
-    "suggested_for": "待判斷",
-    "runner_takeaway": "待代理人摘要",
-    "publish_status": "candidate",
-    "description": "跑步的進步，從來不是一蹴可幾，而是來自每一次訓練的累積，以及對自己身體與能力的持續認識。BROOKS《春季跑力進化訓練營》將於 2026 年 12 月 31 日至 2027 年 3 月 25 日展開，透過 12 堂科學化訓練課程，結合菁英教練指導、個人目標規劃、運動防護專業諮詢與營養補給教育，陪伴跑者走過完整訓練週期。從開訓測驗了解自己的起點，到結訓測驗檢視訓練成果，讓每一次課表執行都成為跑步能力進化的累積。"
-  },
-  {
-    "checked_at": "2026-12-13",
     "source": "KENLU",
     "source_type": "跑鞋評測 / 裝備情報",
     "title": "新聞速報 / Solebox x PUMA ’Adventurer’ Pack",
@@ -769,20 +735,6 @@
     "runner_takeaway": "待代理人摘要",
     "publish_status": "candidate",
     "description": "PUMA 與英國時尚品牌 REPRESENT 旗下機能服飾支線 247，正式宣布推出第三度聯名系列"
-  },
-  {
-    "checked_at": "2026-12-13",
-    "source": "Bounce",
-    "source_type": "跑鞋新品",
-    "title": "PUMA 推出「Sincerely, PUMA」聖誕限定禮盒 Tackle、Tacklette 系列鞋款搭配專屬節日好禮",
-    "url": "https://bouncin.net/p/news/new-stuff/6322/puma-sincerely-christmas-gift-box-2026",
-    "category": "跑步新聞",
-    "score": 14,
-    "article_date": "2026-12-04",
-    "suggested_for": "待判斷",
-    "runner_takeaway": "待代理人摘要",
-    "publish_status": "candidate",
-    "description": "PUMA 今年以「Sincerely, PUMA」為主題，推出聖誕限定禮盒企劃，將日常穿搭單品化作充滿心意的節日禮物。"
   },
   {
     "checked_at": "2026-12-13",
@@ -1062,6 +1014,20 @@
   },
   {
     "checked_at": "2026-12-13",
+    "source": "動一動",
+    "source_type": "跑鞋新品 / 跑步專題",
+    "title": "LOTTO TRON 3 跑練體驗登場 城市跑步結合肌力挑戰",
+    "url": "https://www.don1don.com/archives/243975/lotto-tron-3-%e8%b7%91%e7%b7%b4%e9%ab%94%e9%a9%97%e7%99%bb%e5%a0%b4-%e5%9f%8e%e5%b8%82%e8%b7%91%e6%ad%a5%e7%b5%90%e5%90%88%e8%82%8c%e5%8a%9b%e6%8c%91%e6%88%b0",
+    "category": "入門知識",
+    "score": 16,
+    "article_date": "",
+    "suggested_for": "待判斷",
+    "runner_takeaway": "待代理人摘要",
+    "publish_status": "candidate",
+    "description": "義大利運動品牌LOTTO樂得12月13日於台北舉辦「LOTTO TRON 3｜RUN × TRAIN跑練體驗」，邀請運動愛好者穿上第三代TRON 3創跑鞋，以約3公里城市跑步結合波比跳、弓箭步及壺鈴擺盪三項肌力訓練，實踐「創出下一步」理念，探索多元運動的樂趣。"
+  },
+  {
+    "checked_at": "2026-12-13",
     "source": "KENLU",
     "source_type": "跑鞋評測 / 裝備情報",
     "title": "官方新聞 / 台北、台南雙站開跑！全新「MOMENTUM RUN跑步體驗店」登場",
@@ -1086,7 +1052,13 @@
     "suggested_for": "待判斷",
     "runner_takeaway": "待代理人摘要",
     "publish_status": "candidate",
-    "description": "一年一度的台北馬拉松即將登場，為陪伴跑者迎接年度重要賽事，專業運動品牌 UNDER ARMOUR將於 12 月 17 日至 12 月 19 日進駐台北圓山花博爭艷館「2026 台北馬拉松 EXPO」，搶先曝光預計於2027 年 1 月中旬正式上市的全新升級版「堆跑量神器2.0」UA VELOCITI Distance 2，讓跑者於正式上市前搶先感受新一代跑鞋的進化性能。展場更特別規劃新品試跑體驗及打卡贈禮活動，祭出品牌專屬好禮與新品上市優惠，從賽前備戰到未來的每一次訓練，陪伴跑者持續累積實力、突破自我！"
+    "description": "一年一度的台北馬拉松即將登場，為陪伴跑者迎接年度重要賽事，專業運動品牌 UNDER ARMOUR將於 12 月 17 日至 12 月 19 日進駐台北圓山花博爭艷館「2026 台北馬拉松 EXPO」，搶先曝光預計於2027 年 1 月中旬正式上市的全新升級版「堆跑量神器2.0」UA VELOCITI Distance 2，讓跑者於正式上市前搶先感受新一代跑鞋的進化性能。展場更特別規劃新品試跑體驗及打卡贈禮活動，祭出品牌專屬好禮與新品上市優惠，從賽前備戰到未來的每一次訓練，陪伴跑者持續累積實力、突破自我！",
+    "source_aliases": [
+      "動一動"
+    ],
+    "first_seen_at": "2026-12-13",
+    "last_seen_at": "2026-12-13",
+    "seen_count": 2
   },
   {
     "checked_at": "2026-12-13",
@@ -1169,7 +1141,7 @@
     ],
     "first_seen_at": "2026-12-13",
     "last_seen_at": "2026-12-13",
-    "seen_count": 4
+    "seen_count": 2
   },
   {
     "checked_at": "2026-12-13",
@@ -1432,20 +1404,6 @@
     "checked_at": "2026-12-13",
     "source": "動一動",
     "source_type": "跑鞋新品 / 跑步專題",
-    "title": "金曲樂團TRASH《2027 國家地理路跑》賽後登台演出！ 報名人數破萬進入最終倒數，熱邀跑者一起為永續狂歡",
-    "url": "https://www.don1don.com/archives/243831/%e9%87%91%e6%9b%b2%e6%a8%82%e5%9c%98trash%e3%80%8a2027-%e5%9c%8b%e5%ae%b6%e5%9c%b0%e7%90%86%e8%b7%af%e8%b7%91%e3%80%8b%e8%b3%bd%e5%be%8c%e7%99%bb%e5%8f%b0%e6%bc%94%e5%87%ba%ef%bc%81-%e5%a0%b1%e5%90%8d",
-    "category": "跑步新聞",
-    "score": 7,
-    "article_date": "",
-    "suggested_for": "待判斷",
-    "runner_takeaway": "待代理人摘要",
-    "publish_status": "candidate",
-    "description": "一年一度的《2027 國家地理路跑 NAT GEO RUN》將於2027年3月14日在台北盛大登場！活動消息公布至今，已吸引超過萬人熱情響應報名，延續國家地理路跑「為地球而跑」的核心精神，以實際行動支持環境永續，同時享受跑步帶來的運動樂趣。賽後更邀請到金曲樂團 TRASH 登台開唱，透過音樂與熱情號召更多人一同響應環保，讓每一步都成為守護地球的力量。目前活動報名已進入最後倒數，將於1月7日（四）23:59截止，想參與這場年度路跑盛事的朋友們，千萬別錯過最後報名機會！"
-  },
-  {
-    "checked_at": "2026-12-13",
-    "source": "動一動",
-    "source_type": "跑鞋新品 / 跑步專題",
     "title": "第二屆 APTRC 亞太越野跑錦標賽｜中華隊首度出征，35 位選手迎戰武夷山，賽後分享會",
     "url": "https://www.don1don.com/archives/243927/%e7%ac%ac%e4%ba%8c%e5%b1%86-aptrc-%e4%ba%9e%e5%a4%aa%e8%b6%8a%e9%87%8e%e8%b7%91%e9%8c%a6%e6%a8%99%e8%b3%bd%ef%bd%9c%e4%b8%ad%e8%8f%af%e9%9a%8a%e9%a6%96%e5%ba%a6%e5%87%ba%e5%be%81%ef%bc%8c35-%e4%bd%8d",
     "category": "跑步新聞",
@@ -1525,20 +1483,6 @@
     "runner_takeaway": "待代理人摘要",
     "publish_status": "candidate",
     "description": "「說不上多痛，但每次跑都在想。」這是許多跑者共同的心聲。迎接馬拉松季，STR 運動癒防平台（祥旺達科技）推出「STR RunCare 跑者傷痛AI」。跑者在手機上完成 30 題問卷，約 10 分鐘，即可免費取得個人化報告，了解需不需要先就醫、該找哪一種專業協助，以及這週可以先做什麼。本服務研發獲經濟部商業發展署「服務業創新研發計畫（SIIR）」支持。"
-  },
-  {
-    "checked_at": "2026-12-13",
-    "source": "動一動",
-    "source_type": "跑鞋新品 / 跑步專題",
-    "title": "澳洲跑者 Jess Hill：花14小時25分鐘，成為首位拉著汽車完成全馬的女性！",
-    "url": "https://www.don1don.com/archives/243797/%e6%be%b3%e6%b4%b2%e8%b7%91%e8%80%85-jess-hill%ef%bc%9a%e8%8a%b114%e5%b0%8f%e6%99%8225%e5%88%86%e9%90%98%ef%bc%8c%e6%88%90%e7%82%ba%e9%a6%96%e4%bd%8d%e6%8b%89%e8%91%97%e6%b1%bd%e8%bb%8a%e5%ae%8c",
-    "category": "跑步新聞",
-    "score": 6,
-    "article_date": "",
-    "suggested_for": "待判斷",
-    "runner_takeaway": "待代理人摘要",
-    "publish_status": "candidate",
-    "description": "堪稱「世界最強壯的馬拉松」！12/3，來自澳洲昆士蘭的 Jess Hill 拉著一輛汽車走完 42.2 公里，平均每金里花 20 分 30 秒，最以 14 小時 25 分鐘完成；Hill 也藉這次挑戰為澳洲昆士蘭大學的 A-START 計畫募款。她在計畫裡擔任研究員兼教練，和團隊一起為需要較多支持的身心障礙者提供運動訓練。"
   },
   {
     "checked_at": "2026-12-13",
@@ -1637,6 +1581,20 @@
     "runner_takeaway": "待代理人摘要",
     "publish_status": "candidate",
     "description": "打造更貼近跑者需求的一站式服務"
+  },
+  {
+    "checked_at": "2026-12-13",
+    "source": "Bounce",
+    "source_type": "跑鞋新品",
+    "title": "UNDER ARMOUR UA VELOCITI Distance 2 搶先亮相「堆跑量神器 2.0」重量再減 8%",
+    "url": "https://bouncin.net/p/news/new-stuff/6340/under-armour-velociti-distance-2-launch",
+    "category": "跑步新聞",
+    "score": 5,
+    "article_date": "2026-12-13",
+    "suggested_for": "待判斷",
+    "runner_takeaway": "待代理人摘要",
+    "publish_status": "candidate",
+    "description": "2026 臺北馬拉松 EXPO 搶先公開 UA VELOCITI Distance 2"
   },
   {
     "checked_at": "2026-12-13",
@@ -1797,6 +1755,90 @@
     "runner_takeaway": "待代理人摘要",
     "publish_status": "candidate",
     "description": "每天需要站上6、8甚至10个小时的人，下班最有感的通常不是累，而是脚底、小腿和腰开始酸痛。这时不少人第一个念头，就是去找一双“最软”的鞋。不过"
+  },
+  {
+    "checked_at": "2026-12-13",
+    "source": "Women's Health Taiwan",
+    "source_type": "跑鞋選購 / 健康訓練",
+    "title": "超慢跑要「腳掌先落地」還是「腳跟先落地」？專家揭正確跑法「1關鍵」才護膝",
+    "url": "https://www.womenshealthmag.com/tw/fitness/work-outs/g74684552/experts-teach-slow-jogging-posture/",
+    "category": "跑步新聞",
+    "score": 4,
+    "article_date": "2026-12-13",
+    "suggested_for": "待判斷",
+    "runner_takeaway": "待代理人摘要",
+    "publish_status": "candidate",
+    "description": "徐棟英教練教你超慢跑正確姿勢4大秘訣，跑對才不傷膝蓋！"
+  },
+  {
+    "checked_at": "2026-12-13",
+    "source": "Women's Health Taiwan",
+    "source_type": "跑鞋選購 / 健康訓練",
+    "title": "超慢跑每天30分鐘會瘦嗎？跑多久才有效？專家全解答，再教你「1件事」減脂更高效",
+    "url": "https://www.womenshealthmag.com/tw/fitness/work-outs/g74684575/will-slow-jogging-lose-weight/",
+    "category": "跑步新聞",
+    "score": 4,
+    "article_date": "2026-12-13",
+    "suggested_for": "待判斷",
+    "runner_takeaway": "待代理人摘要",
+    "publish_status": "candidate",
+    "description": "超慢跑要跑幾分鐘才有效？專業教練告訴你！"
+  },
+  {
+    "checked_at": "2026-12-13",
+    "source": "Women's Health Taiwan",
+    "source_type": "跑鞋選購 / 健康訓練",
+    "title": "Client Challenge",
+    "url": "https://www.womenshealthmag.com/tw/fashion/equipment/g70216367/go-youn-jung-sneaker-collection/",
+    "category": "跑步新聞",
+    "score": 4,
+    "article_date": "",
+    "suggested_for": "待判斷",
+    "runner_takeaway": "待代理人摘要",
+    "publish_status": "candidate",
+    "description": ""
+  },
+  {
+    "checked_at": "2026-12-13",
+    "source": "Women's Health Taiwan",
+    "source_type": "跑鞋選購 / 健康訓練",
+    "title": "Client Challenge",
+    "url": "https://www.womenshealthmag.com/tw/fashion/equipment/g71114736/cortis-redred-mv-sneaker-breakdown/",
+    "category": "跑步新聞",
+    "score": 4,
+    "article_date": "",
+    "suggested_for": "待判斷",
+    "runner_takeaway": "待代理人摘要",
+    "publish_status": "candidate",
+    "description": ""
+  },
+  {
+    "checked_at": "2026-12-13",
+    "source": "Women's Health Taiwan",
+    "source_type": "跑鞋選購 / 健康訓練",
+    "title": "Client Challenge",
+    "url": "https://www.womenshealthmag.com/tw/fashion/equipment/a70217892/2026-sneaker-trends/",
+    "category": "跑步新聞",
+    "score": 4,
+    "article_date": "",
+    "suggested_for": "待判斷",
+    "runner_takeaway": "待代理人摘要",
+    "publish_status": "candidate",
+    "description": ""
+  },
+  {
+    "checked_at": "2026-12-13",
+    "source": "Women's Health Taiwan",
+    "source_type": "跑鞋選購 / 健康訓練",
+    "title": "Client Challenge",
+    "url": "https://www.womenshealthmag.com/tw/fashion/equipment/g71266783/new-balance-grey-days-2026/",
+    "category": "跑步新聞",
+    "score": 4,
+    "article_date": "",
+    "suggested_for": "待判斷",
+    "runner_takeaway": "待代理人摘要",
+    "publish_status": "candidate",
+    "description": ""
   },
   {
     "checked_at": "2026-12-13",
@@ -2085,7 +2127,7 @@
     ],
     "first_seen_at": "2026-12-13",
     "last_seen_at": "2026-12-13",
-    "seen_count": 5
+    "seen_count": 4
   },
   {
     "checked_at": "2026-12-13",
@@ -2126,5 +2168,25 @@
     "first_seen_at": "2026-12-13",
     "last_seen_at": "2026-12-13",
     "seen_count": 3
+  },
+  {
+    "checked_at": "2026-12-13",
+    "source": "Tom's Guide Running",
+    "source_type": "英文跑鞋評測 / 鞋款整理",
+    "title": "I ran 35 miles in the Saucony Hurricane 26 — here's my reasons to buy (and skip)",
+    "url": "https://www.tomsguide.com/wellness/running/saucony-hurricane-26-review",
+    "category": "訓練",
+    "score": 12,
+    "article_date": "2026-10-10",
+    "suggested_for": "待判斷",
+    "runner_takeaway": "待代理人摘要",
+    "publish_status": "candidate",
+    "description": "This is my verdict after thorough testing",
+    "source_aliases": [
+      "Tom's Guide Running"
+    ],
+    "first_seen_at": "2026-12-13",
+    "last_seen_at": "2026-12-13",
+    "seen_count": 2
   }
 ]

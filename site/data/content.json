@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T02:00:32.636Z",
+  "generated_at": "2026-12-13T14:27:51.695Z",
   "items": [
     {
       "id": "news-kenlu-net-2026-10-nike-caitlin-1-review",
@@ -74,26 +74,6 @@
       "summary": "跑者 Jimmy 實測 PUMA Deviate NITRO Elite 4：US10.5 約 180 克，A-TPU 中底搭全掌碳板，跑閾值課表輕快好掌控，斯文又帶銳氣。",
       "url": "https://kenlu.net/2026/10/jimmy-puma-deviate-nitro-elite-4-review/",
       "score": 29,
-      "source_origin": "candidate",
-      "published_at": "2026-12-13",
-      "publish_status": "published",
-      "source_aliases": [
-        "KENLU"
-      ]
-    },
-    {
-      "id": "news-kenlu-net-2026-12-brooks-2026-taipei-marathon-expo-official-news",
-      "type": "news",
-      "title": "官方新聞 / 鞋衣全面 8 折起！BROOKS 進駐 2026 台北馬拉松 EXPO，GLYCERIN MAX 3、HYPERION ELITE 6 新色同場亮相",
-      "date": "2026-12-12",
-      "date_source": "first_seen",
-      "article_date": "",
-      "first_seen_at": "2026-12-12",
-      "source": "KENLU",
-      "category": "跑鞋裝備",
-      "summary": "BROOKS 12 月 17 日至 19 日進駐 2026 台北馬拉松 EXPO 攤位 240，鞋衣全面 8 折起、滿額送贈品；12 月 19 日另有 10 位菁英選手領跑 Shakeout Run。",
-      "url": "https://kenlu.net/2026/12/brooks-2026-taipei-marathon-expo-official-news/",
-      "score": 25,
       "source_origin": "candidate",
       "published_at": "2026-12-13",
       "publish_status": "published",
@@ -239,6 +219,26 @@
       "publish_status": "published",
       "source_aliases": [
         "KENLU"
+      ]
+    },
+    {
+      "id": "news-bouncin-net-p-news-new-stuff-6338-brooks-taipei-marathon-expo-glycerin-max-3",
+      "type": "news",
+      "title": "BROOKS 台北馬 EXPO 新品登場 GLYCERIN MAX 3、HYPERION ELITE 6 新色登場",
+      "date": "2026-12-13",
+      "date_source": "source",
+      "article_date": "2026-12-13",
+      "first_seen_at": "2026-12-13",
+      "source": "Bounce",
+      "category": "跑鞋裝備",
+      "summary": "臺北馬拉松賽前一天舉辦 Shakeout Run，邀請 10 位 BROOKS Elite Team 菁英選手親自領跑，陪伴跑者以輕鬆節奏完成賽前暖身。",
+      "url": "https://bouncin.net/p/news/new-stuff/6338/brooks-taipei-marathon-expo-glycerin-max-3",
+      "score": 22,
+      "source_origin": "candidate",
+      "published_at": "2026-12-13",
+      "publish_status": "published",
+      "source_aliases": [
+        "Bounce"
       ]
     },
     {
@@ -482,26 +482,6 @@
       ]
     },
     {
-      "id": "news-bouncin-net-p-news-new-stuff-6322-puma-sincerely-christmas-gift-box-2026",
-      "type": "news",
-      "title": "PUMA 推出「Sincerely, PUMA」聖誕限定禮盒 Tackle、Tacklette 系列鞋款搭配專屬節日好禮",
-      "date": "2026-12-04",
-      "date_source": "source",
-      "article_date": "2026-12-04",
-      "first_seen_at": "2026-12-05",
-      "source": "Bounce",
-      "category": "跑鞋裝備",
-      "summary": "PUMA 今年以「Sincerely, PUMA」為主題，推出聖誕限定禮盒企劃，將日常穿搭單品化作充滿心意的節日禮物。",
-      "url": "https://bouncin.net/p/news/new-stuff/6322/puma-sincerely-christmas-gift-box-2026",
-      "score": 14,
-      "source_origin": "candidate",
-      "published_at": "2026-12-13",
-      "publish_status": "published",
-      "source_aliases": [
-        "Bounce"
-      ]
-    },
-    {
       "id": "news-kenlu-net-2026-11-asics-working-freshservice-winjob-cp229-boa-news",
       "type": "news",
       "title": "新聞分享 / 工作鞋也玩聯名？ASICS 攜手 FreshService 推出 WINJOB CP229 BOA 聯名款",
@@ -622,26 +602,6 @@
       ]
     },
     {
-      "id": "news-www-don1don-com-archives-243837-e6-8a-8a-e6-8f-a1-e8-b3-bd-e5-ad-a3-e5-be-8c-e7-",
-      "type": "news",
-      "title": "把握賽季後的訓練黃金期！全面提升馬拉松備戰實力，BROOKS《春季跑力進化訓練營》開放報名",
-      "date": "2026-12-09",
-      "date_source": "first_seen",
-      "article_date": "",
-      "first_seen_at": "2026-12-09",
-      "source": "動一動",
-      "category": "賽事資訊",
-      "summary": "跑步的進步，從來不是一蹴可幾，而是來自每一次訓練的累積，以及對自己身體與能力的持續認識。",
-      "url": "https://www.don1don.com/archives/243837/%e6%8a%8a%e6%8f%a1%e8%b3%bd%e5%ad%a3%e5%be%8c%e7%9a%84%e8%a8%93%e7%b7%b4%e9%bb%83%e9%87%91%e6%9c%9f%ef%bc%81%e5%85%a8%e9%9d%a2%e6%8f%90%e5%8d%87%e9%a6%ac%e6%8b%89%e6%9d%be%e5%82%99%e6%88%b0%e5%af%a6",
-      "score": 8,
-      "source_origin": "candidate",
-      "published_at": "2026-12-13",
-      "publish_status": "published",
-      "source_aliases": [
-        "動一動"
-      ]
-    },
-    {
       "id": "news-www-don1don-com-archives-243927-e7-ac-ac-e4-ba-8c-e5-b1-86-aptrc-e4-ba-9e-e5-a4-",
       "type": "news",
       "title": "第二屆 APTRC 亞太越野跑錦標賽｜中華隊首度出征，35 位選手迎戰武夷山，賽後分享會",
@@ -653,26 +613,6 @@
       "category": "賽事資訊",
       "summary": "越野跑雖然是一項個人運動，但當選手們披上同一件隊服，每一位選手的努力、每一次堅持、每一個名次，都有可能成為團隊向前邁進的力量。",
       "url": "https://www.don1don.com/archives/243927/%e7%ac%ac%e4%ba%8c%e5%b1%86-aptrc-%e4%ba%9e%e5%a4%aa%e8%b6%8a%e9%87%8e%e8%b7%91%e9%8c%a6%e6%a8%99%e8%b3%bd%ef%bd%9c%e4%b8%ad%e8%8f%af%e9%9a%8a%e9%a6%96%e5%ba%a6%e5%87%ba%e5%be%81%ef%bc%8c35-%e4%bd%8d",
-      "score": 7,
-      "source_origin": "candidate",
-      "published_at": "2026-12-13",
-      "publish_status": "published",
-      "source_aliases": [
-        "動一動"
-      ]
-    },
-    {
-      "id": "news-www-don1don-com-archives-243831-e9-87-91-e6-9b-b2-e6-a8-82-e5-9c-98trash-e3-80-8",
-      "type": "news",
-      "title": "金曲樂團TRASH《2027 國家地理路跑》賽後登台演出！ 報名人數破萬進入最終倒數，熱邀跑者一起為永續狂歡",
-      "date": "2026-12-09",
-      "date_source": "first_seen",
-      "article_date": "",
-      "first_seen_at": "2026-12-09",
-      "source": "動一動",
-      "category": "賽事資訊",
-      "summary": "一年一度的《2027 國家地理路跑 NAT GEO RUN》將於2027年3月14日在台北盛大登場！活動消息公布至今，已吸引超過萬人熱情響應報名，延續國家地理路跑「為地球而跑」的核心精神，以實際行動支持環境永續，同時享受跑步帶來的運動樂趣。",
-      "url": "https://www.don1don.com/archives/243831/%e9%87%91%e6%9b%b2%e6%a8%82%e5%9c%98trash%e3%80%8a2027-%e5%9c%8b%e5%ae%b6%e5%9c%b0%e7%90%86%e8%b7%af%e8%b7%91%e3%80%8b%e8%b3%bd%e5%be%8c%e7%99%bb%e5%8f%b0%e6%bc%94%e5%87%ba%ef%bc%81-%e5%a0%b1%e5%90%8d",
       "score": 7,
       "source_origin": "candidate",
       "published_at": "2026-12-13",
@@ -942,26 +882,6 @@
       ]
     },
     {
-      "id": "news-www-don1don-com-archives-243797-e6-be-b3-e6-b4-b2-e8-b7-91-e8-80-85-jess-hill-ef",
-      "type": "news",
-      "title": "澳洲跑者 Jess Hill：花14小時25分鐘，成為首位拉著汽車完成全馬的女性！",
-      "date": "2026-12-08",
-      "date_source": "first_seen",
-      "article_date": "",
-      "first_seen_at": "2026-12-08",
-      "source": "動一動",
-      "category": "訓練",
-      "summary": "堪稱「世界最強壯的馬拉松」！12/3，來自澳洲昆士蘭的 Jess Hill 拉著一輛汽車走完 42.2 公里，平均每金里花 20 分 30 秒，最以 14 小時 25 分鐘完成；Hill 也藉這次挑戰為澳洲昆士蘭大學的 A-START 計畫募款。",
-      "url": "https://www.don1don.com/archives/243797/%e6%be%b3%e6%b4%b2%e8%b7%91%e8%80%85-jess-hill%ef%bc%9a%e8%8a%b114%e5%b0%8f%e6%99%8225%e5%88%86%e9%90%98%ef%bc%8c%e6%88%90%e7%82%ba%e9%a6%96%e4%bd%8d%e6%8b%89%e8%91%97%e6%b1%bd%e8%bb%8a%e5%ae%8c",
-      "score": 6,
-      "source_origin": "candidate",
-      "published_at": "2026-12-13",
-      "publish_status": "published",
-      "source_aliases": [
-        "動一動"
-      ]
-    },
-    {
       "id": "news-www-don1don-com-archives-243088-str-runcare-e8-b7-91-e8-80-85-e5-82-b7-e7-97-9b-",
       "type": "news",
       "title": "STR RunCare 跑者傷痛 AI 上線｜逾 6 成跑者同一部位反覆出狀況，30 題幫你判斷該找誰",
@@ -999,6 +919,26 @@
       "publish_status": "published",
       "source_aliases": [
         "動一動"
+      ]
+    },
+    {
+      "id": "news-bouncin-net-p-news-new-stuff-6340-under-armour-velociti-distance-2-launch",
+      "type": "news",
+      "title": "UNDER ARMOUR UA VELOCITI Distance 2 搶先亮相「堆跑量神器 2.0」重量再減 8%",
+      "date": "2026-12-13",
+      "date_source": "source",
+      "article_date": "2026-12-13",
+      "first_seen_at": "2026-12-13",
+      "source": "Bounce",
+      "category": "訓練",
+      "summary": "2026 臺北馬拉松 EXPO 搶先公開 UA VELOCITI Distance 2。",
+      "url": "https://bouncin.net/p/news/new-stuff/6340/under-armour-velociti-distance-2-launch",
+      "score": 5,
+      "source_origin": "candidate",
+      "published_at": "2026-12-13",
+      "publish_status": "published",
+      "source_aliases": [
+        "Bounce"
       ]
     },
     {
@@ -1079,6 +1019,46 @@
       "publish_status": "published",
       "source_aliases": [
         "HK01 跑步"
+      ]
+    },
+    {
+      "id": "news-www-womenshealthmag-com-tw-fitness-work-outs-g74684575-will-slow-jogging-lose-we",
+      "type": "news",
+      "title": "超慢跑每天30分鐘會瘦嗎？跑多久才有效？專家全解答，再教你「1件事」減脂更高效",
+      "date": "2026-12-13",
+      "date_source": "source",
+      "article_date": "2026-12-13",
+      "first_seen_at": "2026-12-13",
+      "source": "Women's Health Taiwan",
+      "category": "跑步新聞",
+      "summary": "超慢跑要跑幾分鐘才有效？專業教練告訴你！",
+      "url": "https://www.womenshealthmag.com/tw/fitness/work-outs/g74684575/will-slow-jogging-lose-weight/",
+      "score": 4,
+      "source_origin": "candidate",
+      "published_at": "2026-12-13",
+      "publish_status": "published",
+      "source_aliases": [
+        "Women's Health Taiwan"
+      ]
+    },
+    {
+      "id": "news-www-womenshealthmag-com-tw-fitness-work-outs-g74684552-experts-teach-slow-joggin",
+      "type": "news",
+      "title": "超慢跑要「腳掌先落地」還是「腳跟先落地」？專家揭正確跑法「1關鍵」才護膝",
+      "date": "2026-12-13",
+      "date_source": "source",
+      "article_date": "2026-12-13",
+      "first_seen_at": "2026-12-13",
+      "source": "Women's Health Taiwan",
+      "category": "恢復保養",
+      "summary": "徐棟英教練教你超慢跑正確姿勢4大秘訣，跑對才不傷膝蓋！",
+      "url": "https://www.womenshealthmag.com/tw/fitness/work-outs/g74684552/experts-teach-slow-jogging-posture/",
+      "score": 4,
+      "source_origin": "candidate",
+      "published_at": "2026-12-13",
+      "publish_status": "published",
+      "source_aliases": [
+        "Women's Health Taiwan"
       ]
     },
     {
@@ -1174,6 +1154,26 @@
       "summary": "The Amp breathes new energy into the Ghost line-up。",
       "url": "https://www.tomsguide.com/wellness/running/i-ran-40-miles-in-the-brooks-ghost-amp-and-id-actually-buy-it-over-the-ghost-18",
       "score": 16,
+      "source_origin": "candidate",
+      "published_at": "2026-12-13",
+      "publish_status": "published",
+      "source_aliases": [
+        "Tom's Guide Running"
+      ]
+    },
+    {
+      "id": "news-www-tomsguide-com-wellness-running-saucony-hurricane-26-review",
+      "type": "news",
+      "title": "I ran 35 miles in the Saucony Hurricane 26 — here's my reasons to buy (and skip)",
+      "date": "2026-10-10",
+      "date_source": "source",
+      "article_date": "2026-10-10",
+      "first_seen_at": "2026-10-11",
+      "source": "Tom's Guide Running",
+      "category": "跑鞋裝備",
+      "summary": "This is my verdict after thorough testing。",
+      "url": "https://www.tomsguide.com/wellness/running/saucony-hurricane-26-review",
+      "score": 12,
       "source_origin": "candidate",
       "published_at": "2026-12-13",
       "publish_status": "published",
@@ -1562,26 +1562,6 @@
       ]
     },
     {
-      "id": "shoe-kenlu-net-2026-10-nike-hybrid-rn-media-event",
-      "type": "shoe",
-      "title": "勘履現場 / 一雙鞋跑、跳、蹲、推都要來！Nike Hybrid RN 混合訓練實穿印象分享",
-      "date": "2026-10-03",
-      "date_source": "first_seen",
-      "article_date": "",
-      "first_seen_at": "2026-10-03",
-      "source": "KENLU",
-      "category": "跑鞋新品",
-      "summary": "這雙鞋目前以「跑鞋新品」定位收錄。先看用途、腳感、穩定、重量與價格，再決定是否放進跑鞋輪替。",
-      "url": "https://kenlu.net/2026/10/nike-hybrid-rn-media-event/",
-      "score": 14,
-      "source_origin": "candidate",
-      "published_at": "2026-12-13",
-      "publish_status": "published",
-      "source_aliases": [
-        "KENLU"
-      ]
-    },
-    {
       "id": "shoe-kenlu-net-2026-11-skechers-aero-elite-review-by-coach-hsiang",
       "type": "shoe",
       "title": "勘履鞋評 / 阿祥教練破風實測 SKECHERS AERO ELITE，三種課表感受它的快！",
@@ -1639,6 +1619,26 @@
       "publish_status": "published",
       "source_aliases": [
         "Women's Health Taiwan"
+      ]
+    },
+    {
+      "id": "shoe-www-don1don-com-archives-243975-lotto-tron-3-e8-b7-91-e7-b7-b4-e9-ab-94-e9-a9-97",
+      "type": "shoe",
+      "title": "LOTTO TRON 3 跑練體驗登場 城市跑步結合肌力挑戰",
+      "date": "2026-12-13",
+      "date_source": "first_seen",
+      "article_date": "",
+      "first_seen_at": "2026-12-13",
+      "source": "動一動",
+      "category": "跑鞋新品",
+      "summary": "這雙鞋目前以「跑鞋新品」定位收錄。先看用途、腳感、穩定、重量與價格，再決定是否放進跑鞋輪替。",
+      "url": "https://www.don1don.com/archives/243975/lotto-tron-3-%e8%b7%91%e7%b7%b4%e9%ab%94%e9%a9%97%e7%99%bb%e5%a0%b4-%e5%9f%8e%e5%b8%82%e8%b7%91%e6%ad%a5%e7%b5%90%e5%90%88%e8%82%8c%e5%8a%9b%e6%8c%91%e6%88%b0",
+      "score": 16,
+      "source_origin": "candidate",
+      "published_at": "2026-12-13",
+      "publish_status": "published",
+      "source_aliases": [
+        "動一動"
       ]
     },
     {
