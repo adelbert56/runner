@@ -2227,16 +2227,16 @@
     "scraped_at": "2026-12-10T11:23:14.235329+00:00",
     "weather_forecast": {
       "forecast_for": "2026-12-19",
-      "updated_at": "2026-12-13T23:57:53.678Z",
+      "updated_at": "2026-12-14T10:51:39.180Z",
       "source": "Open-Meteo",
       "scope": "county",
       "location_label": "彰化縣",
-      "summary": "彰化縣縣市預報，降雨，16-27°C，降雨機率 52%，最大風速 15 km/h",
-      "weather_code": 80,
-      "temperature_min_c": 16,
-      "temperature_max_c": 27.4,
-      "precipitation_probability_max": 52,
-      "wind_speed_max_kmh": 14.9
+      "summary": "彰化縣縣市預報，多雲，18-28°C，降雨機率 47%，最大風速 21 km/h",
+      "weather_code": 3,
+      "temperature_min_c": 17.5,
+      "temperature_max_c": 27.7,
+      "precipitation_probability_max": 47,
+      "wind_speed_max_kmh": 20.8
     }
   },
   {
@@ -2278,16 +2278,16 @@
     "start_times": "全馬組（42.195K） 起跑 06:30、半程馬拉松（21K） 起跑 06:30、10K組 起跑 06:40、健康5K 起跑 06:50",
     "weather_forecast": {
       "forecast_for": "2026-12-19",
-      "updated_at": "2026-12-13T23:57:53.712Z",
+      "updated_at": "2026-12-14T10:51:39.194Z",
       "source": "Open-Meteo",
       "scope": "county",
       "location_label": "臺中市",
-      "summary": "臺中市縣市預報，毛毛雨，15-28°C，降雨機率 66%，最大風速 16 km/h",
-      "weather_code": 53,
-      "temperature_min_c": 15.1,
-      "temperature_max_c": 28,
-      "precipitation_probability_max": 66,
-      "wind_speed_max_kmh": 15.5
+      "summary": "臺中市縣市預報，多雲，17-29°C，降雨機率 51%，最大風速 20 km/h",
+      "weather_code": 3,
+      "temperature_min_c": 17,
+      "temperature_max_c": 29.1,
+      "precipitation_probability_max": 51,
+      "wind_speed_max_kmh": 20.2
     }
   },
   {
@@ -2327,16 +2327,16 @@
     "scraped_at": "2026-12-10T11:23:14.235343+00:00",
     "weather_forecast": {
       "forecast_for": "2026-12-19",
-      "updated_at": "2026-12-13T23:57:53.746Z",
+      "updated_at": "2026-12-14T10:51:39.206Z",
       "source": "Open-Meteo",
       "scope": "county",
       "location_label": "苗栗縣",
-      "summary": "苗栗縣縣市預報，降雨，15-25°C，降雨機率 79%，最大風速 19 km/h",
-      "weather_code": 80,
-      "temperature_min_c": 15.4,
-      "temperature_max_c": 24.5,
-      "precipitation_probability_max": 79,
-      "wind_speed_max_kmh": 19
+      "summary": "苗栗縣縣市預報，毛毛雨，16-25°C，降雨機率 71%，最大風速 26 km/h",
+      "weather_code": 53,
+      "temperature_min_c": 15.5,
+      "temperature_max_c": 24.9,
+      "precipitation_probability_max": 71,
+      "wind_speed_max_kmh": 25.5
     }
   },
   {
