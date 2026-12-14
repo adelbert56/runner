@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-13T14:27:52.193Z",
-  "basis_date": "2026-12-13",
+  "generated_at": "2026-12-14T01:50:28.123Z",
+  "basis_date": "2026-12-14",
   "races": {
     "total": 81,
     "follow_up_count": 27,
@@ -31,31 +31,31 @@
   "content": {
     "shoe_cards": 60,
     "news_cards": 60,
-    "newest_shoe_date": "2026-12-13",
+    "newest_shoe_date": "2026-12-14",
     "newest_news_date": "2026-12-13",
     "published_count": 120,
-    "candidate_count": 143,
+    "candidate_count": 134,
     "editorial_count": 4,
     "candidate_by_category": {
-      "跑鞋新品": 54,
-      "跑步新聞": 65,
+      "跑鞋新品": 56,
+      "跑步新聞": 58,
       "補給": 5,
       "訓練": 10,
-      "入門知識": 9
+      "入門知識": 5
     },
-    "source_stable_count": 10,
-    "source_watch_count": 0,
+    "source_stable_count": 9,
+    "source_watch_count": 1,
     "source_weak_count": 2,
     "source_health": [
       {
-        "checked_at": "2026-12-13",
+        "checked_at": "2026-12-14",
         "source": "運動筆記",
         "url": "https://running.biji.co/",
         "source_type": "跑步新聞 / 跑鞋專題",
         "status": "需補強",
         "ok": false,
         "candidate_count": 0,
-        "consecutive_failures": 83,
+        "consecutive_failures": 84,
         "base_priority": 5,
         "effective_priority": 4,
         "error_kind": "http",
@@ -74,22 +74,28 @@
         ]
       },
       {
-        "checked_at": "2026-12-13",
+        "checked_at": "2026-12-14",
         "source": "動一動",
         "url": "https://www.don1don.com/",
         "source_type": "跑鞋新品 / 跑步專題",
-        "status": "穩定",
-        "ok": true,
-        "candidate_count": 14,
-        "consecutive_failures": 0,
+        "status": "可用需觀察",
+        "ok": false,
+        "candidate_count": 0,
+        "consecutive_failures": 1,
         "base_priority": 5,
         "effective_priority": 6,
-        "error_kind": "",
-        "error": "",
-        "error_details": []
+        "error_kind": "timeout",
+        "error": "https://www.don1don.com/: timeout:UND_ERR_CONNECT_TIMEOUT",
+        "error_details": [
+          {
+            "url": "https://www.don1don.com/",
+            "kind": "timeout",
+            "detail": "UND_ERR_CONNECT_TIMEOUT"
+          }
+        ]
       },
       {
-        "checked_at": "2026-12-13",
+        "checked_at": "2026-12-14",
         "source": "Bounce",
         "url": "https://bouncin.net/",
         "source_type": "跑鞋新品",
@@ -104,13 +110,13 @@
         "error_details": []
       },
       {
-        "checked_at": "2026-12-13",
+        "checked_at": "2026-12-14",
         "source": "Runner's World",
         "url": "https://www.runnersworld.com/",
         "source_type": "英文跑鞋評測 / 訓練知識",
         "status": "穩定",
         "ok": true,
-        "candidate_count": 169,
+        "candidate_count": 168,
         "consecutive_failures": 0,
         "base_priority": 3,
         "effective_priority": 4,
@@ -119,13 +125,13 @@
         "error_details": []
       },
       {
-        "checked_at": "2026-12-13",
+        "checked_at": "2026-12-14",
         "source": "Tom's Guide Running",
         "url": "https://www.tomsguide.com/",
         "source_type": "英文跑鞋評測 / 鞋款整理",
         "status": "穩定",
         "ok": true,
-        "candidate_count": 166,
+        "candidate_count": 168,
         "consecutive_failures": 0,
         "base_priority": 3,
         "effective_priority": 4,
@@ -140,14 +146,14 @@
         ]
       },
       {
-        "checked_at": "2026-12-13",
+        "checked_at": "2026-12-14",
         "source": "T3 Running",
         "url": "https://www.t3.com/",
         "source_type": "英文跑鞋新品 / 發表資訊",
         "status": "需補強",
         "ok": false,
         "candidate_count": 0,
-        "consecutive_failures": 53,
+        "consecutive_failures": 54,
         "base_priority": 2,
         "effective_priority": 1,
         "error_kind": "unknown",
@@ -155,7 +161,7 @@
         "error_details": []
       },
       {
-        "checked_at": "2026-12-13",
+        "checked_at": "2026-12-14",
         "source": "Women's Health Taiwan",
         "url": "https://www.womenshealthmag.com/tw/fitness/",
         "source_type": "跑鞋選購 / 健康訓練",
@@ -170,7 +176,7 @@
         "error_details": []
       },
       {
-        "checked_at": "2026-12-13",
+        "checked_at": "2026-12-14",
         "source": "HK01 跑步",
         "url": "https://global.hk01.com/tag/14679",
         "source_type": "跑步裝備 / 跑步知識",
@@ -185,13 +191,13 @@
         "error_details": []
       },
       {
-        "checked_at": "2026-12-13",
+        "checked_at": "2026-12-14",
         "source": "KENLU",
         "url": "https://kenlu.net/",
         "source_type": "跑鞋評測 / 裝備情報",
         "status": "穩定",
         "ok": true,
-        "candidate_count": 79,
+        "candidate_count": 81,
         "consecutive_failures": 0,
         "base_priority": 5,
         "effective_priority": 6,
@@ -200,7 +206,7 @@
         "error_details": []
       },
       {
-        "checked_at": "2026-12-13",
+        "checked_at": "2026-12-14",
         "source": "KENLU 越野",
         "url": "https://kenlu.net/tag/trail-run/",
         "source_type": "越野跑鞋 / 越野訓練",
@@ -215,7 +221,7 @@
         "error_details": []
       },
       {
-        "checked_at": "2026-12-13",
+        "checked_at": "2026-12-14",
         "source": "運動科學網",
         "url": "https://www.sportscience.com.tw/",
         "source_type": "訓練知識 / 運動科學",
@@ -230,7 +236,7 @@
         "error_details": []
       },
       {
-        "checked_at": "2026-12-13",
+        "checked_at": "2026-12-14",
         "source": "IR SPORTS",
         "url": "https://irsports.com.tw/",
         "source_type": "路跑活動 / 訓練資訊",
