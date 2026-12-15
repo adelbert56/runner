@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T17:58:23.669Z",
+  "generated_at": "2026-12-15T07:36:14.950Z",
   "items": [
     {
       "id": "news-kenlu-net-2026-10-nike-caitlin-1-review",
@@ -362,26 +362,6 @@
       ]
     },
     {
-      "id": "news-www-womenshealthmag-com-tw-fashion-equipment-a73237702-best-shoes-for-back-pain-",
-      "type": "news",
-      "title": "走路腰酸背痛怎麼辦？足科醫師推薦7雙「久走不累鞋」，HOKA、New Balance都上榜",
-      "date": "2026-12-03",
-      "date_source": "source",
-      "article_date": "2026-12-03",
-      "first_seen_at": "2026-07-23",
-      "source": "Women's Health Taiwan",
-      "category": "跑鞋裝備",
-      "summary": "一雙具備良好支撐與緩震設計的鞋子，可能就是改善不適的關鍵。",
-      "url": "https://www.womenshealthmag.com/tw/fashion/equipment/a73237702/best-shoes-for-back-pain-recommend/",
-      "score": 18,
-      "source_origin": "candidate",
-      "published_at": "2026-12-15",
-      "publish_status": "published",
-      "source_aliases": [
-        "Women's Health Taiwan"
-      ]
-    },
-    {
       "id": "news-kenlu-net-2026-12-up-there-x-new-balance-1890-horizon-release-info",
       "type": "news",
       "title": "上市速報 / 採用可拆式鞋罩！UP THERE x New Balance 1890 ‘Horizon’ 臺灣發售資訊整理",
@@ -499,6 +479,26 @@
       "publish_status": "published",
       "source_aliases": [
         "KENLU"
+      ]
+    },
+    {
+      "id": "news-bouncin-net-p-news-new-stuff-6345-atmos-asics-gel-tokyo-release-2026",
+      "type": "news",
+      "title": "atmos x ASICS GEL-TOKYO 全新聯名鞋款登場 融合 GEL-MC PLUS V 與 GT-2160 經典設計",
+      "date": "2026-12-15",
+      "date_source": "source",
+      "article_date": "2026-12-15",
+      "first_seen_at": "2026-12-15",
+      "source": "Bounce",
+      "category": "跑鞋裝備",
+      "summary": "由 atmos 創意總監 Hirofumi Kojima 提出，希望創造出一雙「能夠延續 10 年的全新經典鞋款」。",
+      "url": "https://bouncin.net/p/news/new-stuff/6345/atmos-asics-gel-tokyo-release-2026",
+      "score": 14,
+      "source_origin": "candidate",
+      "published_at": "2026-12-15",
+      "publish_status": "published",
+      "source_aliases": [
+        "Bounce"
       ]
     },
     {
@@ -639,6 +639,26 @@
       "publish_status": "published",
       "source_aliases": [
         "KENLU"
+      ]
+    },
+    {
+      "id": "news-www-don1don-com-archives-243491-e6-8f-90-e5-8d-87-e8-a1-a8-e7-8f-be-3-e9-a6-ac-e",
+      "type": "news",
+      "title": "提升表現 3% 馬拉松跑者不可忽略的生活課題",
+      "date": "2026-12-15",
+      "date_source": "first_seen",
+      "article_date": "",
+      "first_seen_at": "2026-12-15",
+      "source": "動一動",
+      "category": "恢復保養",
+      "summary": "兩屆奧運馬拉松金牌得主 Eliud Kipchoge，每天的睡眠時間據報導約為 10 個小時，包含夜間睡眠八小時，以及下午兩小時的午睡。對頂尖耐力運動員而言，睡眠並不是訓練之外的生活安排，而是訓練計畫中不可或缺的一環。",
+      "url": "https://www.don1don.com/archives/243491/%e6%8f%90%e5%8d%87%e8%a1%a8%e7%8f%be-3-%e9%a6%ac%e6%8b%89%e6%9d%be%e8%b7%91%e8%80%85%e4%b8%8d%e5%8f%af%e5%bf%bd%e7%95%a5%e7%9a%84%e7%94%9f%e6%b4%bb%e8%aa%b2%e9%a1%8c",
+      "score": 7,
+      "source_origin": "candidate",
+      "published_at": "2026-12-15",
+      "publish_status": "published",
+      "source_aliases": [
+        "動一動"
       ]
     },
     {
@@ -862,26 +882,6 @@
       ]
     },
     {
-      "id": "news-www-don1don-com-archives-243902-under-armour-e3-80-8c-e5-a0-86-e8-b7-91-e9-87-8f",
-      "type": "news",
-      "title": "UNDER ARMOUR「堆跑量神器 2.0 」 UA VELOCITI Distance 2 搶先亮相 ！",
-      "date": "2026-12-12",
-      "date_source": "first_seen",
-      "article_date": "",
-      "first_seen_at": "2026-12-12",
-      "source": "動一動",
-      "category": "跑鞋裝備",
-      "summary": "一年一度的台北馬拉松即將登場，為陪伴跑者迎接年度重要賽事，專業運動品牌 UNDER ARMOUR將於 12 月 17 日至 12 月 19 日進駐台北圓山花博爭艷館「2026 台北馬拉松 EXPO」，搶先曝光預計於2027 年 1 月中旬正式上市的全新升級版「堆跑量神器2.",
-      "url": "https://www.don1don.com/archives/243902/under-armour%e3%80%8c%e5%a0%86%e8%b7%91%e9%87%8f%e7%a5%9e%e5%99%a8-2-0-%e3%80%8d-ua-velociti-distance-2-%e6%90%b6%e5%85%88%e4%ba%ae%e7%9b%b8-%ef%bc%81",
-      "score": 6,
-      "source_origin": "candidate",
-      "published_at": "2026-12-15",
-      "publish_status": "published",
-      "source_aliases": [
-        "動一動"
-      ]
-    },
-    {
       "id": "news-www-don1don-com-archives-243788-e5-9c-a8-e4-b8-8d-e5-ae-8c-e7-be-8e-e4-b8-ad-e8-",
       "type": "news",
       "title": "在不完美中跑出自己的圓滿 林祐葶的追夢旅程",
@@ -913,26 +913,6 @@
       "category": "入門知識",
       "summary": "除了跑步，你還會額外做什麼訓練？我們總在尋找能讓自己進步的方法，從肌力訓練、運動後的恢復到最近流行的健身方式，什麼可能有助益就什麼都試試看。根據 PureGym 的年度健身報告指出，2027 年可能會多出幾個頗有意思的選擇。",
       "url": "https://www.don1don.com/archives/243792/%e5%be%9e-hyrox-%e5%88%b0%e6%af%8f%e5%a4%a9%e8%b7%b3-100-%e4%b8%8b%ef%bc%9a2027-%e5%b9%b4%e7%9a%84%e4%ba%94%e5%80%8b%e5%81%a5%e8%ba%ab%e8%b6%a8%e5%8b%a2",
-      "score": 6,
-      "source_origin": "candidate",
-      "published_at": "2026-12-15",
-      "publish_status": "published",
-      "source_aliases": [
-        "動一動"
-      ]
-    },
-    {
-      "id": "news-www-don1don-com-archives-243088-str-runcare-e8-b7-91-e8-80-85-e5-82-b7-e7-97-9b-",
-      "type": "news",
-      "title": "STR RunCare 跑者傷痛 AI 上線｜逾 6 成跑者同一部位反覆出狀況，30 題幫你判斷該找誰",
-      "date": "2026-11-19",
-      "date_source": "first_seen",
-      "article_date": "",
-      "first_seen_at": "2026-11-19",
-      "source": "動一動",
-      "category": "恢復保養",
-      "summary": "「說不上多痛，但每次跑都在想。」這是許多跑者共同的心聲。迎接馬拉松季，STR 運動癒防平台（祥旺達科技）推出「STR RunCare 跑者傷痛AI」。跑者在手機上完成 30 題問卷，約 10 分鐘，即可免費取得個人化報告，了解需不需要先就醫、該找哪一種專業協助，以及這週可以先做什麼。",
-      "url": "https://www.don1don.com/archives/243088/str-runcare-%e8%b7%91%e8%80%85%e5%82%b7%e7%97%9b-ai-%e4%b8%8a%e7%b7%9a%ef%bd%9c%e9%80%be-6-%e6%88%90%e8%b7%91%e8%80%85%e5%90%8c%e4%b8%80%e9%83%a8%e4%bd%8d%e5%8f%8d%e8%a6%86%e5%87%ba%e7%8b%80%e6%b3%81",
       "score": 6,
       "source_origin": "candidate",
       "published_at": "2026-12-15",
@@ -1119,6 +1099,26 @@
       "publish_status": "published",
       "source_aliases": [
         "Women's Health Taiwan"
+      ]
+    },
+    {
+      "id": "news-irsports-com-tw-w-bd-1575",
+      "type": "news",
+      "title": "IR跑步科學｜賽前三週，跑量要怎麼減？ | 部落格 | IR SPORTS 跑創運動",
+      "date": "2026-11-24",
+      "date_source": "source",
+      "article_date": "2026-11-24",
+      "first_seen_at": "2026-11-24",
+      "source": "IR SPORTS",
+      "category": "訓練",
+      "summary": "馬拉松進步不只靠高強度，穩定低強度跑量才是地基。安排課表時，要先確保恢復能力跟得上。",
+      "url": "https://irsports.com.tw/w/bd/1575",
+      "score": 4,
+      "source_origin": "candidate",
+      "published_at": "2026-12-15",
+      "publish_status": "published",
+      "source_aliases": [
+        "IR SPORTS"
       ]
     },
     {
@@ -1339,6 +1339,26 @@
       "publish_status": "published",
       "source_aliases": [
         "KENLU"
+      ]
+    },
+    {
+      "id": "shoe-www-don1don-com-archives-243881-saucony-e8-bc-95-e9-87-8f-e7-ab-b6-e9-80-9f-e9-9",
+      "type": "shoe",
+      "title": "SAUCONY 輕量競速鞋 ENDORPHIN SPEED 6 馬拉松運動博覽會限量首賣",
+      "date": "2026-12-10",
+      "date_source": "first_seen",
+      "article_date": "",
+      "first_seen_at": "2026-12-10",
+      "source": "動一動",
+      "category": "競速",
+      "summary": "這雙鞋目前以「競速」定位收錄。適合放在比賽日、節奏跑與間歇課，週跑量還不穩時不要拿來天天穿。",
+      "url": "https://www.don1don.com/archives/243881/saucony-%e8%bc%95%e9%87%8f%e7%ab%b6%e9%80%9f%e9%9e%8b-endorphin-speed-6-%e9%a6%ac%e6%8b%89%e6%9d%be%e9%81%8b%e5%8b%95%e5%8d%9a%e8%a6%bd%e6%9c%83%e9%99%90%e9%87%8f%e9%a6%96%e8%b3%a3",
+      "score": 18,
+      "source_origin": "candidate",
+      "published_at": "2026-12-15",
+      "publish_status": "published",
+      "source_aliases": [
+        "動一動"
       ]
     },
     {
@@ -2256,26 +2276,6 @@
       "publish_status": "published",
       "source_aliases": [
         "KENLU"
-      ]
-    },
-    {
-      "id": "shoe-www-runnersworld-com-gear-a74424951-on-cloudsurfer-3-review",
-      "type": "shoe",
-      "title": "On Cloudsurfer 3 Review: A Firm-Soft Daily Trainer for Long, Easy Miles",
-      "date": "2026-11-14",
-      "date_source": "first_seen",
-      "article_date": "",
-      "first_seen_at": "2026-11-14",
-      "source": "Runner's World",
-      "category": "跑鞋新品",
-      "summary": "這雙鞋目前以「跑鞋新品」定位收錄。先看用途、腳感、穩定、重量與價格，再決定是否放進跑鞋輪替。",
-      "url": "https://www.runnersworld.com/gear/a74424951/on-cloudsurfer-3-review/",
-      "score": 26,
-      "source_origin": "candidate",
-      "published_at": "2026-12-15",
-      "publish_status": "published",
-      "source_aliases": [
-        "Runner's World"
       ]
     },
     {
