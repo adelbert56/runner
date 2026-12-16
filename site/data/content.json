@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T20:21:44.904Z",
+  "generated_at": "2026-12-16T12:24:18.366Z",
   "items": [
     {
       "id": "news-kenlu-net-2026-10-nike-caitlin-1-review",
@@ -74,26 +74,6 @@
       "summary": "跑者 Jimmy 實測 PUMA Deviate NITRO Elite 4：US10.5 約 180 克，A-TPU 中底搭全掌碳板，跑閾值課表輕快好掌控，斯文又帶銳氣。",
       "url": "https://kenlu.net/2026/10/jimmy-puma-deviate-nitro-elite-4-review/",
       "score": 29,
-      "source_origin": "candidate",
-      "published_at": "2026-12-16",
-      "publish_status": "published",
-      "source_aliases": [
-        "KENLU"
-      ]
-    },
-    {
-      "id": "news-kenlu-net-2026-12-adidas-adizero-ekiden-pack-2026-evo-sl-2-official-news",
-      "type": "news",
-      "title": "官方新聞 / adidas ADIZERO EKIDEN 箱根驛傳新色登場，EVO SL 2 臺北馬拉松運動博覽會搶先販售",
-      "date": "2026-12-16",
-      "date_source": "first_seen",
-      "article_date": "",
-      "first_seen_at": "2026-12-16",
-      "source": "KENLU",
-      "category": "賽事資訊",
-      "summary": "adidas ADIZERO EKIDEN 箱根驛傳系列推出紅藍漸層新色，ADIZERO EVO SL 2 箱根配色 12 月 17 日至 19 日於臺北馬拉松運動博覽會獨家搶先販售，臺灣定價 NT$4,890。",
-      "url": "https://kenlu.net/2026/12/adidas-adizero-ekiden-pack-2026-evo-sl-2-official-news/",
-      "score": 25,
       "source_origin": "candidate",
       "published_at": "2026-12-16",
       "publish_status": "published",
@@ -262,6 +242,26 @@
       ]
     },
     {
+      "id": "news-kenlu-net-2026-12-nike-caitlin-1-sea-of-red-ep-release-info",
+      "type": "news",
+      "title": "上市速報 / NFL 堪薩斯酋長隊主題色 Nike Caitlin 1 ‘Sea of Red’ EP 臺灣販售資訊整理",
+      "date": "2026-12-16",
+      "date_source": "first_seen",
+      "article_date": "",
+      "first_seen_at": "2026-12-16",
+      "source": "KENLU",
+      "category": "跑鞋裝備",
+      "summary": "Nike Caitlin 1 ‘Sea of Red’ EP 臺灣已發售，售價 4,300 元，配色取自 Caitlin Clark 支持的 NFL 堪薩斯酋長隊，摩曼頓 Momentum 有售。",
+      "url": "https://kenlu.net/2026/12/nike-caitlin-1-sea-of-red-ep-release-info/",
+      "score": 21,
+      "source_origin": "candidate",
+      "published_at": "2026-12-16",
+      "publish_status": "published",
+      "source_aliases": [
+        "KENLU"
+      ]
+    },
+    {
       "id": "news-kenlu-net-2026-12-new-balance-made-in-japan-991v1-lost-proto-release-info",
       "type": "news",
       "title": "上市速報 / 致敬 991v1 誕生 25 週年！New Balance Made in Japan 991v1 Lost Proto 臺灣販售資訊整理",
@@ -402,26 +402,6 @@
       ]
     },
     {
-      "id": "news-kenlu-net-2026-12-up-there-x-new-balance-1890-horizon-release-info",
-      "type": "news",
-      "title": "上市速報 / 採用可拆式鞋罩！UP THERE x New Balance 1890 ‘Horizon’ 臺灣發售資訊整理",
-      "date": "2026-12-11",
-      "date_source": "source",
-      "article_date": "2026-12-11",
-      "first_seen_at": "2026-12-11",
-      "source": "KENLU",
-      "category": "跑鞋裝備",
-      "summary": "UP THERE x New Balance 1890 ‘Horizon’ 臺灣 12 月 11 日發售，售價 NT$5,480，官網與 NB GREY 台北、台中店販售。",
-      "url": "https://kenlu.net/2026/12/up-there-x-new-balance-1890-horizon-release-info/",
-      "score": 17,
-      "source_origin": "candidate",
-      "published_at": "2026-12-16",
-      "publish_status": "published",
-      "source_aliases": [
-        "KENLU"
-      ]
-    },
-    {
       "id": "news-kenlu-net-2026-12-juntae-kim-x-asics-gel-kinetic-fr-release-info",
       "type": "news",
       "title": "上市速報 / JUNTAE KIM x ASICS GEL-KINETIC FR 臺灣發售資訊整理",
@@ -433,26 +413,6 @@
       "category": "跑鞋裝備",
       "summary": "JUNTAE KIM x ASICS GEL-KINETIC FR 臺灣 12 月 11 日起發售，為大家整理已經公布販售資訊的店點，實際販售方式機制與地點異動請以店家公告為準，更多鞋款販售消息也可參考站內的上市速報。",
       "url": "https://kenlu.net/2026/12/juntae-kim-x-asics-gel-kinetic-fr-release-info/",
-      "score": 15,
-      "source_origin": "candidate",
-      "published_at": "2026-12-16",
-      "publish_status": "published",
-      "source_aliases": [
-        "KENLU"
-      ]
-    },
-    {
-      "id": "news-kenlu-net-2026-12-new-balance-made-in-usa-990v7-u990bk7-release-info",
-      "type": "news",
-      "title": "上市速報 / New Balance Made in USA 990v7 黑色款臺灣販售資訊整理",
-      "date": "2026-12-11",
-      "date_source": "source",
-      "article_date": "2026-12-11",
-      "first_seen_at": "2026-12-11",
-      "source": "KENLU",
-      "category": "跑鞋裝備",
-      "summary": "New Balance 990v7 黑色款 U990BK7 臺灣 12 月 11 日發售，售價 NT$8,880，官網上午 11:00 開賣，NB GREY 台北、台中店同步販售。",
-      "url": "https://kenlu.net/2026/12/new-balance-made-in-usa-990v7-u990bk7-release-info/",
       "score": 15,
       "source_origin": "candidate",
       "published_at": "2026-12-16",
@@ -534,26 +494,6 @@
       "summary": "由 atmos 創意總監 Hirofumi Kojima 提出，希望創造出一雙「能夠延續 10 年的全新經典鞋款」。",
       "url": "https://bouncin.net/p/news/new-stuff/6345/atmos-asics-gel-tokyo-release-2026",
       "score": 14,
-      "source_origin": "candidate",
-      "published_at": "2026-12-16",
-      "publish_status": "published",
-      "source_aliases": [
-        "Bounce"
-      ]
-    },
-    {
-      "id": "news-bouncin-net-p-news-events-6331-2027-national-geographic-nat-geo-run-trash",
-      "type": "news",
-      "title": "為地球而跑《2027 國家地理路跑》3/14 登場 TRASH 擔任賽後表演嘉賓、報名倒數中",
-      "date": "2026-12-08",
-      "date_source": "source",
-      "article_date": "2026-12-08",
-      "first_seen_at": "2026-12-08",
-      "source": "Bounce",
-      "category": "賽事資訊",
-      "summary": "《2027 國家地理路跑》今年特別邀請台灣金曲搖滾樂團 TRASH 擔任賽後表演嘉賓。",
-      "url": "https://bouncin.net/p/news/events/6331/2027-national-geographic-nat-geo-run-trash",
-      "score": 12,
       "source_origin": "candidate",
       "published_at": "2026-12-16",
       "publish_status": "published",
@@ -662,6 +602,26 @@
       ]
     },
     {
+      "id": "news-bouncin-net-p-news-events-6350-lululemon-taipei-marathon-2026-experience",
+      "type": "news",
+      "title": "lululemon 打造台北馬拉松限定體驗 Print Shop、Listening Lounge 陪跑者找回自己的節奏",
+      "date": "2026-12-16",
+      "date_source": "source",
+      "article_date": "2026-12-16",
+      "first_seen_at": "2026-12-16",
+      "source": "Bounce",
+      "category": "訓練",
+      "summary": "馬拉松進步不只靠高強度，穩定低強度跑量才是地基。安排課表時，要先確保恢復能力跟得上。",
+      "url": "https://bouncin.net/p/news/events/6350/lululemon-taipei-marathon-2026-experience",
+      "score": 8,
+      "source_origin": "candidate",
+      "published_at": "2026-12-16",
+      "publish_status": "published",
+      "source_aliases": [
+        "Bounce"
+      ]
+    },
+    {
       "id": "news-www-don1don-com-archives-243491-e6-8f-90-e5-8d-87-e8-a1-a8-e7-8f-be-3-e9-a6-ac-e",
       "type": "news",
       "title": "提升表現 3% 馬拉松跑者不可忽略的生活課題",
@@ -699,26 +659,6 @@
       "publish_status": "published",
       "source_aliases": [
         "KENLU"
-      ]
-    },
-    {
-      "id": "news-www-don1don-com-archives-243927-e7-ac-ac-e4-ba-8c-e5-b1-86-aptrc-e4-ba-9e-e5-a4-",
-      "type": "news",
-      "title": "第二屆 APTRC 亞太越野跑錦標賽｜中華隊首度出征，35 位選手迎戰武夷山，賽後分享會",
-      "date": "2026-12-13",
-      "date_source": "first_seen",
-      "article_date": "",
-      "first_seen_at": "2026-12-13",
-      "source": "動一動",
-      "category": "賽事資訊",
-      "summary": "越野跑雖然是一項個人運動，但當選手們披上同一件隊服，每一位選手的努力、每一次堅持、每一個名次，都有可能成為團隊向前邁進的力量。",
-      "url": "https://www.don1don.com/archives/243927/%e7%ac%ac%e4%ba%8c%e5%b1%86-aptrc-%e4%ba%9e%e5%a4%aa%e8%b6%8a%e9%87%8e%e8%b7%91%e9%8c%a6%e6%a8%99%e8%b3%bd%ef%bd%9c%e4%b8%ad%e8%8f%af%e9%9a%8a%e9%a6%96%e5%ba%a6%e5%87%ba%e5%be%81%ef%bc%8c35-%e4%bd%8d",
-      "score": 7,
-      "source_origin": "candidate",
-      "published_at": "2026-12-16",
-      "publish_status": "published",
-      "source_aliases": [
-        "動一動"
       ]
     },
     {
@@ -779,26 +719,6 @@
       "publish_status": "published",
       "source_aliases": [
         "KENLU"
-      ]
-    },
-    {
-      "id": "news-www-womenshealthmag-com-tw-fitness-work-outs-a74703311-2027-december-sports-even",
-      "type": "news",
-      "title": "12月有哪些運動賽事可以報名？航海王、大耳狗主題路跑，還有新竹桐花、花蓮太平洋半馬一次看！",
-      "date": "2026-12-01",
-      "date_source": "source",
-      "article_date": "2026-12-01",
-      "first_seen_at": "2026-12-16",
-      "source": "Women's Health Taiwan",
-      "category": "賽事資訊",
-      "summary": "整理近期台灣開放報名的運動賽事，包含各縣市路跑與跑步訓練營資訊。",
-      "url": "https://www.womenshealthmag.com/tw/fitness/work-outs/a74703311/2027-december-sports-events-registration/",
-      "score": 7,
-      "source_origin": "candidate",
-      "published_at": "2026-12-16",
-      "publish_status": "published",
-      "source_aliases": [
-        "Women's Health Taiwan"
       ]
     },
     {
@@ -914,6 +834,46 @@
       "summary": "「說實話，我有點擔心。」談及自己首次擔任電影製片的紀錄片《人吶，為什麼要跑步？》，人稱邵老師的邵敬一絲毫不掩飾自己的擔憂。至於為什麼會擔心？他說：「我很擔心大家還沒看，就把這部片歸類成跑步電影，不跑步的人覺得跟自己無關，很會跑的則想自己都在跑了，何必再看一部跑步勵志的電影來勉勵自己？」他說道。",
       "url": "https://www.don1don.com/archives/242089/%e3%80%8a%e4%ba%ba%e5%90%b6%ef%bc%8c%e7%82%ba%e4%bb%80%e9%ba%bc%e8%a6%81%e8%b7%91%e6%ad%a5%ef%bc%9f%e3%80%8b%e9%82%b5%e6%95%ac%e4%b8%80%e5%b0%88%e8%a8%aa%ef%bd%9c%e5%87%ba%e7%99%bc%e4%b9%8b%e5%be%8c",
       "score": 7,
+      "source_origin": "candidate",
+      "published_at": "2026-12-16",
+      "publish_status": "published",
+      "source_aliases": [
+        "動一動"
+      ]
+    },
+    {
+      "id": "news-kenlu-net-2026-12-skechers-coo-david-weinberg-footwear-news-hall-of-fame-officia",
+      "type": "news",
+      "title": "官方新聞 / 從 1992 年到全球第三大鞋履品牌，SKECHERS 全球營運長 David Weinberg 入選《Footwear News》名人堂",
+      "date": "2026-12-16",
+      "date_source": "first_seen",
+      "article_date": "",
+      "first_seen_at": "2026-12-16",
+      "source": "KENLU",
+      "category": "跑步新聞",
+      "summary": "SKECHERS 全球營運長 David Weinberg 入選《Footwear News》2026 名人堂，由拳壇傳奇 Sugar Ray Leonard 在紐約 FNAA 頒獎典禮上頒授。",
+      "url": "https://kenlu.net/2026/12/skechers-coo-david-weinberg-footwear-news-hall-of-fame-official-news/",
+      "score": 6,
+      "source_origin": "candidate",
+      "published_at": "2026-12-16",
+      "publish_status": "published",
+      "source_aliases": [
+        "KENLU"
+      ]
+    },
+    {
+      "id": "news-www-don1don-com-archives-243902-under-armour-e3-80-8c-e5-a0-86-e8-b7-91-e9-87-8f",
+      "type": "news",
+      "title": "UNDER ARMOUR「堆跑量神器 2.0 」 UA VELOCITI Distance 2 搶先亮相 ！",
+      "date": "2026-12-12",
+      "date_source": "first_seen",
+      "article_date": "",
+      "first_seen_at": "2026-12-12",
+      "source": "動一動",
+      "category": "跑鞋裝備",
+      "summary": "一年一度的台北馬拉松即將登場，為陪伴跑者迎接年度重要賽事，專業運動品牌 UNDER ARMOUR將於 12 月 17 日至 12 月 19 日進駐台北圓山花博爭艷館「2026 台北馬拉松 EXPO」，搶先曝光預計於2027 年 1 月中旬正式上市的全新升級版「堆跑量神器2.",
+      "url": "https://www.don1don.com/archives/243902/under-armour%e3%80%8c%e5%a0%86%e8%b7%91%e9%87%8f%e7%a5%9e%e5%99%a8-2-0-%e3%80%8d-ua-velociti-distance-2-%e6%90%b6%e5%85%88%e4%ba%ae%e7%9b%b8-%ef%bc%81",
+      "score": 6,
       "source_origin": "candidate",
       "published_at": "2026-12-16",
       "publish_status": "published",
@@ -1042,26 +1002,6 @@
       ]
     },
     {
-      "id": "news-www-womenshealthmag-com-tw-fitness-celeb-workoutsecret-g74637326-twice-tzuyu-wei",
-      "type": "news",
-      "title": "不是靠挨餓、也不是瘋狂跑步！TWICE子瑜170cm水蛇腰養成術：6招減脂飲食與皮拉提斯秘訣大公開",
-      "date": "2026-12-08",
-      "date_source": "source",
-      "article_date": "2026-12-08",
-      "first_seen_at": "2026-12-08",
-      "source": "Women's Health Taiwan",
-      "category": "補給",
-      "summary": "子瑜的好身材從來不是靠極端節食換來的短暫成果！",
-      "url": "https://www.womenshealthmag.com/tw/fitness/celeb-workoutsecret/g74637326/twice-tzuyu-weight-loss-diet/",
-      "score": 5,
-      "source_origin": "candidate",
-      "published_at": "2026-12-16",
-      "publish_status": "published",
-      "source_aliases": [
-        "Women's Health Taiwan"
-      ]
-    },
-    {
       "id": "news-www-hk01-com-e4-b8-ad-e5-b0-8f-e5-ad-b8-e6-a0-a1-e5-9c-92-60413796-e5-9f-ba-e6-a",
       "type": "news",
       "title": "基榮小學傑青校長楊銳湘 辦跑會免基層學費 以跑步啟發失落人生",
@@ -1142,6 +1082,63 @@
       ]
     },
     {
+      "id": "news-www-womenshealthmag-com-tw-fitness-work-outs-g74684552-experts-teach-slow-joggin",
+      "type": "news",
+      "title": "超慢跑要「腳掌先落地」還是「腳跟先落地」？專家揭正確跑法「1關鍵」才護膝",
+      "date": "2026-12-13",
+      "date_source": "source",
+      "article_date": "2026-12-13",
+      "first_seen_at": "2026-12-13",
+      "source": "Women's Health Taiwan",
+      "category": "恢復保養",
+      "summary": "徐棟英教練教你超慢跑正確姿勢4大秘訣，跑對才不傷膝蓋！",
+      "url": "https://www.womenshealthmag.com/tw/fitness/work-outs/g74684552/experts-teach-slow-jogging-posture/",
+      "score": 4,
+      "source_origin": "candidate",
+      "published_at": "2026-12-16",
+      "publish_status": "published",
+      "source_aliases": [
+        "Women's Health Taiwan"
+      ]
+    },
+    {
+      "id": "news-irsports-com-tw-w-bd-1575",
+      "type": "news",
+      "title": "IR跑步科學｜賽前三週，跑量要怎麼減？ | 部落格 | IR SPORTS 跑創運動",
+      "date": "2026-11-24",
+      "date_source": "source",
+      "article_date": "2026-11-24",
+      "first_seen_at": "2026-11-24",
+      "source": "IR SPORTS",
+      "category": "訓練",
+      "summary": "馬拉松進步不只靠高強度，穩定低強度跑量才是地基。安排課表時，要先確保恢復能力跟得上。",
+      "url": "https://irsports.com.tw/w/bd/1575",
+      "score": 4,
+      "source_origin": "candidate",
+      "published_at": "2026-12-16",
+      "publish_status": "published",
+      "source_aliases": [
+        "IR SPORTS"
+      ]
+    },
+    {
+      "id": "news-running-biji-co-index-php-q-news-act-info-id-114698-subtitle-e3-80-90-e7-b7-a8-e",
+      "type": "news",
+      "title": "【編輯開箱】HOKA 2026 跑鞋矩陣｜從日常訓練到全馬比賽，5 款鞋型一次看懂",
+      "date": "2026-09-30",
+      "date_source": "source",
+      "article_date": "2026-09-30",
+      "first_seen_at": "2026-09-30",
+      "source": "運動筆記",
+      "category": "跑鞋裝備",
+      "summary": "跑鞋產品線愈來愈細，從強調舒適緩震的日常訓練鞋、訴求輕量的速度訓練鞋，到加入板材與高回彈泡棉的超級訓練鞋，再一路延伸到專為比賽打造的碳板競速鞋。選擇變多之後，也很容易讓人形成一套簡單的選鞋邏輯：平常穿訓練鞋，到了比賽再換上碳板鞋。但問題是，。",
+      "url": "https://running.biji.co/index.php?q=news&act=info&id=114698&subtitle=%E3%80%90%E7%B7%A8%E8%BC%AF%E9%96%8B%E7%AE%B1%E3%80%91HOKA%202026%20%E8%B7%91%E9%9E%8B%E7%9F%A9%E9%99%A3%EF%BD%9C%E5%BE%9E%E6%97%A5%E5%B8%B8%E8%A8%93%E7%B7%B4%E5%88%B0%E5%85%A8%E9%A6%AC%E6%AF%94%E8%B3%BD%EF%BC%8C5%20%E6%AC%BE%E9%9E%8B%E5%9E%8B%E4%B8%80%E6%AC%A1%E7%9C%8B%E6%87%82",
+      "score": 32,
+      "source_origin": "archive",
+      "published_at": "2026-12-16",
+      "publish_status": "published"
+    },
+    {
       "id": "news-www-tomsguide-com-wellness-running-brooks-glycerin-max-3-review",
       "type": "news",
       "title": "I ran 40 miles in the Brooks Glycerin Max 3 — it’s an ultra-cushioned dream for easy days, with one big catch",
@@ -1199,6 +1196,26 @@
       "publish_status": "published",
       "source_aliases": [
         "Tom's Guide Running"
+      ]
+    },
+    {
+      "id": "shoe-kenlu-net-2026-12-hoka-2026-koshi-tan-tan-capsule-unboxing",
+      "type": "shoe",
+      "title": "聲之所向 心之所嚮 / HOKA 虎視眈眈系列四款跑鞋登場",
+      "date": "2026-12-16",
+      "date_source": "first_seen",
+      "article_date": "",
+      "first_seen_at": "2026-12-16",
+      "source": "KENLU",
+      "category": "跑鞋新品",
+      "summary": "這雙鞋目前以「跑鞋新品」定位收錄。先看用途、腳感、穩定、重量與價格，再決定是否放進跑鞋輪替。",
+      "url": "https://kenlu.net/2026/12/hoka-2026-koshi-tan-tan-capsule-unboxing/",
+      "score": 23,
+      "source_origin": "candidate",
+      "published_at": "2026-12-16",
+      "publish_status": "published",
+      "source_aliases": [
+        "KENLU"
       ]
     },
     {
@@ -1339,26 +1356,6 @@
       "publish_status": "published",
       "source_aliases": [
         "KENLU"
-      ]
-    },
-    {
-      "id": "shoe-www-don1don-com-archives-243881-saucony-e8-bc-95-e9-87-8f-e7-ab-b6-e9-80-9f-e9-9",
-      "type": "shoe",
-      "title": "SAUCONY 輕量競速鞋 ENDORPHIN SPEED 6 馬拉松運動博覽會限量首賣",
-      "date": "2026-12-10",
-      "date_source": "first_seen",
-      "article_date": "",
-      "first_seen_at": "2026-12-10",
-      "source": "動一動",
-      "category": "競速",
-      "summary": "這雙鞋目前以「競速」定位收錄。適合放在比賽日、節奏跑與間歇課，週跑量還不穩時不要拿來天天穿。",
-      "url": "https://www.don1don.com/archives/243881/saucony-%e8%bc%95%e9%87%8f%e7%ab%b6%e9%80%9f%e9%9e%8b-endorphin-speed-6-%e9%a6%ac%e6%8b%89%e6%9d%be%e9%81%8b%e5%8b%95%e5%8d%9a%e8%a6%bd%e6%9c%83%e9%99%90%e9%87%8f%e9%a6%96%e8%b3%a3",
-      "score": 18,
-      "source_origin": "candidate",
-      "published_at": "2026-12-16",
-      "publish_status": "published",
-      "source_aliases": [
-        "動一動"
       ]
     },
     {
@@ -1539,6 +1536,26 @@
       "publish_status": "published",
       "source_aliases": [
         "HK01 跑步"
+      ]
+    },
+    {
+      "id": "shoe-kenlu-net-2026-10-nike-hybrid-rn-media-event",
+      "type": "shoe",
+      "title": "勘履現場 / 一雙鞋跑、跳、蹲、推都要來！Nike Hybrid RN 混合訓練實穿印象分享",
+      "date": "2026-10-03",
+      "date_source": "first_seen",
+      "article_date": "",
+      "first_seen_at": "2026-10-03",
+      "source": "KENLU",
+      "category": "跑鞋新品",
+      "summary": "這雙鞋目前以「跑鞋新品」定位收錄。先看用途、腳感、穩定、重量與價格，再決定是否放進跑鞋輪替。",
+      "url": "https://kenlu.net/2026/10/nike-hybrid-rn-media-event/",
+      "score": 14,
+      "source_origin": "candidate",
+      "published_at": "2026-12-16",
+      "publish_status": "published",
+      "source_aliases": [
+        "KENLU"
       ]
     },
     {
@@ -2259,26 +2276,6 @@
       "publish_status": "published",
       "source_aliases": [
         "KENLU"
-      ]
-    },
-    {
-      "id": "shoe-www-runnersworld-com-gear-a74424951-on-cloudsurfer-3-review",
-      "type": "shoe",
-      "title": "On Cloudsurfer 3 Review: A Firm-Soft Daily Trainer for Long, Easy Miles",
-      "date": "2026-11-14",
-      "date_source": "first_seen",
-      "article_date": "",
-      "first_seen_at": "2026-11-14",
-      "source": "Runner's World",
-      "category": "跑鞋新品",
-      "summary": "這雙鞋目前以「跑鞋新品」定位收錄。先看用途、腳感、穩定、重量與價格，再決定是否放進跑鞋輪替。",
-      "url": "https://www.runnersworld.com/gear/a74424951/on-cloudsurfer-3-review/",
-      "score": 26,
-      "source_origin": "candidate",
-      "published_at": "2026-12-16",
-      "publish_status": "published",
-      "source_aliases": [
-        "Runner's World"
       ]
     },
     {
