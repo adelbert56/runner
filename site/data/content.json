@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T12:24:18.366Z",
+  "generated_at": "2026-12-16T13:44:42.829Z",
   "items": [
     {
       "id": "news-kenlu-net-2026-10-nike-caitlin-1-review",
@@ -279,26 +279,6 @@
       "publish_status": "published",
       "source_aliases": [
         "KENLU"
-      ]
-    },
-    {
-      "id": "news-www-don1don-com-archives-244043-nike-e9-a6-96-e5-ba-a6-e9-80-b2-e9-a7-90-e9-a6-a",
-      "type": "news",
-      "title": "Nike 首度進駐馬拉松運動博覽會 串聯全城為跑者應援",
-      "date": "2026-12-14",
-      "date_source": "first_seen",
-      "article_date": "",
-      "first_seen_at": "2026-12-14",
-      "source": "動一動",
-      "category": "跑鞋裝備",
-      "summary": "迎接年度馬拉松盛事，Nike 以線上互動、實體體驗及城市應援三大面向，打造全方位跑者備戰計畫。",
-      "url": "https://www.don1don.com/archives/244043/nike-%e9%a6%96%e5%ba%a6%e9%80%b2%e9%a7%90%e9%a6%ac%e6%8b%89%e6%9d%be%e9%81%8b%e5%8b%95%e5%8d%9a%e8%a6%bd%e6%9c%83-%e4%b8%b2%e8%81%af%e5%85%a8%e5%9f%8e%e7%82%ba%e8%b7%91%e8%80%85%e6%87%89%e6%8f%b4",
-      "score": 19,
-      "source_origin": "candidate",
-      "published_at": "2026-12-16",
-      "publish_status": "published",
-      "source_aliases": [
-        "動一動"
       ]
     },
     {
@@ -662,6 +642,26 @@
       ]
     },
     {
+      "id": "news-www-don1don-com-archives-243927-e7-ac-ac-e4-ba-8c-e5-b1-86-aptrc-e4-ba-9e-e5-a4-",
+      "type": "news",
+      "title": "第二屆 APTRC 亞太越野跑錦標賽｜中華隊首度出征，35 位選手迎戰武夷山，賽後分享會",
+      "date": "2026-12-13",
+      "date_source": "first_seen",
+      "article_date": "",
+      "first_seen_at": "2026-12-13",
+      "source": "動一動",
+      "category": "賽事資訊",
+      "summary": "越野跑雖然是一項個人運動，但當選手們披上同一件隊服，每一位選手的努力、每一次堅持、每一個名次，都有可能成為團隊向前邁進的力量。",
+      "url": "https://www.don1don.com/archives/243927/%e7%ac%ac%e4%ba%8c%e5%b1%86-aptrc-%e4%ba%9e%e5%a4%aa%e8%b6%8a%e9%87%8e%e8%b7%91%e9%8c%a6%e6%a8%99%e8%b3%bd%ef%bd%9c%e4%b8%ad%e8%8f%af%e9%9a%8a%e9%a6%96%e5%ba%a6%e5%87%ba%e5%be%81%ef%bc%8c35-%e4%bd%8d",
+      "score": 7,
+      "source_origin": "candidate",
+      "published_at": "2026-12-16",
+      "publish_status": "published",
+      "source_aliases": [
+        "動一動"
+      ]
+    },
+    {
       "id": "news-kenlu-net-2026-12-asics-energy-multiplier-blast-family",
       "type": "news",
       "title": "勘履滑手機 / 能量倍增器？ASICS 全新泡棉 Energy Multiplier 曝光，預告 2027 年 BLAST 家族搶先搭載",
@@ -1002,6 +1002,26 @@
       ]
     },
     {
+      "id": "news-www-womenshealthmag-com-tw-fitness-celeb-workoutsecret-g74637326-twice-tzuyu-wei",
+      "type": "news",
+      "title": "不是靠挨餓、也不是瘋狂跑步！TWICE子瑜170cm水蛇腰養成術：6招減脂飲食與皮拉提斯秘訣大公開",
+      "date": "2026-12-08",
+      "date_source": "source",
+      "article_date": "2026-12-08",
+      "first_seen_at": "2026-12-08",
+      "source": "Women's Health Taiwan",
+      "category": "補給",
+      "summary": "子瑜的好身材從來不是靠極端節食換來的短暫成果！",
+      "url": "https://www.womenshealthmag.com/tw/fitness/celeb-workoutsecret/g74637326/twice-tzuyu-weight-loss-diet/",
+      "score": 5,
+      "source_origin": "candidate",
+      "published_at": "2026-12-16",
+      "publish_status": "published",
+      "source_aliases": [
+        "Women's Health Taiwan"
+      ]
+    },
+    {
       "id": "news-www-hk01-com-e4-b8-ad-e5-b0-8f-e5-ad-b8-e6-a0-a1-e5-9c-92-60413796-e5-9f-ba-e6-a",
       "type": "news",
       "title": "基榮小學傑青校長楊銳湘 辦跑會免基層學費 以跑步啟發失落人生",
@@ -1042,26 +1062,6 @@
       ]
     },
     {
-      "id": "news-www-womenshealthmag-com-tw-fitness-work-outs-g74695168-expert-teach-recovery-run",
-      "type": "news",
-      "title": "比超慢跑更輕鬆！專家大推「1運動」超燃脂還不傷膝蓋，越跑越省力",
-      "date": "2026-12-14",
-      "date_source": "source",
-      "article_date": "2026-12-14",
-      "first_seen_at": "2026-12-14",
-      "source": "Women's Health Taiwan",
-      "category": "恢復保養",
-      "summary": "運動受傷後別急著休息，輕鬆不費力的「恢復跑」在燃脂的同時也能修復身體！",
-      "url": "https://www.womenshealthmag.com/tw/fitness/work-outs/g74695168/expert-teach-recovery-running/",
-      "score": 4,
-      "source_origin": "candidate",
-      "published_at": "2026-12-16",
-      "publish_status": "published",
-      "source_aliases": [
-        "Women's Health Taiwan"
-      ]
-    },
-    {
       "id": "news-www-womenshealthmag-com-tw-fitness-work-outs-g74684575-will-slow-jogging-lose-we",
       "type": "news",
       "title": "超慢跑每天30分鐘會瘦嗎？跑多久才有效？專家全解答，再教你「1件事」減脂更高效",
@@ -1073,26 +1073,6 @@
       "category": "跑步新聞",
       "summary": "超慢跑要跑幾分鐘才有效？專業教練告訴你！",
       "url": "https://www.womenshealthmag.com/tw/fitness/work-outs/g74684575/will-slow-jogging-lose-weight/",
-      "score": 4,
-      "source_origin": "candidate",
-      "published_at": "2026-12-16",
-      "publish_status": "published",
-      "source_aliases": [
-        "Women's Health Taiwan"
-      ]
-    },
-    {
-      "id": "news-www-womenshealthmag-com-tw-fitness-work-outs-g74684552-experts-teach-slow-joggin",
-      "type": "news",
-      "title": "超慢跑要「腳掌先落地」還是「腳跟先落地」？專家揭正確跑法「1關鍵」才護膝",
-      "date": "2026-12-13",
-      "date_source": "source",
-      "article_date": "2026-12-13",
-      "first_seen_at": "2026-12-13",
-      "source": "Women's Health Taiwan",
-      "category": "恢復保養",
-      "summary": "徐棟英教練教你超慢跑正確姿勢4大秘訣，跑對才不傷膝蓋！",
-      "url": "https://www.womenshealthmag.com/tw/fitness/work-outs/g74684552/experts-teach-slow-jogging-posture/",
       "score": 4,
       "source_origin": "candidate",
       "published_at": "2026-12-16",
@@ -1136,6 +1116,43 @@
       "score": 32,
       "source_origin": "archive",
       "published_at": "2026-12-16",
+      "publish_status": "published",
+      "source_aliases": [
+        "運動筆記"
+      ]
+    },
+    {
+      "id": "news-running-biji-co-index-php-q-news-act-info-id-114793-subtitle-e3-80-90-e7-b7-a8-e",
+      "type": "news",
+      "title": "【編輯開箱】簡潔的藝術 On LightSpray Cloudmonster 3 Hyper",
+      "date": "2026-10-06",
+      "date_source": "source",
+      "article_date": "2026-10-06",
+      "first_seen_at": "2026-10-06",
+      "source": "運動筆記",
+      "category": "跑步新聞",
+      "summary": "LightSpray&trade; 這項技術第一次出現時，就引起了相當高的話題度，編輯將這項技術稱之為「一體式噴製鞋面科技」。沒有鞋帶、沒有鞋舌，也沒有常見的網布拼接，整體概念有些類似過去常見的一體成形針織襪套式鞋面，非常簡潔。根據 On .",
+      "url": "https://running.biji.co/index.php?q=news&act=info&id=114793&subtitle=%E3%80%90%E7%B7%A8%E8%BC%AF%E9%96%8B%E7%AE%B1%E3%80%91%E7%B0%A1%E6%BD%94%E7%9A%84%E8%97%9D%E8%A1%93%20On%20LightSpray%20Cloudmonster%203%20Hyper&label=all",
+      "score": 30,
+      "source_origin": "archive",
+      "published_at": "2026-12-16",
+      "publish_status": "published"
+    },
+    {
+      "id": "news-kenlu-net-2026-09-on-lightspray-cloudmonster-3-hyper-review-by-sam",
+      "type": "news",
+      "title": "勘履鞋評 / 從三小時到三分鐘，On Cloudmonster 3 Hyper LS 不單純只想做雙更好的鞋，它開了一條新路",
+      "date": "2026-09-23",
+      "date_source": "first_seen",
+      "article_date": "",
+      "first_seen_at": "2026-09-23",
+      "source": "KENLU",
+      "category": "跑鞋裝備",
+      "summary": "大家好，我是勘履的 Sam。身為一位編輯，平常滿喜歡換穿各家跑鞋，這次卻遇上了新考驗！就像是電動車，沒開過特斯拉也騎過 WEMO，幾乎是從靜止出發的瞬間，你就知道那體驗大大不同；想當年(?)馬車遇到汽車、汽車遇到電車，總是會有不少問題讓人懷疑、也有大批質疑得克服，On 創新總監 Scott Magu...",
+      "url": "https://kenlu.net/2026/09/on-lightspray-cloudmonster-3-hyper-review-by-sam/",
+      "score": 30,
+      "source_origin": "archive",
+      "published_at": "2026-12-16",
       "publish_status": "published"
     },
     {
@@ -1159,44 +1176,21 @@
       ]
     },
     {
-      "id": "news-www-tomsguide-com-wellness-running-i-ran-40-miles-in-the-brooks-hyperion-max-4-h",
+      "id": "news-www-tomsguide-com-wellness-running-ive-tested-almost-every-hoka-running-shoe-and",
       "type": "news",
-      "title": "I ran 40 miles in the Brooks Hyperion Max 4 — here’s why I think it misses the mark",
-      "date": "2026-10-27",
+      "title": "I&rsquo;ve tested almost every Hoka running shoe and 4 of the best are reduced right now, including the Clifton 10",
+      "date": "2026-10-07",
       "date_source": "source",
-      "article_date": "2026-10-27",
-      "first_seen_at": "2026-10-28",
+      "article_date": "2026-10-07",
+      "first_seen_at": "2026-10-09",
       "source": "Tom's Guide Running",
       "category": "跑鞋裝備",
-      "summary": "Expensive, heavy and in need of a rethink。",
-      "url": "https://www.tomsguide.com/wellness/running/i-ran-40-miles-in-the-brooks-hyperion-max-4-heres-why-i-think-it-misses-the-mark",
-      "score": 18,
-      "source_origin": "candidate",
+      "summary": "Some of Hoka&rsquo;s most popular shoes are on sale。",
+      "url": "https://www.tomsguide.com/wellness/running/ive-tested-almost-every-hoka-running-shoe-and-4-of-the-best-are-reduced-right-now-including-the-clifton-10",
+      "score": 30,
+      "source_origin": "archive",
       "published_at": "2026-12-16",
-      "publish_status": "published",
-      "source_aliases": [
-        "Tom's Guide Running"
-      ]
-    },
-    {
-      "id": "news-www-tomsguide-com-wellness-running-i-ran-40-miles-in-the-brooks-ghost-amp-and-id",
-      "type": "news",
-      "title": "I ran 40 miles in the Brooks Ghost Amp, and I’d actually buy it over the Ghost 18",
-      "date": "2026-10-17",
-      "date_source": "source",
-      "article_date": "2026-10-17",
-      "first_seen_at": "2026-10-18",
-      "source": "Tom's Guide Running",
-      "category": "跑鞋裝備",
-      "summary": "The Amp breathes new energy into the Ghost line-up。",
-      "url": "https://www.tomsguide.com/wellness/running/i-ran-40-miles-in-the-brooks-ghost-amp-and-id-actually-buy-it-over-the-ghost-18",
-      "score": 16,
-      "source_origin": "candidate",
-      "published_at": "2026-12-16",
-      "publish_status": "published",
-      "source_aliases": [
-        "Tom's Guide Running"
-      ]
+      "publish_status": "published"
     },
     {
       "id": "shoe-kenlu-net-2026-12-hoka-2026-koshi-tan-tan-capsule-unboxing",
@@ -1636,26 +1630,6 @@
       "publish_status": "published",
       "source_aliases": [
         "Women's Health Taiwan"
-      ]
-    },
-    {
-      "id": "shoe-www-don1don-com-archives-243975-lotto-tron-3-e8-b7-91-e7-b7-b4-e9-ab-94-e9-a9-97",
-      "type": "shoe",
-      "title": "LOTTO TRON 3 跑練體驗登場 城市跑步結合肌力挑戰",
-      "date": "2026-12-13",
-      "date_source": "first_seen",
-      "article_date": "",
-      "first_seen_at": "2026-12-13",
-      "source": "動一動",
-      "category": "跑鞋新品",
-      "summary": "這雙鞋目前以「跑鞋新品」定位收錄。先看用途、腳感、穩定、重量與價格，再決定是否放進跑鞋輪替。",
-      "url": "https://www.don1don.com/archives/243975/lotto-tron-3-%e8%b7%91%e7%b7%b4%e9%ab%94%e9%a9%97%e7%99%bb%e5%a0%b4-%e5%9f%8e%e5%b8%82%e8%b7%91%e6%ad%a5%e7%b5%90%e5%90%88%e8%82%8c%e5%8a%9b%e6%8c%91%e6%88%b0",
-      "score": 15,
-      "source_origin": "candidate",
-      "published_at": "2026-12-16",
-      "publish_status": "published",
-      "source_aliases": [
-        "動一動"
       ]
     },
     {
@@ -2276,6 +2250,26 @@
       "publish_status": "published",
       "source_aliases": [
         "KENLU"
+      ]
+    },
+    {
+      "id": "shoe-www-runnersworld-com-gear-a74424951-on-cloudsurfer-3-review",
+      "type": "shoe",
+      "title": "On Cloudsurfer 3 Review: A Firm-Soft Daily Trainer for Long, Easy Miles",
+      "date": "2026-11-14",
+      "date_source": "first_seen",
+      "article_date": "",
+      "first_seen_at": "2026-11-14",
+      "source": "Runner's World",
+      "category": "跑鞋新品",
+      "summary": "這雙鞋目前以「跑鞋新品」定位收錄。先看用途、腳感、穩定、重量與價格，再決定是否放進跑鞋輪替。",
+      "url": "https://www.runnersworld.com/gear/a74424951/on-cloudsurfer-3-review/",
+      "score": 26,
+      "source_origin": "candidate",
+      "published_at": "2026-12-16",
+      "publish_status": "published",
+      "source_aliases": [
+        "Runner's World"
       ]
     },
     {
