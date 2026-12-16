@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-15T10:31:12.814Z",
-  "basis_date": "2026-12-15",
+  "generated_at": "2026-12-16T04:46:30.181Z",
+  "basis_date": "2026-12-16",
   "items": [
     {
       "platform": "運動筆記",
@@ -24,9 +24,9 @@
     },
     {
       "platform": "Lohas",
-      "total": 14,
-      "official_direct": 14,
-      "verified": 14,
+      "total": 15,
+      "official_direct": 15,
+      "verified": 15,
       "missing": 1,
       "opened_gap": 0,
       "date_anomaly": 0,
