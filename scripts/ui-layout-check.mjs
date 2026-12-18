@@ -1988,6 +1988,42 @@ async function assertRegistrationHero(page, viewportName) {
   console.log(`OK ${viewportName}/registration hero layout`);
 }
 
+// 報名頁只在本機使用，但外殼要和公開頁一致：直接拿新聞頁比，不寫死數值。
+async function assertRegistrationMatchesSite(page, viewportName) {
+  const context = `${viewportName}/registration-site-shell`;
+  const read = (selectors) => page.evaluate((selectors) => {
+    const style = (selector, props) => {
+      const element = document.querySelector(selector);
+      const computed = getComputedStyle(element);
+      return Object.fromEntries(props.map((prop) => [prop, computed[prop]]));
+    };
+    const box = (selector) => { const rect = document.querySelector(selector).getBoundingClientRect(); return [Math.round(rect.left), Math.round(rect.right)]; };
+    const nav = document.querySelector(".main-nav").getBoundingClientRect();
+    return {
+      nav: [...document.querySelectorAll(".main-nav a")].map((link) => [link.querySelector(".nav-icon")?.textContent, link.querySelector(".nav-label")?.textContent, new URL(link.href).pathname + new URL(link.href).hash]),
+      navBox: [nav.left, nav.right, nav.top, nav.bottom].map(Math.round),
+      navStyle: style(".main-nav a:not(.active)", ["fontSize", "fontWeight", "color", "padding"]),
+      activeStyle: style(".main-nav a.active", ["backgroundColor", "color", "fontWeight"]),
+      logo: new URL(document.querySelector(".brand-mark img").src).pathname,
+      body: style("body", ["backgroundColor", "color", "fontFamily"]),
+      background: style(selectors.section, ["backgroundImage", "paddingTop"]),
+      eyebrow: style(`${selectors.section} .eyebrow`, ["fontSize", "fontWeight", "color", "letterSpacing"]),
+      title: style(selectors.title, ["fontSize", "fontWeight", "lineHeight", "color", "fontFamily"]),
+      lead: style(`${selectors.section} .section-lead`, ["fontSize", "color"]),
+      content: box(selectors.content),
+    };
+  }, selectors);
+  await page.goto("about:blank");
+  await page.goto(`${baseUrl}index.html#news`, { waitUntil: "networkidle" });
+  await page.waitForFunction(() => document.querySelector("#news .news-list article")?.getClientRects().length && document.querySelector('.main-nav a.active[href="#news"]'));
+  const site = await read({ section: "#news", title: "#news h2", content: "#news .news-list" });
+  await page.goto(`${baseUrl.replace("/site/", "/")}local/registration/registration.html?demo=1#pending-queue`, { waitUntil: "networkidle" });
+  const local = await read({ section: ".registration-app", title: ".registration-app h1", content: "#workspace-overview" });
+  assert.deepEqual(local, site, `${context}: registration page drifted from the public pages`);
+  assert.equal(await page.locator(".main-nav a.active .nav-label").textContent(), "報名", `${context}: current page`);
+  console.log(`OK ${context} matches the public pages`);
+}
+
 // 報名工作台：核對後才寫入、取消不動資料、寫入失敗要還原，示範模式不碰報名 API。
 async function assertRegistrationWorkbench(page, viewportName) {
   const url = `${baseUrl.replace("/site/", "/")}local/registration/registration.html`;
@@ -2321,6 +2357,8 @@ try {
     await assertTodayTraining(page, viewport.name);
 
     await assertRegistrationHero(page, viewport.name);
+
+    await assertRegistrationMatchesSite(page, viewport.name);
 
     await assertRegistrationWorkbench(page, viewport.name);
 

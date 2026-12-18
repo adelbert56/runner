@@ -12,40 +12,37 @@
     <link rel="shortcut icon" href="/site/favicon.ico?v=20260630-registration-notify1">
     <link rel="icon" type="image/png" sizes="32x32" href="/site/assets/favicon-32.png?v=20260630-registration-notify1">
     <link rel="apple-touch-icon" sizes="180x180" href="/site/assets/apple-touch-icon.png?v=20260630-registration-notify1">
-    <link rel="stylesheet" href="/site/styles.css?v=20260701-registration-notify8">
-    <link rel="stylesheet" href="./registration.css?v=20260824-ux5">
-    <link rel="stylesheet" href="./registration-system.css?v=20261218-layout2">
+    <link rel="stylesheet" href="/site/styles.css?v=20261103-backup1">
+    <link rel="stylesheet" href="/site/modern.css?v=20261201-row-tone1">
+    <link rel="stylesheet" href="./registration.css?v=20261218-site-shell1">
+    <link rel="stylesheet" href="./registration-system.css?v=20261218-site-shell1">
   </head>
   <body class="registration-page">
     <header class="site-header">
       <a class="brand" href="/site/index.html#top" aria-label="跑者廣場首頁">
         <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 64 64" focusable="false">
-            <rect width="64" height="64" rx="14"></rect>
-            <path class="brand-route" d="M12 45c7-8 15-9 23-3 7 5 13 5 18-1"></path>
-            <circle class="brand-head" cx="27" cy="17" r="5"></circle>
-            <path class="brand-runner" d="M29 24l-7 8 10 4 7-8"></path>
-            <path class="brand-runner" d="M31 36l-8 12"></path>
-            <path class="brand-runner" d="M33 37l12 10"></path>
-            <path class="brand-route" d="M22 32l-8-5"></path>
-          </svg>
+          <img src="/site/assets/runner-plaza-mark.svg?v=20260727-brand1" alt="">
         </span>
         <span>跑者廣場</span>
       </a>
       <nav class="main-nav" aria-label="主要導覽">
-        <a href="/site/index.html#races">賽事</a>
-        <a href="/site/index.html#announcements">公告</a>
-        <a href="/site/trainer.html">訓練計畫</a>
-        <a href="/local/registration/registration.html" aria-current="page">報名管理</a>
+        <a href="/site/index.html#races"><span class="nav-icon" aria-hidden="true">🏁</span><span class="nav-label">賽事</span></a>
+        <a href="/site/index.html#announcements"><span class="nav-icon" aria-hidden="true">📢</span><span class="nav-label">公告</span></a>
+        <a href="/site/index.html#academy"><span class="nav-icon" aria-hidden="true">📘</span><span class="nav-label">入門</span></a>
+        <a href="/site/trainer.html"><span class="nav-icon" aria-hidden="true">🗓</span><span class="nav-label">練跑</span></a>
+        <a href="/site/index.html#gear"><span class="nav-icon" aria-hidden="true">👟</span><span class="nav-label">跑鞋</span></a>
+        <a href="/site/index.html#news"><span class="nav-icon" aria-hidden="true">📰</span><span class="nav-label">新聞</span></a>
+        <a href="/local/registration/registration.html" class="active" aria-current="page"><span class="nav-icon" aria-hidden="true">📝</span><span class="nav-label">報名</span></a>
       </nav>
     </header>
 
     <p class="registration-demo-banner" id="registration-demo-banner" hidden>示範模式：以下是虛構資料，操作不會寫入你的報名檔，重新整理就會重置。</p>
-    <main class="registration-app">
-      <header class="registration-hero">
+    <main class="registration-app section page-panel active">
+      <header class="registration-hero section-heading">
         <div>
+          <p class="eyebrow">隊務管理</p>
           <h1 id="registration-page-title">報名管理</h1>
-          <p class="registration-hero-description">資料只留在這台電腦。<span class="last-saved-indicator" id="last-saved-indicator"></span></p>
+          <p class="registration-hero-description section-lead">資料只留在這台電腦。<span class="last-saved-indicator" id="last-saved-indicator"></span></p>
         </div>
         <div class="registration-hero-buttons">
           <details class="registration-data-tools">
@@ -540,10 +537,7 @@
                   </form>
     </dialog>
 
-    <button class="back-to-top" type="button" id="back-to-top" aria-label="回到頁面頂端" aria-hidden="true">
-      <svg aria-hidden="true" viewBox="0 0 20 20"><path d="m5 11 5-5 5 5M10 6v9" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/></svg>
-      <span>置頂</span>
-    </button>
+    <button class="back-top" type="button" id="back-to-top" aria-label="回到頂部" title="回到頂部">↑</button>
 
     <script type="module" src="./registration.js"></script>
   </body>
