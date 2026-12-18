@@ -18,6 +18,14 @@ export const VIEW_WORKSPACE_HASHES = { overview: "#pending-queue", people: "#tea
 
 export const PEOPLE_PAGE_SIZE = 10;
 
+export const NOTIFY_PAGE_SIZE = 10;
+
+export const PAGE_SIZE_OPTIONS = {
+  people: [10, 20, 30, 40, 50, "all"],
+  entries: [5, 10, 15, 20, "all"],
+  notify: [5, 10, 30, 50, "all"],
+};
+
 export const ENTRY_GROUP_PAGE_SIZE = 5;
 
 export const state = {
@@ -52,8 +60,9 @@ export const state = {
   notifyProgress: "all",
   notifySelectedRaceKeys: new Set(),
   notifySelectedPersonIds: new Set(),
-  notifyCollapsedGroups: new Set(),
-  notifyWorkspacePrimed: false,
+  notifySelectedKey: "",
+  notifyPage: 1,
+  notifyPageSize: NOTIFY_PAGE_SIZE,
   notifyPresets: [],
   batchImport: null,
   loadState: "idle",
@@ -117,13 +126,13 @@ export const els = {
   notifyPresetSelect: document.querySelector("#notify-preset-select"),
   notifyPresetSave: document.querySelector("#notify-preset-save"),
   notifyPresetDelete: document.querySelector("#notify-preset-delete"),
-  notifyExpandAll: document.querySelector("#notify-expand-all"),
-  notifyCollapseAll: document.querySelector("#notify-collapse-all"),
   notifyStatusMessage: document.querySelector("#notify-status-message"),
-  notifySummaryPeople: document.querySelector("#notify-summary-people"),
-  notifySummaryRaces: document.querySelector("#notify-summary-races"),
-  notifySummaryPending: document.querySelector("#notify-summary-pending"),
-  notifySummaryUnpaid: document.querySelector("#notify-summary-unpaid"),
+  notifyPagination: document.querySelector("#notify-pagination"),
+  notifySummary: document.querySelector("#notify-summary"),
+  notifyEmpty: document.querySelector("#notify-empty"),
+  notifyDetail: document.querySelector("#notify-detail"),
+  notifyMore: document.querySelector("#notify-more"),
+  notifyMoreCount: document.querySelector("#notify-more-count"),
   notifyResults: document.querySelector("#notify-results"),
   workspaceViewTabs: document.querySelector("#workspace-view-tabs"),
   workspaceViews: [...document.querySelectorAll("[data-workspace-panel]")],

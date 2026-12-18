@@ -249,9 +249,9 @@ assertCheck(
     registrationHtml.includes('id="people-filter-size"') &&
     registrationHtml.includes('id="people-filter-pending"') &&
     registrationSource.includes("workspaceViewFromHash") &&
+    registrationSource.includes("PAGE_SIZE_OPTIONS") &&
     registrationSource.includes("data-people-page-size") &&
-    registrationSource.includes('option value="50"') &&
-    registrationSource.includes('option value="all"') &&
+    registrationSource.includes("notify: [5, 10, 30, 50, \"all\"]") &&
     registrationSource.includes("data-entries-page-size") &&
     registrationSource.includes("entriesPageSize") &&
     registrationSource.includes("PAGE_SIZE_PREFS_STORAGE_KEY") &&
@@ -314,7 +314,7 @@ assertCheck(
     registrationHtml.includes("notify-race-picker") &&
     registrationHtml.includes("notify-people-picker") &&
     registrationSystemCss.includes(".notify-fields") &&
-    registrationSystemCss.includes(".notify-pickers"),
+    registrationSource.includes("data-notify-open"),
   "registration workspace layers optional form fields and keeps notification filters integrated horizontally"
 );
 assertCheck(
