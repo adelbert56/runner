@@ -199,7 +199,7 @@ export function wireWorkbench() {
       view.selectedId = button.dataset.workbenchOpen;
       renderWorkbench();
       $("detail-title")?.focus({ preventScroll: true });
-      if (window.matchMedia("(max-width: 760px)").matches) $("detail").scrollIntoView({ block: "start" });
+      if (window.matchMedia("(max-width: 760px)").matches) $("detail").scrollIntoView({ block: "start", behavior: "instant" });
     } else if (button === $("batch")) {
       openConfirm("payment", [...view.checked]);
     } else if (!selected) {
@@ -216,7 +216,7 @@ export function wireWorkbench() {
       openNotifyForEntry(selected.id);
     } else if ("workbenchBack" in button.dataset) {
       $("list-title").focus({ preventScroll: true });
-      $("list-title").scrollIntoView({ block: "center" });
+      $("list-title").scrollIntoView({ block: "center", behavior: "instant" });
     }
   });
   $("confirm").addEventListener("close", applyConfirm);
