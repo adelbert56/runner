@@ -28,11 +28,11 @@ import {
   isSelectableRace,
   dedupeRaceDistances,
   isClosedRaceStatus,
-  notifyRangeLabel,
   maskedPhone,
   formatNotifyRangeDate,
   notifyCardMessage,
 } from "./registration-copy.js";
+import { personStateArt, raceSceneArt, teamRunArt } from "./registration-illustrations.js";
 import {
   saveWorkspaceView,
   persistAndRender,
@@ -60,7 +60,6 @@ import {
   groupEntriesByRace,
   buildNotifyGroups,
   filteredNotifyEntries,
-  statusClass,
   renderPeopleList,
   renderRaceSelectHints,
   renderNotifyPresetOptions,
@@ -919,9 +918,6 @@ export function buildNotifyPreviewHtml(groups, title = "通知卡片預覽") {
   const totalEntries = groups.reduce((sum, group) => sum + group.entries.length, 0);
   const totalPending = groups.reduce((sum, group) => sum + group.pendingCount, 0);
   const totalUnpaid = groups.reduce((sum, group) => sum + group.unpaidAmount, 0);
-  const uniqueRaceCount = new Set(groups.flatMap((group) => group.entries.map((entry) => notifyRaceKey(entry)))).size;
-  const totalRegistered = groups.reduce((sum, group) => sum + group.registeredCount, 0);
-  const registeredCoverage = totalEntries ? Math.round((totalRegistered / totalEntries) * 100) : 0;
   const exportLabel = groups.length === 1 ? "匯出通知 PNG" : "匯出總表 PNG";
 
   function entryPresentation(entry) {
@@ -938,81 +934,61 @@ export function buildNotifyPreviewHtml(groups, title = "通知卡片預覽") {
     return { registration, payment, amount, registrationTone, paymentTone, stateText, stateTone, dataIssue };
   }
 
+  const artTurns = {};
   const previewSections = groups.map((group) => {
-    const statusLabel = group.pendingCount ? `待處理 ${group.pendingCount}` : "已完成";
-    const statusTone = group.pendingCount ? "pending" : "complete";
-    const amountHint = group.unpaidAmount ? "依未繳費項目合計" : "目前無待收項目";
+    const pendingRegistration = group.entries.filter((entry) => !entry.isRegistered && !isClosedRaceStatus(entry.status)).length;
+    const pendingPayment = group.entries.filter((entry) => entry.isRegistered && !entry.isPaid).length;
     const message = group.pendingCount
       ? `${group.name || "參與者"} 您好，以下為目前需要核對的報名與繳費項目。若需補件或修正，請依原有聯繫流程回覆。`
       : `${group.name || "參與者"} 您好，目前列出的報名與繳費紀錄已整理完成。`;
-    const rangeLabel = notifyRangeLabel(group);
-    const pendingRegistration = group.entries.filter((entry) => !entry.isRegistered && !isClosedRaceStatus(entry.status)).length;
-    const pendingPayment = group.entries.filter((entry) => entry.isRegistered && !entry.isPaid).length;
+    const artStage = pendingRegistration ? "register" : pendingPayment ? "pay" : group.entries.some((entry) => entry.isPaid) ? "done" : "";
+    artTurns[artStage] = (artTurns[artStage] || 0) + 1;
+    const amountDue = group.unpaidAmount ? formatMoney(group.unpaidAmount) : pendingPayment ? "金額待補" : pendingRegistration ? "報名後再收" : "無待收款項";
+    const bandLabel = [pendingRegistration ? `待報名 ${pendingRegistration}` : "", pendingPayment ? `待繳費 ${pendingPayment}` : ""].filter(Boolean).join("　") || (artStage === "done" ? "全部完成" : "目前無待辦");
     return `
-      <section class="preview-person-section">
-        <article class="participant-summary-card">
-          <div class="participant-profile">
-            <div class="preview-avatar">${escapeHtml((group.name || "?").slice(0, 1))}</div>
-            <div class="participant-profile-copy">
-              <div class="participant-title-row"><h3>${escapeHtml(group.name || "姓名待補")}</h3><span class="status-badge ${statusTone === "pending" ? "is-warning" : "is-positive"}">${escapeHtml(statusLabel)}</span></div>
-              <dl class="participant-meta">
-                <div><dt>衣服尺寸</dt><dd>${escapeHtml(group.defaultShirtSize || "未填")}</dd></div>
-                <div><dt>手機</dt><dd>${escapeHtml(maskedPhone(group.phone) || "未填")}</dd></div>
-              </dl>
-            </div>
-          </div>
-          <div class="participant-progress">
-            <div class="progress-kpi"><span>已完成報名數</span><strong>${escapeHtml(`${group.registeredCount} / ${group.entries.length}`)}</strong></div>
-            <div class="progress-kpi"><span>待處理數</span><strong>${escapeHtml(`${group.pendingCount} 筆`)}</strong></div>
-            <div class="progress-kpi progress-kpi-range"><span>活動日期區間</span><strong>${escapeHtml(rangeLabel)}</strong></div>
+      <section class="notice-card is-${artStage || "idle"}">
+        <div class="bib-band"><i class="bib-hole"></i><strong>${escapeHtml(bandLabel)}</strong><span>已報名 ${group.registeredCount} / ${group.entries.length}</span><i class="bib-hole"></i></div>
+        <header class="participant-summary-card">
+          <div class="participant-copy">
+            <h2>${escapeHtml(group.name || "姓名待補")}</h2>
             <p class="participant-message">${escapeHtml(message)}</p>
+            <p class="participant-amount"><span>待收金額</span><strong>${escapeHtml(amountDue)}</strong></p>
           </div>
-          <aside class="participant-amount">
-            <span>待收總金額</span><strong>${escapeHtml(formatMoney(group.unpaidAmount))}</strong><small>${escapeHtml(amountHint)}</small>
-          </aside>
-        </article>
-        <nav class="preview-status-filter" aria-label="目前賽事狀態範圍">
-          <span class="filter-label">目前篩選</span>
-          <span class="filter-item is-active">全部 ${group.entries.length}</span>
-          <span class="filter-item">待報名 ${pendingRegistration}</span>
-          <span class="filter-item">待繳費 ${pendingPayment}</span>
-          <span class="filter-item">已完成 ${group.entries.filter((entry) => entry.isPaid).length}</span>
-        </nav>
-        <section class="preview-person-body" aria-label="賽事清單">
-          <div class="list-heading"><h4>賽事清單</h4><span>${group.entries.length} 筆紀錄</span></div>
-          <div class="preview-entry-list">
-            ${group.entries.map((entry) => {
-              const item = entryPresentation(entry);
-              const entryDate = escapeHtml(formatNotifyRangeDate(String(entry.raceDate || "").slice(0, 10)) || "日期待補");
-              const locationLabel = [entry.county, entry.location].filter(Boolean).join(" · ") || "地點待補";
-              const noteLabel = entry.notes || "無補充說明";
-              return `
-                <article class="preview-entry-card ${statusClass(entry)}${item.dataIssue ? " has-data-issue" : ""}">
-                  <div class="preview-entry-date">
-                    <span>${entryDate}</span>
-                    <small>${escapeHtml(entry.distance || "未分組")}</small>
-                  </div>
-                  <div class="preview-entry-main">
-                    <h5>${escapeHtml(entry.raceName || "未命名賽事")}</h5>
-                    <p class="entry-location"><span>地點</span>${escapeHtml(locationLabel)}</p>
-                    <p class="entry-note"><span>備註</span>${escapeHtml(noteLabel)}</p>
-                  </div>
-                  <div class="preview-entry-status">
-                    <span class="status-badge ${item.registrationTone}">${escapeHtml(item.registration)}</span>
-                    <span class="status-badge ${item.paymentTone}">${escapeHtml(item.payment)}</span>
-                    <span class="status-badge ${item.stateTone}">${escapeHtml(item.stateText)}</span>
-                  </div>
-                  <div class="preview-entry-amount ${item.amount.isMissing ? "is-missing" : ""}">
-                    <strong>${escapeHtml(item.amount.label)}</strong><small>${escapeHtml(item.amount.hint)}</small>
-                  </div>
-                </article>
-              `;
-            }).join("")}
-          </section>
+          ${personStateArt(artStage, artTurns[artStage])}
+        </header>
+        <div class="bib-tear"><i></i><i></i></div>
+        <div class="preview-entry-list" role="list" aria-label="賽事清單">
+          ${group.entries.map((entry) => {
+            const item = entryPresentation(entry);
+            const date = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(entry.raceDate || ""));
+            const weekday = date ? "日一二三四五六"[new Date(Number(date[1]), Number(date[2]) - 1, Number(date[3])).getDay()] : "";
+            const details = [entry.distance || "未分組", [entry.county, entry.location].filter(Boolean).join(" · ") || "地點待補"];
+            // 一般的「可報名」不另外標，只有截止、停辦或無法辨識時才提醒。
+            const showState = item.stateTone !== "is-muted" && item.stateText !== item.registration;
+            const notice = showState ? item.stateText : item.dataIssue ? "資料待確認" : "";
+            const step = (label, tone) => `<span class="step ${tone}"><i>${tone === "is-positive" ? "✓" : ""}</i>${escapeHtml(label)}</span>`;
+            return `
+              <article class="preview-entry" role="listitem">
+                ${raceSceneArt(entry)}
+                <div class="preview-entry-date">${date ? `<small>${Number(date[2])} 月</small><strong>${Number(date[3])}</strong><small>週${weekday}</small>` : "<small>日期<br>待補</small>"}</div>
+                <div class="preview-entry-main">
+                  <h3>${escapeHtml(entry.raceName || "未命名賽事")}</h3>
+                  <p>${details.map((detail) => `<span>${escapeHtml(detail)}</span>`).join("")}</p>
+                  ${entry.notes ? `<p>備註：${escapeHtml(entry.notes)}</p>` : ""}
+                  ${notice ? `<p class="entry-notice">${escapeHtml(notice)}</p>` : ""}
+                </div>
+                <div class="preview-entry-status">${step(item.registration, item.registrationTone)}${step(item.payment, item.paymentTone)}</div>
+                <div class="preview-entry-amount ${item.amount.isMissing ? "is-missing" : ""}">
+                  <strong>${escapeHtml(item.amount.label)}</strong><small>${escapeHtml(item.amount.hint)}</small>
+                </div>
+              </article>`;
+          }).join("")}
         </div>
+        <footer class="bib-foot"><span>衣服 ${escapeHtml(group.defaultShirtSize || "未填")}</span><span>手機 ${escapeHtml(maskedPhone(group.phone) || "未填")}</span><span>${escapeHtml(todayString())} 製表</span></footer>
       </section>
     `;
   }).join("");
+  const summary = [["隊員", `${groups.length} 人`], ["報名", `${totalEntries} 筆`], ["待處理", `${totalPending} 筆`], ["待收", totalUnpaid ? formatMoney(totalUnpaid) : "無"]];
   return `<!doctype html>
 <html lang="zh-Hant">
 <head>
@@ -1022,174 +998,117 @@ export function buildNotifyPreviewHtml(groups, title = "通知卡片預覽") {
   <style>
     :root {
       --primary: #0f4c3a;
-      --primary-dark: #17332c;
-      --primary-soft: #eaf3ef;
-      --warning: #a76500;
-      --warning-soft: #fff5df;
       --text-main: #17332c;
-      --text-muted: #66736f;
-      --border: #dce5e1;
-      --page-bg: #f4f7f6;
-      --card-bg: #ffffff;
+      --text-muted: #6a6152;
+      --border: #eadcc2;
+      --page-bg: #f8f1e4;
+      --card-bg: #fffcf6;
+      --paper: #fbe4c1; /* 與插圖紙色相同，圖和底色才接得起來 */
     }
     * { box-sizing: border-box; }
     body {
-      margin: 0;
-      min-height: 100vh;
+      margin: 0; min-height: 100vh; padding: 24px 24px 112px;
       font-family: "Microsoft JhengHei", "Noto Sans TC", "PingFang TC", Arial, sans-serif;
-      color: var(--text-main);
-      background: var(--page-bg);
-      padding: 24px 24px 112px;
+      color: var(--text-main); background: var(--page-bg);
     }
-    main { width: min(1400px, 100%); margin: 0 auto; }
+    h1, h2, h3, p { margin: 0; }
+    main { width: min(960px, 100%); margin: 0 auto; }
     .utility-bar {
       position: fixed; z-index: 10; left: 0; right: 0; bottom: 0;
-      display: flex; justify-content: flex-end; align-items: center; gap: 12px;
+      display: flex; flex-direction: row-reverse; align-items: center; gap: 12px;
       padding: 12px max(24px, env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) max(24px, env(safe-area-inset-left));
-      border-top: 1px solid var(--border); background: rgba(255, 255, 255, .98);
+      border-top: 1px solid var(--border); background: var(--card-bg);
     }
-    .utility-actions button {
-      border-radius: 8px; min-height: 40px; padding: 0 16px;
-      font: inherit;
-      font-size: 14px; font-weight: 600;
-      cursor: pointer;
-    }
-    .utility-actions button.primary {
-      background: var(--primary);
-      color: white;
-    }
-    .utility-actions button.secondary {
-      background: #fff;
-      color: var(--primary);
-      border: 1px solid var(--border);
-    }
-    .hero {
-      border: 1px solid var(--border); border-radius: 12px; background: var(--card-bg);
-      padding: 20px; margin-bottom: 16px;
-    }
-    .hero p, .hero h1, .hero small { margin: 0; }
-    .hero p { font-size: 12px; color: var(--primary); font-weight: 600; }
-    .hero h1 { font-size: 26px; line-height: 1.3; margin-top: 6px; color: var(--primary-dark); }
-    .hero small { display: block; margin-top: 6px; color: var(--text-muted); font-size: 13px; }
-    .hero-stats {
-      display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin-top: 16px;
-    }
-    .hero-stat {
-      border-radius: 8px; background: #f8faf9; border: 1px solid var(--border); padding: 12px;
-    }
-    .hero-stat span {
-      display: block; font-size: 12px; color: var(--text-muted); margin-bottom: 6px; font-weight: 500;
-    }
-    .hero-stat strong {
-      display: block; font-size: 22px; line-height: 1.2; color: var(--primary-dark);
-    }
-    .report-sheet {
-      background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px;
-    }
-    .sheet-head {
-      display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px;
-      border-bottom: 1px solid var(--border);
-    }
-    .sheet-head h2 { margin: 0; font-size: 17px; font-weight: 600; color: var(--primary-dark); }
-    .sheet-head p { margin: 4px 0 0; color: var(--text-muted); font-size: 13px; }
-    .sheet-badge {
-      display: inline-flex; align-items: center; justify-content: center; min-height: 34px; padding: 0 12px;
-      border-radius: 999px; background: #f8faf9; border: 1px solid var(--border); color: var(--primary); font-weight: 600; font-size: 12px; white-space: nowrap;
-    }
-    .preview-person-section { padding: 20px; }
-    .preview-person-section + .preview-person-section { border-top: 1px solid var(--border); }
-    .participant-summary-card { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px; padding: 20px; border: 1px solid var(--border); border-radius: 12px; }
-    .participant-profile { grid-column: span 4; display: flex; gap: 14px; align-items: flex-start; min-width: 0; }
-    .preview-avatar {
-      width: 56px; height: 56px; border-radius: 12px; display: grid; place-items: center; background: var(--primary); color: white; font-size: 24px; font-weight: 700; flex: 0 0 auto;
-    }
-    .participant-profile-copy { min-width: 0; }
-    .participant-title-row { display: flex; align-items: flex-start; gap: 8px; flex-wrap: wrap; }
-    .participant-title-row h3 { margin: 0; font-size: 24px; line-height: 1.25; font-weight: 700; color: var(--primary-dark); overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
-    .participant-meta { display: flex; gap: 20px; margin: 14px 0 0; }
-    .participant-meta dt, .progress-kpi span, .participant-amount > span { color: var(--text-muted); font-size: 12px; font-weight: 500; }
-    .participant-meta dd { margin: 4px 0 0; color: var(--text-main); font-size: 14px; }
-    .participant-progress { grid-column: span 5; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-    .progress-kpi { padding: 12px; border: 1px solid var(--border); border-radius: 8px; background: #fafcfb; }
-    .progress-kpi strong { display: block; margin-top: 6px; color: var(--primary-dark); font-size: 18px; line-height: 1.3; }
-    .progress-kpi-range { grid-column: 1 / -1; }
-    .participant-message { grid-column: 1 / -1; margin: 0; padding: 10px 12px; border-left: 3px solid #d7a84b; background: #fffaf1; color: #6b604e; font-size: 13px; line-height: 1.55; }
-    .participant-amount { grid-column: span 3; padding: 18px; border: 1px solid var(--border); border-radius: 8px; background: #f0f7f3; display: flex; flex-direction: column; justify-content: center; }
-    .participant-amount strong { margin-top: 8px; color: var(--primary); font-size: 30px; line-height: 1.1; font-weight: 700; white-space: nowrap; }
-    .participant-amount small { margin-top: 8px; color: var(--text-muted); font-size: 13px; }
-    .status-badge { display: inline-flex; width: max-content; align-items: center; min-height: 24px; padding: 3px 8px; border-radius: 999px; font-size: 12px; font-weight: 500; line-height: 1.25; }
-    .status-badge.is-positive { background: var(--primary-soft); color: var(--primary); }
-    .status-badge.is-warning { background: var(--warning-soft); color: var(--warning); }
-    .status-badge.is-neutral, .status-badge.is-muted { background: #f0f3f2; color: #586762; }
-    .preview-status-filter { display: flex; gap: 8px; overflow-x: auto; padding: 16px 0; scrollbar-width: thin; }
-    .filter-label { display: inline-flex; align-items: center; color: var(--text-muted); font-size: 13px; white-space: nowrap; }
-    .filter-item { display: inline-flex; align-items: center; min-height: 32px; padding: 0 10px; border: 1px solid var(--border); border-radius: 999px; color: var(--text-muted); background: #fff; white-space: nowrap; font-size: 12px; }
-    .filter-item.is-active { border-color: var(--primary); color: #fff; background: var(--primary); }
-    .preview-person-body { display: grid; gap: 12px; }
-    .list-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-    .list-heading h4 { margin: 0; font-size: 17px; font-weight: 600; }
-    .list-heading span { color: var(--text-muted); font-size: 13px; }
-    .preview-entry-list { display: grid; gap: 10px; }
-    .preview-entry-card {
-      min-height: 104px; display: grid; grid-template-columns: 84px minmax(0, 1fr) 160px 160px; align-items: stretch;
-      border: 1px solid var(--border); border-radius: 12px; background: var(--card-bg); overflow: hidden;
-    }
-    .preview-entry-card.has-data-issue { border-color: #e7c878; }
-    .preview-entry-date {
-      padding: 16px; border-right: 1px solid var(--border); display: grid; align-content: start; gap: 6px; background: #fafcfb;
-    }
-    .preview-entry-date span {
-      display: block; color: var(--primary-dark); font-size: 15px; font-weight: 600;
-    }
-    .preview-entry-date small {
-      display: block; color: var(--text-muted); font-size: 13px; font-weight: 500;
-    }
-    .preview-entry-main {
-      display: grid; align-content: center; gap: 6px; padding: 14px 18px; min-width: 0;
-    }
-    .preview-entry-main h5 { margin: 0; color: var(--primary-dark); font-size: 15px; font-weight: 600; line-height: 1.4; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
-    .entry-location, .entry-note { margin: 0; color: var(--text-muted); font-size: 13px; line-height: 1.4; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
-    .entry-location span, .entry-note span { display: inline; margin-right: 6px; color: #55645f; font-weight: 600; }
-    .preview-entry-status { border-left: 1px solid var(--border); padding: 14px; display: flex; align-content: center; justify-content: center; flex-direction: column; gap: 6px; }
-    .preview-entry-amount { border-left: 1px solid var(--border); padding: 14px; display: grid; align-content: center; justify-items: end; text-align: right; background: #fafcfb; }
-    .preview-entry-amount strong { color: var(--primary); font-size: 16px; font-weight: 700; white-space: nowrap; }
-    .preview-entry-amount.is-missing strong { color: var(--warning); }
-    .preview-entry-amount small { margin-top: 6px; color: var(--text-muted); font-size: 12px; }
-    @media (max-width: 1199px) {
-      .hero-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-      .participant-summary-card { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .participant-profile, .participant-progress, .participant-amount { grid-column: auto; }
-      .participant-profile { grid-row: span 2; }
-      .participant-amount { grid-column: span 2; }
-    }
+    .utility-actions { display: flex; gap: 8px; }
+    .utility-actions button { min-height: 44px; padding: 0 16px; border: 1px solid var(--primary); border-radius: 8px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+    .utility-actions .primary { background: var(--primary); color: #fff; }
+    .utility-actions .secondary { background: transparent; color: var(--primary); }
+    .utility-status { font-size: 13px; }
+    .report-export-root { display: grid; gap: 28px; }
+    .hero, .notice-card { border-radius: 20px; overflow: hidden; }
+    .hero { background: var(--paper); }
+    .hero-copy { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 4px 20px; padding: 32px 36px 0; }
+    .hero h1 { font-size: 42px; line-height: 1.2; letter-spacing: .02em; }
+    .hero small { color: var(--text-muted); font-size: 14px; }
+    .sheet-art { display: block; width: 100%; aspect-ratio: 1536 / 410; }
+    .hero-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.5fr); margin: 0; padding: 18px 36px; background: var(--primary); color: #fff; }
+    .hero-stats dt { color: #cfe3d4; font-size: 13px; }
+    .hero-stats dd { margin: 2px 0 0; font-size: 26px; font-weight: 700; line-height: 1.25; }
+    .hero-stats div:last-child dd { color: #f8d469; }
+    .notice-card { --band: #6a6152; --band-text: #fff; background: var(--card-bg); border: 1px solid var(--border); }
+    .notice-card.is-register { --band: #c04a35; }
+    .notice-card.is-pay { --band: #f3c344; --band-text: #17332c; }
+    .notice-card.is-done { --band: #0f4c3a; }
+    .bib-band { display: flex; align-items: center; gap: 14px; padding: 11px 20px; background: var(--band); color: var(--band-text); }
+    .bib-band strong { font-size: 17px; letter-spacing: .04em; }
+    .bib-band span { margin-left: auto; font-size: 14px; font-weight: 600; }
+    .bib-hole { flex: none; width: 16px; height: 16px; border-radius: 50%; background: var(--page-bg); }
+    .participant-summary-card { display: grid; grid-template-columns: minmax(0, 1fr) 440px; background: var(--paper); }
+    .participant-copy { padding: 20px 0 20px 36px; align-self: center; }
+    .participant-copy h2 { font-size: 44px; line-height: 1.15; letter-spacing: .03em; overflow-wrap: anywhere; }
+    .participant-message { margin-top: 10px; font-size: 14px; line-height: 1.65; }
+    .participant-amount { margin-top: 14px; }
+    .participant-amount span { display: block; color: var(--text-muted); font-size: 13px; }
+    .participant-amount strong { display: block; color: var(--primary); font-size: 32px; line-height: 1.2; }
+    .person-art { display: block; width: 100%; aspect-ratio: 624 / 325; align-self: end; object-fit: cover; }
+    .bib-tear { display: flex; justify-content: space-between; align-items: center; height: 0; border-top: 2px dashed #d9c39c; }
+    .bib-tear i { position: relative; flex: none; width: 24px; height: 24px; margin: 0 -13px; border: 1px solid var(--border); border-radius: 50%; background: var(--page-bg); }
+    .preview-entry-list { padding: 10px 36px 4px; }
+    .preview-entry { display: grid; grid-template-columns: 80px 48px minmax(0, 1fr) 104px 124px; gap: 18px; align-items: center; padding: 16px 0; }
+    .preview-entry + .preview-entry { border-top: 1px solid var(--border); }
+    .entry-art { display: block; width: 80px; height: 80px; border-radius: 14px; }
+    .preview-entry-date { text-align: center; }
+    .preview-entry-date small { display: block; color: var(--text-muted); font-size: 12px; line-height: 1.4; }
+    .preview-entry-date strong { display: block; font-size: 30px; line-height: 1.1; }
+    .preview-entry-main h3 { font-size: 18px; line-height: 1.4; overflow-wrap: anywhere; }
+    .preview-entry-main p { display: flex; flex-wrap: wrap; gap: 2px 14px; margin-top: 3px; color: var(--text-muted); font-size: 14px; line-height: 1.5; }
+    .preview-entry-main .entry-notice { color: #a33a27; font-weight: 600; }
+    .preview-entry-status { display: grid; gap: 8px; }
+    .step { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; white-space: nowrap; }
+    .step i { display: grid; place-items: center; width: 18px; height: 18px; border: 2px solid currentColor; border-radius: 50%; font-size: 11px; font-style: normal; line-height: 1; }
+    .step.is-positive { color: var(--primary); }
+    .step.is-positive i { border-color: var(--primary); background: var(--primary); color: #fff; }
+    .step.is-warning { color: #a33a27; }
+    .step.is-neutral { color: var(--text-muted); }
+    .preview-entry-amount { text-align: right; }
+    .preview-entry-amount strong { display: block; font-size: 18px; }
+    .preview-entry-amount.is-missing strong { color: #a33a27; }
+    .preview-entry-amount small { color: var(--text-muted); font-size: 12px; }
+    .bib-foot { display: flex; flex-wrap: wrap; gap: 2px 20px; margin: 0 36px; padding: 12px 0 18px; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 13px; }
+    .bib-foot span:last-child { margin-left: auto; }
     @media (max-width: 767px) {
-      body { padding: 16px 16px 108px; }
-      .utility-bar { justify-content: stretch; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); }
-      .utility-actions { display: grid; grid-template-columns: 1fr 1fr; width: 100%; gap: 8px; }
-      .utility-actions button { width: 100%; }
-      .hero, .sheet-head, .preview-person-section { padding: 16px; }
-      .hero-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .sheet-head { flex-direction: column; align-items: flex-start; }
-      .participant-summary-card { grid-template-columns: 1fr; padding: 16px; }
-      .participant-profile, .participant-progress, .participant-amount { grid-column: auto; grid-row: auto; }
-      .participant-progress { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .progress-kpi-range, .participant-message { grid-column: 1 / -1; }
-      .participant-amount { min-height: 132px; }
-      .preview-entry-card { grid-template-columns: 1fr; min-height: 0; }
-      .preview-entry-date, .preview-entry-status, .preview-entry-amount { border: 0; border-bottom: 1px solid var(--border); }
-      .preview-entry-date { grid-template-columns: 1fr auto; align-items: baseline; }
-      .preview-entry-status { flex-direction: row; flex-wrap: wrap; justify-content: flex-start; }
-      .preview-entry-amount { justify-items: start; text-align: left; border-bottom: 0; }
-    }
-    @media (max-width: 479px) {
-      .hero h1 { font-size: 23px; }
-      .hero-stats, .participant-progress { grid-template-columns: 1fr; }
-      .progress-kpi-range, .participant-message { grid-column: auto; }
+      body { padding: 12px 12px 108px; }
+      .utility-bar { flex-direction: column; align-items: stretch; gap: 6px; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); }
+      .utility-status:empty { display: none; }
+      .utility-actions { display: grid; grid-template-columns: 1fr 1fr; }
+      .utility-actions button { padding: 0 8px; }
+      .report-export-root { gap: 20px; }
+      .hero-copy { padding: 22px 20px 4px; }
+      .hero h1 { font-size: 30px; }
+      .hero-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 16px; padding: 16px 20px; }
+      .hero-stats dd { font-size: 22px; }
+      .bib-band { padding: 10px 14px; gap: 10px; }
+      .bib-band strong { font-size: 15px; }
+      .bib-band span { font-size: 13px; }
+      .participant-summary-card { grid-template-columns: minmax(0, 1fr); }
+      .participant-copy { padding: 18px 20px 0; }
+      .participant-copy h2 { font-size: 36px; }
+      .person-art { max-width: 440px; justify-self: end; }
+      .preview-entry-list { padding: 10px 20px 4px; }
+      .preview-entry { grid-template-columns: 64px 40px minmax(0, 1fr); gap: 10px 12px; }
+      .entry-art { width: 64px; height: 64px; }
+      .preview-entry-main h3 { font-size: 16px; }
+      .preview-entry-status { grid-column: 1 / 3; grid-row: 2; }
+      .preview-entry-amount { grid-column: 3; grid-row: 2; }
+      .bib-foot { margin: 0 20px; }
     }
     @media print {
-      body { background: white; padding: 0; }
+      body { padding: 0; background: #fff; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
       .utility-bar { display: none; }
-      .preview-person-section { page-break-inside: avoid; }
+      .report-export-root { display: block; }
+      .notice-card { margin-top: 20px; }
+      .notice-card, .participant-summary-card, .preview-entry { break-inside: avoid; }
+      .bib-band, .participant-summary-card, .bib-tear { break-after: avoid; }
     }
   </style>
 </head>
@@ -1199,28 +1118,14 @@ export function buildNotifyPreviewHtml(groups, title = "通知卡片預覽") {
       <div class="utility-actions"><button class="secondary" type="button" data-print-report>列印 / 另存 PDF</button><button class="primary" type="button" data-export-image>${escapeHtml(exportLabel)}</button></div>
       <div class="utility-status" data-export-status></div>
     </div>
-    <header class="hero">
-      <p>報名管理 · 通知確認</p>
-      <h1>${escapeHtml(title)}</h1>
-      <small>產生時間：${escapeHtml(todayString())} · 已報名覆蓋率 ${registeredCoverage}%</small>
-      <section class="hero-stats" aria-label="通知摘要">
-        <article class="hero-stat"><span>參與者</span><strong>${groups.length}</strong></article>
-        <article class="hero-stat"><span>賽事數</span><strong>${uniqueRaceCount}</strong></article>
-        <article class="hero-stat"><span>報名紀錄</span><strong>${totalEntries}</strong></article>
-        <article class="hero-stat"><span>待處理</span><strong>${totalPending}</strong></article>
-        <article class="hero-stat"><span>待收總額</span><strong>${escapeHtml(formatMoney(totalUnpaid))}</strong></article>
-      </section>
-    </header>
-    <section class="report-sheet report-export-root ${singlePersonMode ? "is-single" : "is-multi"}" data-export-root>
-      <div class="sheet-head">
-        <div>
-          <h2>${singlePersonMode ? "報名與繳費確認" : "通知總表"}</h2>
-          <p>${singlePersonMode ? "依既有報名資料整理，金額與狀態均保留原始計算結果。" : "以人員為主軸整理待辦與費用，方便逐一核對。"}</p>
-        </div>
-        <div class="sheet-badge">${groups.length} 人 / ${totalEntries} 筆</div>
-      </div>
+    <div class="report-export-root" data-export-root>
+      ${singlePersonMode ? "" : `<header class="hero">
+        <div class="hero-copy"><h1>${escapeHtml(title)}</h1><small>${escapeHtml(todayString())} 製表</small></div>
+        ${teamRunArt()}
+        <dl class="hero-stats">${summary.map(([label, value]) => `<div><dt>${label}</dt><dd>${escapeHtml(value)}</dd></div>`).join("")}</dl>
+      </header>`}
       ${previewSections}
-    </section>
+    </div>
   </main>
   <script>
     (function () {
@@ -1232,7 +1137,43 @@ export function buildNotifyPreviewHtml(groups, title = "通知卡片預覽") {
       function setStatus(message, isError) {
         if (!statusNode) return;
         statusNode.textContent = message || '';
-        statusNode.style.color = isError ? '#c0392b' : '#4f5f72';
+        statusNode.style.color = isError ? '#c0392b' : '#17332c';
+      }
+
+      // 比照畫面的 object-fit: cover 與圓角，把插圖畫回原位。
+      async function drawArt(context, rootRect) {
+        for (const image of exportRoot.querySelectorAll('[data-notice-art]')) {
+          await image.decode();
+          const box = image.getBoundingClientRect();
+          const x = box.left - rootRect.left + 20;
+          const y = box.top - rootRect.top + 20;
+          const scale = Math.max(box.width / image.naturalWidth, box.height / image.naturalHeight);
+          const sourceWidth = box.width / scale;
+          const sourceHeight = box.height / scale;
+          context.save();
+          context.beginPath();
+          context.roundRect(x, y, box.width, box.height, ['TopLeft', 'TopRight', 'BottomRight', 'BottomLeft'].map((corner) => parseFloat(getComputedStyle(image)['border' + corner + 'Radius']) || 0));
+          context.clip();
+          context.drawImage(image, (image.naturalWidth - sourceWidth) / 2, (image.naturalHeight - sourceHeight) / 2, sourceWidth, sourceHeight, x, y, box.width, box.height);
+          context.restore();
+        }
+        // 撕線缺口壓在插圖上面，所以要在插圖之後補畫。
+        for (const notch of exportRoot.querySelectorAll('.bib-tear i')) {
+          const box = notch.getBoundingClientRect();
+          const card = notch.closest('.notice-card').getBoundingClientRect();
+          const style = getComputedStyle(notch);
+          context.save();
+          context.beginPath();
+          context.rect(card.left - rootRect.left + 20, card.top - rootRect.top + 20, card.width, card.height);
+          context.clip();
+          context.beginPath();
+          context.arc(box.left - rootRect.left + 20 + box.width / 2, box.top - rootRect.top + 20 + box.height / 2, box.width / 2 - 0.5, 0, Math.PI * 2);
+          context.fillStyle = style.backgroundColor;
+          context.fill();
+          context.strokeStyle = style.borderTopColor;
+          context.stroke();
+          context.restore();
+        }
       }
 
       async function exportPreviewAsPng() {
@@ -1261,11 +1202,16 @@ export function buildNotifyPreviewHtml(groups, title = "通知卡片預覽") {
         }
 
         inlineStyles(exportRoot, cloned);
+        // 序列化後的畫面載不到外部圖檔，先留空位，稍後直接畫到畫布上。
+        cloned.querySelectorAll('[data-notice-art]').forEach((image) => {
+          image.removeAttribute('src');
+          image.style.visibility = 'hidden';
+        });
         const wrapper = document.createElement('div');
         wrapper.setAttribute('xmlns', 'http://www.w3.org/1999/xhtml');
         wrapper.style.width = width + 'px';
         wrapper.style.padding = '20px';
-        wrapper.style.background = '#f3f7fb';
+        wrapper.style.background = '#f8f1e4';
         wrapper.appendChild(cloned);
         const serialized = new XMLSerializer().serializeToString(wrapper);
         const svg = \`<svg xmlns="http://www.w3.org/2000/svg" width="\${width + 40}" height="\${height + 40}" viewBox="0 0 \${width + 40} \${height + 40}"><foreignObject width="100%" height="100%">\${serialized}</foreignObject></svg>\`;
@@ -1283,9 +1229,10 @@ export function buildNotifyPreviewHtml(groups, title = "通知卡片預覽") {
           canvas.height = (height + 40) * ratio;
           const context = canvas.getContext('2d');
           context.scale(ratio, ratio);
-          context.fillStyle = '#f3f7fb';
+          context.fillStyle = '#f8f1e4';
           context.fillRect(0, 0, width + 40, height + 40);
           context.drawImage(image, 0, 0, width + 40, height + 40);
+          await drawArt(context, rect);
           const link = document.createElement('a');
           link.download = '${escapeHtml(safeFilenamePart(title))}-' + new Date().toISOString().slice(0, 10) + '.png';
           link.href = canvas.toDataURL('image/png');
