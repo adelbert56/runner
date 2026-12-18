@@ -109,17 +109,6 @@ export function maskedPhone(value, visibleDigits = 3) {
   return `${masked}${visible}`;
 }
 
-export function overviewStatusTag(label, tone = "neutral") {
-  return `<span class="status-tag status-tag-${escapeHtml(tone)}">${escapeHtml(label)}</span>`;
-}
-
-export function pendingTone(count) {
-  if (count >= 2) {
-    return "danger";
-  }
-  return count ? "pending" : "complete";
-}
-
 export function notifyRaceKey(entry) {
   return `${normalizeMatchValue(entry.raceName)}::${String(entry.raceDate || "").slice(0, 10)}`;
 }

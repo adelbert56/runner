@@ -17,8 +17,6 @@ import {
   maskedPhone,
   notifyRaceKey,
   notifyRaceLabel,
-  overviewStatusTag,
-  pendingTone,
   notifyRangeLabel,
   notifyCardMessage,
   personLabel,
@@ -44,6 +42,7 @@ import {
   deleteEntry,
 } from "./registration-actions.js";
 
+import { paymentAmountPresentation } from "./registration-core.js";
 import { renderWorkbench } from "./registration-workbench.js";
 
 export function entryTimeBucket(entry) {
@@ -97,7 +96,7 @@ export function renderPagination(target, kind, pagination) {
       ? `<span class="page-ellipsis">…</span>`
       : `<button type="button" class="page-number${n === pagination.page ? " is-current" : ""}" data-page-kind="${escapeHtml(kind)}" data-page-set="${n}"${n === pagination.page ? ' aria-current="page"' : ""}>${n}</button>`))
     .join("");
-  const unit = kind === "notify" ? "人" : "筆";
+  const unit = { people: "人", entries: "場", notify: "人" }[kind];
   const pageSize = { people: state.peoplePageSize, entries: state.entriesPageSize, notify: state.notifyPageSize }[kind];
   const pageSizeControl = `<label class="pagination-page-size">每頁顯示<select data-${kind}-page-size aria-label="每頁顯示數量">${PAGE_SIZE_OPTIONS[kind].map((size) => (
     `<option value="${size}"${size === pageSize ? " selected" : ""}>${size === "all" ? "全部" : `${size} ${unit}`}</option>`
@@ -147,17 +146,6 @@ export function personStats(personId) {
     active: activeEntries.length,
     history: historyEntries.length,
     pending: activeEntries.filter((entry) => !entry.isRegistered || !entry.isPaid).length,
-  };
-}
-
-export function historySummary(entries) {
-  const historyEntries = entries.filter((entry) => entryTimeBucket(entry) === "history");
-  const years = [...new Set(historyEntries.map((entry) => entryYear(entry)).filter(Boolean))];
-  const paidCount = historyEntries.filter((entry) => entry.isPaid).length;
-  return {
-    total: historyEntries.length,
-    paidCount,
-    years: years.length,
   };
 }
 
@@ -378,7 +366,7 @@ export function renderNotifyWorkspace() {
   state.notifyPage = pagination.page;
   const selected = pagination.items.find((group) => group.key === state.notifySelectedKey) || pagination.items[0];
   state.notifySelectedKey = selected.key;
-  els.notifyResults.innerHTML = pagination.items.map((group) => `<li class="workbench-person notify-person${group === selected ? " is-selected" : ""}">
+  els.notifyResults.innerHTML = pagination.items.map((group) => `<li class="workbench-person is-plain${group === selected ? " is-selected" : ""}">
     <button type="button" class="workbench-open" data-notify-open="${escapeHtml(group.key)}" aria-pressed="${group === selected}">
       <span><strong>${escapeHtml(group.name)}</strong><small>${escapeHtml(`${group.entries.length} 場 · ${notifyRangeLabel(group)}`)}</small></span>
       <span class="${group.pendingCount ? "is-open" : ""}">${escapeHtml(notifyRowStatus(group))}</span>
@@ -869,203 +857,183 @@ export function updateEntriesBulkToolbar() {
   }
 }
 
-export function isEntriesFilterActive() {
-  return Boolean(state.entryQuery)
-    || Boolean(state.entryFilterPersonId)
-    || state.entryFilterProgress !== "all"
-    || Boolean(state.entryFilterStatus)
-    || state.entryHistoryYear !== "all";
+function entryMatchesFilters(entry) {
+  const complete = entry.isRegistered && entry.isPaid;
+  return (state.entryScope === "all" || entryTimeBucket(entry) === state.entryScope)
+    && (state.entryHistoryYear === "all" || entryYear(entry) === state.entryHistoryYear)
+    && (!state.entryFilterPersonId || entry.personId === state.entryFilterPersonId)
+    && (state.entryFilterProgress === "all" || complete === (state.entryFilterProgress === "complete"))
+    && (!state.entryFilterStatus || normalizeEntryStatusValue(entry.status) === state.entryFilterStatus)
+    && (!state.entryQuery || entrySearchText(entry).includes(state.entryQuery));
 }
 
+// 篩選欄一律由狀態回填，從其他分頁跳過來時才不會顯示舊值。
+function syncEntryFilters() {
+  els.entriesScope.value = state.entryScope;
+  els.entriesFilterProgress.value = state.entryFilterProgress;
+  els.entriesFilterPerson.value = state.entryFilterPersonId;
+  els.entriesFilterYear.value = state.entryHistoryYear;
+  els.entriesFilterStatus.value = state.entryFilterStatus;
+  const extra = [state.entryFilterPersonId, state.entryHistoryYear !== "all", state.entryFilterStatus].filter(Boolean).length;
+  els.entriesMoreCount.textContent = extra ? `（已選 ${extra}）` : "";
+}
+
+function entryStatus(entry) {
+  if (!entry.isRegistered) return "待報名";
+  return entry.isPaid ? "已完成" : "待繳費";
+}
+
+function raceRowMarkup(group, selected) {
+  const pending = group.entries.filter((entry) => !entry.isRegistered || !entry.isPaid).length;
+  const meta = [group.raceDate || "日期未填", groupDistanceLabel(group)].filter(Boolean).join(" · ");
+  return `<li class="workbench-person is-plain${selected ? " is-selected" : ""}">
+    <button type="button" class="workbench-open" data-entry-race-open="${escapeHtml(group.key)}" aria-pressed="${selected}">
+      <span><strong>${escapeHtml(group.raceName)}</strong><small>${escapeHtml(meta)}</small></span>
+      <span class="${pending ? "is-open" : ""}">${group.entries.length} 人 · ${pending ? `待處理 ${pending}` : "已完成"}</span>
+    </button>
+  </li>`;
+}
+
+function entryRowMarkup(entry, person) {
+  const name = person?.name || entry.personName || "未指定";
+  const id = escapeHtml(entry.id);
+  const showing = person && state.entryPersonDetailsEntryId === entry.id;
+  return `<tr>
+      <td class="entry-table-check"><input type="checkbox" class="entry-select" value="${id}" aria-label="選取 ${escapeHtml(name)}"${state.selectedEntryIds.has(entry.id) ? " checked" : ""}></td>
+      <td><strong>${escapeHtml(name)}</strong><small>${escapeHtml([entry.distance || "組別未填", entry.shirtSize && `衣服 ${entry.shirtSize}`].filter(Boolean).join(" · "))}</small></td>
+      <td class="entry-flag${entry.isRegistered && entry.isPaid ? "" : " is-open"}">${entryStatus(entry)}<small>${escapeHtml(paymentAmountPresentation(entry.paidAmount).label)}</small></td>
+      <td class="entry-table-actions"><div>
+        <button class="secondary-action" type="button" data-edit-entry="${id}" aria-label="編輯 ${escapeHtml(name)} 的報名">編輯</button>
+        <details class="person-more-actions"><summary aria-label="${escapeHtml(name)} 的更多操作" title="更多操作"><svg aria-hidden="true" viewBox="0 0 20 20"><circle cx="4.5" cy="10" r="1.6" fill="currentColor"/><circle cx="10" cy="10" r="1.6" fill="currentColor"/><circle cx="15.5" cy="10" r="1.6" fill="currentColor"/></svg></summary>
+          <div class="person-more-menu">
+            ${person ? `<button class="mini-action" type="button" data-show-entry-person-details="${id}">${showing ? "收起資料" : "基本資料"}</button>` : ""}
+            <button class="mini-action" type="button" data-duplicate-entry="${id}">複製報名</button>
+            <button class="mini-action danger-action" type="button" data-delete-entry="${id}">刪除</button>
+          </div>
+        </details>
+      </div></td>
+    </tr>${showing ? `<tr class="entry-person-details-row"><td colspan="4">${renderEntryPersonDetails(person)}</td></tr>` : ""}`;
+}
+
+let entryFilterSignature = "";
+
 export function renderEntriesList() {
-  if (els.entriesFilterReset) {
-    els.entriesFilterReset.hidden = !isEntriesFilterActive();
-  }
-  state.selectedEntryIds.forEach((id) => {
-    if (!state.entries.some((entry) => entry.id === id)) {
-      state.selectedEntryIds.delete(id);
-    }
+  syncEntryFilters();
+  const groups = groupEntriesByRace(state.entries.filter(entryMatchesFilters)).sort((a, b) => {
+    const order = String(a.raceDate || "9999").localeCompare(String(b.raceDate || "9999"));
+    return state.entryScope === "active" ? order : -order;
   });
-  const summary = historySummary(state.entries);
-  els.entriesHistorySummary.hidden = state.entryScope === "active";
-  els.entriesHistorySummary.innerHTML = state.entryScope === "active" ? "" : `
-    <article class="history-summary-card"><span>歷史總場次</span><strong>${escapeHtml(summary.total)}</strong></article>
-    <article class="history-summary-card"><span>歷史已繳費</span><strong>${escapeHtml(summary.paidCount)}</strong></article>
-    <article class="history-summary-card"><span>參與年份</span><strong>${escapeHtml(summary.years)}</strong></article>
-  `;
-  const filteredEntries = state.entries.filter((entry) => {
-    if (state.entryScope !== "all" && entryTimeBucket(entry) !== state.entryScope) {
-      return false;
-    }
-    if (state.entryHistoryYear !== "all" && entryYear(entry) !== state.entryHistoryYear) {
-      return false;
-    }
-    if (state.entryFilterPersonId && entry.personId !== state.entryFilterPersonId) {
-      return false;
-    }
-    if (state.entryFilterProgress === "pending" && entry.isRegistered && entry.isPaid) {
-      return false;
-    }
-    if (state.entryFilterProgress === "complete" && (!entry.isRegistered || !entry.isPaid)) {
-      return false;
-    }
-    if (state.entryFilterStatus && normalizeEntryStatusValue(entry.status) !== state.entryFilterStatus) {
-      return false;
-    }
-    if (state.entryQuery && !entrySearchText(entry).includes(state.entryQuery)) {
-      return false;
-    }
-    return true;
-  });
-  if (!filteredEntries.length) {
-    els.entriesList.innerHTML = `<div class="empty-state">${state.entries.length ? "查無符合的報名紀錄" : "尚未建立報名紀錄"}</div>`;
-    renderPagination(els.entriesPagination, "entries", { total: 0 });
-    [...els.entriesScopeTabs.querySelectorAll("[data-entry-scope]")].forEach((button) => {
-      const active = button.dataset.entryScope === state.entryScope;
-      button.classList.toggle("active", active);
-      button.setAttribute("aria-selected", String(active));
-      button.tabIndex = active ? 0 : -1;
-    });
+  const person = state.people.find((item) => item.id === state.entryFilterPersonId);
+  const total = groups.reduce((sum, group) => sum + group.entries.length, 0);
+  els.entriesSummary.textContent = groups.length ? [person?.name, `${groups.length} 場`, `${total} 筆報名`].filter(Boolean).join(" · ") : "";
+  els.entriesEmpty.hidden = groups.length > 0;
+  els.entriesDetail.hidden = groups.length === 0;
+  if (!groups.length) {
+    els.entriesEmpty.textContent = state.entries.length
+      ? "沒有符合條件的報名紀錄。已結束的賽事在「歷史紀錄」。"
+      : "還沒有報名紀錄。按右上角「新增報名」開始。";
+    els.entriesRaces.innerHTML = "";
+    els.entriesList.innerHTML = "";
+    els.entriesPagination.innerHTML = "";
+    state.selectedEntryIds.clear();
     updateEntriesBulkToolbar();
     return;
   }
 
-  const peopleById = new Map(state.people.map((person) => [person.id, person]));
-  const groupedEntries = groupEntriesByRace(filteredEntries);
-  const entryPageSize = state.entriesPageSize === "all"
-    ? Math.max(1, groupedEntries.length)
-    : Number(state.entriesPageSize) || ENTRY_GROUP_PAGE_SIZE;
-  if (state.focusEntryId) {
-    const focusGroupIndex = groupedEntries.findIndex((group) => group.entries.some((entry) => entry.id === state.focusEntryId));
-    if (focusGroupIndex >= 0) {
-      state.entriesPage = Math.floor(focusGroupIndex / entryPageSize) + 1;
-    }
+  const signature = JSON.stringify([state.entryScope, state.entryHistoryYear, state.entryFilterPersonId, state.entryFilterProgress, state.entryFilterStatus, state.entryQuery]);
+  if (signature !== entryFilterSignature) state.entriesPage = 1;
+  entryFilterSignature = signature;
+  const pageSize = state.entriesPageSize === "all" ? groups.length : state.entriesPageSize;
+  const focusIndex = state.focusEntryId ? groups.findIndex((group) => group.entries.some((entry) => entry.id === state.focusEntryId)) : -1;
+  if (focusIndex >= 0) {
+    state.entriesPage = Math.floor(focusIndex / pageSize) + 1;
+    state.entrySelectedKey = groups[focusIndex].key;
   }
-  const pagination = paginateItems(groupedEntries, state.entriesPage, entryPageSize);
+  state.focusEntryId = "";
+  const pagination = paginateItems(groups, state.entriesPage, pageSize);
   state.entriesPage = pagination.page;
-  [...els.entriesScopeTabs.querySelectorAll("[data-entry-scope]")].forEach((button) => {
-    button.classList.toggle("active", button.dataset.entryScope === state.entryScope);
-  });
-  const groupedByYear = pagination.items.reduce((map, group) => {
-    const year = entryYear(group.entries[0] || {});
-    if (!map.has(year)) {
-      map.set(year, []);
-    }
-    map.get(year).push(group);
-    return map;
-  }, new Map());
-  els.entriesList.innerHTML = [...groupedByYear.entries()].map(([year, groups]) => `
-    <section class="entry-year-section">
-      ${state.entryScope === "history" || state.entryHistoryYear !== "all" ? `<h3 class="entry-year-title">${escapeHtml(year)} 年</h3>` : ""}
-      ${groups.map((group) => {
-    const pendingCount = group.entries.filter((entry) => !entry.isRegistered || !entry.isPaid).length;
-    const participantLabel = `${group.entries.length} 人`;
-    const distanceLabel = groupDistanceLabel(group);
-    const focused = state.focusEntryId && group.entries.some((entry) => entry.id === state.focusEntryId);
-    return `
-      <article class="entry-card ${pendingCount ? "is-pending" : "is-complete"}${focused ? " is-focused" : ""}" id="entry-card-${escapeHtml(group.entries[0]?.id || group.key)}">
-        <header class="entry-group-header">
-          <div>
-            <h3>${escapeHtml(group.raceName)} ${overviewStatusTag(pendingCount ? `待處理 ${pendingCount}` : "全部完成", pendingTone(pendingCount))}</h3>
-            <p>${escapeHtml([group.raceDate || "日期未填", group.county || group.location, distanceLabel, participantLabel].filter(Boolean).join(" · "))}</p>
-          </div>
-          <div class="entry-group-actions">
-            <button class="secondary-action" type="button" data-payment-sheet="${escapeHtml(group.key)}">繳費確認表</button>
-            <button class="secondary-action" type="button" data-payment-csv="${escapeHtml(group.key)}">匯出 CSV</button>
-          </div>
-        </header>
-        <div class="entry-table-wrap">
-          <table class="entry-table">
-            <thead>
-              <tr><th class="entry-table-check"><span class="visually-hidden">選取</span></th><th>姓名</th><th>距離</th><th>衣服</th><th>報名</th><th>繳費</th><th class="entry-table-actions"><span class="visually-hidden">操作</span></th></tr>
-            </thead>
-            <tbody>
-              ${group.entries.map((entry) => {
-                const person = peopleById.get(entry.personId);
-                const personName = entry.personName || person?.name || "未指定";
-                const isShowingPersonDetails = person && state.entryPersonDetailsEntryId === entry.id;
-                return `
-                <tr class="${statusClass(entry)}">
-                  <td class="entry-table-check"><input type="checkbox" class="entry-select" value="${escapeHtml(entry.id)}" aria-label="選取 ${escapeHtml(personName)} 的報名紀錄"${state.selectedEntryIds.has(entry.id) ? " checked" : ""}></td>
-                  <td><strong class="avatar-name">${escapeHtml(personName)}</strong></td>
-                  <td>${escapeHtml(entry.distance || "—")}</td>
-                  <td data-label="衣服">${escapeHtml(entry.shirtSize || "—")}</td>
-                  <td class="entry-flag${entry.isRegistered ? "" : " is-open"}">${entry.isRegistered ? "已報名" : "未報名"}</td>
-                  <td class="entry-flag${entry.isPaid ? "" : " is-open"}">${entry.isPaid ? "已繳費" : "未繳費"}</td>
-                  <td class="entry-table-actions">
-                    ${person ? `<button class="mini-action${isShowingPersonDetails ? " is-active" : ""}" type="button" data-show-entry-person-details="${escapeHtml(entry.id)}" aria-expanded="${isShowingPersonDetails ? "true" : "false"}">查看</button>` : ""}
-                    <button class="mini-action" type="button" data-edit-entry="${escapeHtml(entry.id)}">編輯</button>
-                    <button class="mini-action" type="button" data-duplicate-entry="${escapeHtml(entry.id)}">複製</button>
-                    <button class="mini-action" type="button" data-delete-entry="${escapeHtml(entry.id)}">刪除</button>
-                  </td>
-                </tr>
-                ${isShowingPersonDetails ? `<tr class="entry-person-details-row"><td colspan="7">${renderEntryPersonDetails(person)}</td></tr>` : ""}
-              `;
-              }).join("")}
-            </tbody>
-          </table>
-        </div>
-      </article>
-    `;
-  }).join("")}
-    </section>
-  `).join("");
-
-  els.entriesList.querySelectorAll(".entry-select").forEach((checkbox) => {
-    checkbox.addEventListener("change", () => {
-      if (checkbox.checked) {
-        state.selectedEntryIds.add(checkbox.value);
-      } else {
-        state.selectedEntryIds.delete(checkbox.value);
-      }
-      updateEntriesBulkToolbar();
-    });
-  });
-  els.entriesList.querySelectorAll("[data-edit-entry]").forEach((button) => {
-    button.addEventListener("click", () => editEntry(button.dataset.editEntry));
-  });
-  els.entriesList.querySelectorAll("[data-duplicate-entry]").forEach((button) => {
-    button.addEventListener("click", () => duplicateEntryToForm(button.dataset.duplicateEntry));
-  });
-  els.entriesList.querySelectorAll("[data-show-entry-person-details]").forEach((button) => {
-    button.addEventListener("click", () => {
-      const entryId = button.dataset.showEntryPersonDetails || "";
-      state.entryPersonDetailsEntryId = state.entryPersonDetailsEntryId === entryId ? "" : entryId;
-      renderEntriesList();
-    });
-  });
-  els.entriesList.querySelectorAll("[data-copy-person-details]").forEach((button) => {
-    button.addEventListener("click", () => {
-      const person = state.people.find((item) => item.id === button.dataset.copyPersonDetails);
-      if (!person) {
-        showStatus("找不到這位人員的基本資料。", "error");
-        return;
-      }
-      navigator.clipboard.writeText(personBasicDataText(person))
-        .then(() => showStatus(`已複製 ${person.name} 的基本資料`, "success"))
-        .catch((error) => showStatus(error.message || "複製基本資料失敗", "error"));
-    });
-  });
-  els.entriesList.querySelectorAll("[data-delete-entry]").forEach((button) => {
-    button.addEventListener("click", () => {
-      const entryId = button.dataset.deleteEntry;
-      const entry = state.entries.find((item) => item.id === entryId);
-      const label = entry ? `${entry.raceName}（${entry.raceDate || "未定日期"}）` : "這筆報名紀錄";
-      if (!window.confirm(`確定刪除「${label}」的報名紀錄？此動作無法復原。`)) {
-        return;
-      }
-      deleteEntry(entryId).catch((error) => showStatus(error.message || "刪除失敗", "error"));
-    });
-  });
+  const selected = pagination.items.find((group) => group.key === state.entrySelectedKey) || pagination.items[0];
+  state.entrySelectedKey = selected.key;
+  els.entriesRaces.innerHTML = pagination.items.map((group) => raceRowMarkup(group, group === selected)).join("");
   renderPagination(els.entriesPagination, "entries", pagination);
-  els.entriesPagination.querySelector("[data-entries-page-size]")?.addEventListener("change", (event) => {
+  els.entriesPagination.querySelector("[data-entries-page-size]").addEventListener("change", (event) => {
     state.entriesPageSize = event.target.value === "all" ? "all" : Number(event.target.value) || ENTRY_GROUP_PAGE_SIZE;
     state.entriesPage = 1;
-    state.focusEntryId = "";
     savePageSizePreferences();
     renderEntriesList();
+    els.entriesPagination.querySelector("[data-entries-page-size]").focus();
   });
+
+  // 批次動作只作用在眼前這場賽事，看不到的項目不能留在選取裡。
+  const visibleIds = new Set(selected.entries.map((entry) => entry.id));
+  state.selectedEntryIds.forEach((id) => { if (!visibleIds.has(id)) state.selectedEntryIds.delete(id); });
+
+  const key = escapeHtml(selected.key);
+  const registered = selected.entries.filter((entry) => entry.isRegistered).length;
+  const paid = selected.entries.filter((entry) => entry.isPaid).length;
+  els.entriesDetailHead.innerHTML = `<div class="workbench-list-head">
+      <div>
+        <h2 id="entries-detail-title" tabindex="-1">${escapeHtml(selected.raceName)}</h2>
+        <p class="workbench-muted">${escapeHtml([selected.raceDate || "日期未填", selected.location || selected.county].filter(Boolean).join(" · "))}</p>
+        <p class="workbench-muted">已報名 ${registered}/${selected.entries.length} · 已繳費 ${paid}/${selected.entries.length}</p>
+      </div>
+      <div class="notify-batch-actions">
+        <button class="secondary-action" type="button" data-payment-csv="${key}">匯出 CSV</button>
+        <button class="secondary-action" type="button" data-payment-sheet="${key}">繳費確認表</button>
+      </div>
+    </div>`;
+  const peopleById = new Map(state.people.map((item) => [item.id, item]));
+  els.entriesList.innerHTML = `<table class="entry-table">
+      <thead><tr>
+        <th class="entry-table-check"><input type="checkbox" id="entries-select-all" aria-label="全選這場賽事的報名"></th>
+        <th>隊員</th><th>狀態</th><th class="entry-table-actions"><span class="visually-hidden">操作</span></th>
+      </tr></thead>
+      <tbody>${selected.entries.map((entry) => entryRowMarkup(entry, peopleById.get(entry.personId))).join("")}</tbody>
+    </table>`;
+  wireEntryRows(selected);
   updateEntriesBulkToolbar();
+}
+
+function wireEntryRows(group) {
+  const on = (selector, handler) => els.entriesList.querySelectorAll(selector).forEach((button) => button.addEventListener("click", () => handler(button)));
+  const selectAll = els.entriesList.querySelector("#entries-select-all");
+  const boxes = [...els.entriesList.querySelectorAll(".entry-select")];
+  const sync = () => {
+    const count = state.selectedEntryIds.size;
+    selectAll.checked = count === boxes.length;
+    selectAll.indeterminate = count > 0 && count < boxes.length;
+    updateEntriesBulkToolbar();
+  };
+  boxes.forEach((box) => box.addEventListener("change", () => {
+    if (box.checked) state.selectedEntryIds.add(box.value);
+    else state.selectedEntryIds.delete(box.value);
+    sync();
+  }));
+  selectAll.addEventListener("change", () => {
+    state.selectedEntryIds = new Set(selectAll.checked ? group.entries.map((entry) => entry.id) : []);
+    boxes.forEach((box) => { box.checked = selectAll.checked; });
+    sync();
+  });
+  sync();
+  on("[data-edit-entry]", (button) => editEntry(button.dataset.editEntry));
+  on("[data-duplicate-entry]", (button) => duplicateEntryToForm(button.dataset.duplicateEntry));
+  on("[data-show-entry-person-details]", (button) => {
+    const entryId = button.dataset.showEntryPersonDetails;
+    state.entryPersonDetailsEntryId = state.entryPersonDetailsEntryId === entryId ? "" : entryId;
+    renderEntriesList();
+  });
+  on("[data-copy-person-details]", (button) => {
+    const person = state.people.find((item) => item.id === button.dataset.copyPersonDetails);
+    navigator.clipboard.writeText(personBasicDataText(person))
+      .then(() => showStatus(`已複製 ${person.name} 的基本資料`, "success"))
+      .catch((error) => showStatus(error.message || "複製基本資料失敗", "error"));
+  });
+  on("[data-delete-entry]", (button) => {
+    const entry = state.entries.find((item) => item.id === button.dataset.deleteEntry);
+    const name = state.people.find((item) => item.id === entry.personId)?.name || entry.personName || "未指定";
+    if (!window.confirm(`確定刪除 ${name} 在「${entry.raceName}」的報名紀錄？此動作無法復原。`)) return;
+    deleteEntry(entry.id).catch((error) => showStatus(error.message || "刪除失敗", "error"));
+  });
 }
 
 export function renderAll() {
@@ -1085,13 +1053,9 @@ export function renderAll() {
 
 export function focusRenderedCard() {
   const personTarget = state.focusPersonId ? document.getElementById(`person-card-${state.focusPersonId}`) : null;
-  const entryTarget = state.focusEntryId
-    ? document.querySelector(`.entry-card.is-focused`)
-    : null;
-  const target = personTarget || entryTarget;
+  const target = personTarget;
   if (!target) {
     state.focusPersonId = "";
-    state.focusEntryId = "";
     return;
   }
   target.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -1099,7 +1063,6 @@ export function focusRenderedCard() {
     target.classList.remove("is-focused");
   }, 1800);
   state.focusPersonId = "";
-  state.focusEntryId = "";
 }
 
 export function renderBatchImportPreview() {

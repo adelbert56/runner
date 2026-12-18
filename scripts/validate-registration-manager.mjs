@@ -193,8 +193,8 @@ assertCheck(
     registrationHtml.includes('id="workspace-people"') &&
     registrationHtml.includes('id="workspace-entries"') &&
     registrationHtml.includes('id="overview-active-groups"') &&
-    registrationHtml.includes('id="entries-scope-tabs"') &&
-    registrationHtml.includes('id="entries-history-summary"') &&
+    registrationHtml.includes('id="entries-scope"') &&
+    registrationHtml.includes('id="entries-races"') &&
     registrationHtml.includes('id="entries-pagination"') &&
     registrationHtml.includes('id="entries-search"') &&
     registrationHtml.includes('id="entries-filter-year"') &&
@@ -204,7 +204,7 @@ assertCheck(
     registrationSource.includes("personSearchText") &&
     registrationSource.includes("entrySearchText") &&
     registrationSource.includes("entryYear") &&
-    registrationSource.includes("historySummary") &&
+    registrationSource.includes("data-entry-race-open") &&
     registrationSource.includes("entryTimeBucket") &&
     registrationSource.includes("paginateItems") &&
     registrationSource.includes("renderPagination") &&
@@ -313,7 +313,7 @@ assertCheck(
     registrationHtml.includes("entry-advanced-fields") &&
     registrationHtml.includes("notify-race-picker") &&
     registrationHtml.includes("notify-people-picker") &&
-    registrationSystemCss.includes(".notify-fields") &&
+    registrationSystemCss.includes(".filter-bar") &&
     registrationSource.includes("data-notify-open"),
   "registration workspace layers optional form fields and keeps notification filters integrated horizontally"
 );

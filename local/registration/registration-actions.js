@@ -96,6 +96,10 @@ export function setWorkspaceView(view, { scroll = false, syncHash = false } = {}
   }
 }
 
+function revealOnPhone(element) {
+  if (window.matchMedia("(max-width: 760px)").matches) element.scrollIntoView({ block: "start", behavior: "instant" });
+}
+
 export function openEntriesForWork(entryId = "", progress = "all") {
   const entry = state.entries.find((item) => item.id === entryId);
   state.entryScope = entry ? entryTimeBucket(entry) : "active";
@@ -108,7 +112,9 @@ export function openEntriesForWork(entryId = "", progress = "all") {
   state.focusEntryId = entry?.id || "";
   setWorkspaceView("entries", { scroll: true });
   renderPeopleOptions();
+  els.entriesSearch.value = "";
   renderEntriesList();
+  if (entry) revealOnPhone(els.entriesDetail);
 }
 
 export function openNotifyForEntry(entryId) {
@@ -1465,8 +1471,8 @@ export function wireEvents() {
     applyBulkEntryStatus().catch((error) => showStatus(error.message || "批次更新狀態失敗", "error"));
   });
   document.addEventListener("click", (event) => {
-    document.querySelectorAll(":is(.registration-data-tools, .people-filter-menu, .entries-advanced-filters, .person-more-actions, .notify-more)[open]").forEach((menu) => {
-      if (!event.composedPath().includes(menu)) menu.open = false;
+    document.querySelectorAll(":is(.registration-data-tools, .people-filter-menu, .person-more-actions, .filter-more)[open]").forEach((menu) => {
+      if (!event.composedPath().includes(menu) || event.target.closest(".person-more-menu button")) menu.open = false;
     });
   }, true);
   document.addEventListener("keydown", (event) => {
@@ -1544,26 +1550,8 @@ export function wireEvents() {
     state.peoplePage = 1;
     renderPeopleList();
   });
-  els.entriesScopeTabs.querySelectorAll("[data-entry-scope]").forEach((button) => {
-    button.addEventListener("click", () => {
-      state.entryScope = button.dataset.entryScope || "active";
-      state.entriesPage = 1;
-      renderEntriesList();
-    });
-  });
-  els.entriesScopeTabs.addEventListener("keydown", (event) => {
-    if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
-    const tabs = [...els.entriesScopeTabs.querySelectorAll('[role="tab"]')];
-    const currentIndex = tabs.indexOf(document.activeElement);
-    if (currentIndex < 0) return;
-    event.preventDefault();
-    const nextIndex = event.key === "Home" ? 0
-      : event.key === "End" ? tabs.length - 1
-        : (currentIndex + (event.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length;
-    const nextTab = tabs[nextIndex];
-    nextTab.focus();
-    state.entryScope = nextTab.dataset.entryScope || "active";
-    state.entriesPage = 1;
+  els.entriesScope.addEventListener("change", () => {
+    state.entryScope = els.entriesScope.value;
     renderEntriesList();
   });
   els.entriesSearch.addEventListener("input", debounce(() => {
@@ -1592,17 +1580,14 @@ export function wireEvents() {
     renderEntriesList();
   });
   els.entriesFilterReset.addEventListener("click", () => {
+    state.entryScope = state.entries.some((entry) => entryTimeBucket(entry) === "active") ? "active" : "history";
     state.entryQuery = "";
-      state.entryFilterPersonId = "";
-      state.entryFilterProgress = "all";
-      state.entryFilterStatus = "";
-      state.entryHistoryYear = "all";
-      state.entriesPage = 1;
-      els.entriesSearch.value = "";
-      els.entriesFilterYear.value = "all";
-      els.entriesFilterPerson.value = "";
-      els.entriesFilterProgress.value = "all";
-    els.entriesFilterStatus.value = "";
+    state.entryFilterPersonId = "";
+    state.entryFilterProgress = "all";
+    state.entryFilterStatus = "";
+    state.entryHistoryYear = "all";
+    els.entriesSearch.value = "";
+    els.entriesMore.open = false;
     renderEntriesList();
   });
   document.addEventListener("click", (event) => {
@@ -1690,11 +1675,20 @@ export function wireEvents() {
       state.notifySelectedKey = openNotifyRow.dataset.notifyOpen;
       renderNotifyWorkspace();
       document.querySelector("#notify-detail-title")?.focus({ preventScroll: true });
-      if (window.matchMedia("(max-width: 760px)").matches) els.notifyDetail.scrollIntoView({ block: "start", behavior: "instant" });
+      revealOnPhone(els.notifyDetail);
       return;
     }
-    if (event.target.closest("[data-notify-back]")) {
-      const title = document.querySelector("#notify-results-title");
+    const openRaceRow = event.target.closest("[data-entry-race-open]");
+    if (openRaceRow) {
+      state.entrySelectedKey = openRaceRow.dataset.entryRaceOpen;
+      renderEntriesList();
+      document.querySelector("#entries-detail-title")?.focus({ preventScroll: true });
+      revealOnPhone(els.entriesDetail);
+      return;
+    }
+    const backButton = event.target.closest("[data-notify-back], [data-entries-back]");
+    if (backButton) {
+      const title = document.querySelector("entriesBack" in backButton.dataset ? "#entries-races-title" : "#notify-results-title");
       title.focus({ preventScroll: true });
       title.scrollIntoView({ block: "center", behavior: "instant" });
       return;
