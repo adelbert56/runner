@@ -422,24 +422,41 @@ function resolveCourse(day, ctx = buildContext(), week = null) {
   return { course: adapter.course, paces: paceResolver(ctx, day.dateStr), rationale: adapter.rationale || courseRationale(adapter.course, ctx), source: adapter.source };
 }
 
+function isTrainingCourseComplete(day, ctx) {
+  return day.status === 'done' || ctx.completion?.makeupCredits?.has(day.dateStr)
+    || activityCompletesDay(day, ctx.activityByDate?.get(day.dateStr));
+}
+
+function isUpcomingTrainingCourse(day, ctx) {
+  return day.type !== 'rest' && day.dateStr >= ctx.today
+    && day.status !== 'missed' && !isTrainingCourseComplete(day, ctx);
+}
+
+function findNextReleasedCourse(ctx, afterDate) {
+  for (const week of ctx.plan) {
+    for (const day of week.days || []) {
+      if (day.dateStr <= afterDate) continue;
+      const { course } = resolveCourse(day, ctx, week);
+      if (isUpcomingTrainingCourse(course, ctx) && course.releaseStatus !== 'pending') return { course, week };
+    }
+  }
+  return null;
+}
+
 // 週級決策也只從同一套 resolver 取得資料；顯示層不再各自重算「本週採用哪一版」。
 function resolveWeeklyDecision(ctx = buildContext(), week = ctx.plan[currentWeek - 1]) {
   if (!week) return null;
   const rows = (week.days || [])
     .map((day) => { const resolved = resolveCourse(day, ctx, week); return { day: resolved.course, resolved }; })
     .filter(({ day }) => day.type !== 'rest');
-  const isUpcoming = (day) => day.type !== 'rest' && day.dateStr >= ctx.today
-    && day.status !== 'done' && day.status !== 'missed'
-    && !ctx.completion?.makeupCredits?.has(day.dateStr)
-    && !activityCompletesDay(day, ctx.activityByDate?.get(day.dateStr));
-  const thisWeekNext = rows.find(({ day }) => isUpcoming(day));
+  const thisWeekNext = rows.find(({ day }) => isUpcomingTrainingCourse(day, ctx));
   let nextWeekCourse;
   if (!thisWeekNext) {
     for (const candidate of ctx.plan.slice(Number(week.weekNum || currentWeek))) {
       for (const day of candidate.days || []) {
         if (day.dateStr < ctx.today) continue;
         const resolved = resolveCourse(day, ctx, candidate);
-        if (isUpcoming(resolved.course)) {
+        if (isUpcomingTrainingCourse(resolved.course, ctx)) {
           nextWeekCourse = { day: resolved.course, resolved };
           break;
         }

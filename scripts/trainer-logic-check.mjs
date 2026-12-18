@@ -143,7 +143,8 @@ const decisionSandbox = {
   activityCompletesDay: (day, activity) => Number(activity?.actualKm) >= day.km * 0.6,
 };
 vm.createContext(decisionSandbox);
-vm.runInContext(extractFunction(trainerCoachEngineJs, 'resolveWeeklyDecision'), decisionSandbox);
+vm.runInContext(['isTrainingCourseComplete', 'isUpcomingTrainingCourse', 'findNextReleasedCourse', 'resolveWeeklyDecision']
+  .map((name) => extractFunction(trainerCoachEngineJs, name)).join('\n'), decisionSandbox);
 const recoveryDay = { ...recoveryCourse, dateStr: '2026-11-26', status: 'planned', km: 6 };
 const saturdayLongRun = { dateStr: '2026-11-28', status: 'planned', type: 'long', km: 11 };
 const decisionWeek = { weekNum: 1, days: [recoveryDay, saturdayLongRun] };
@@ -151,6 +152,55 @@ const decisionContext = { today: recoveryDay.dateStr, plan: [decisionWeek], acti
 assertEqual(decisionSandbox.resolveWeeklyDecision(decisionContext, decisionWeek).next?.day.dateStr, recoveryDay.dateStr, 'today remains next until its formal course is completed');
 decisionContext.activityByDate.set(recoveryDay.dateStr, { actualKm: 8.01, source: 'garmin' });
 assertEqual(decisionSandbox.resolveWeeklyDecision(decisionContext, decisionWeek).next?.day.dateStr, saturdayLongRun.dateStr, 'the completed Garmin easy run is no longer the next course');
+
+// 今日摘要：狀態、下一堂與導覽日期必須來自同一套課程判定。
+const todaySandbox = {
+  resolveCourse: (day) => ({ course: day, source: day.source || 'baseline', rationale: day.rationale || '依課表執行' }),
+  activityCompletesDay: decisionSandbox.activityCompletesDay,
+  coachWeekMatches: (week) => Boolean(week.formal),
+  dayHeadline: (day) => day.task, trainingTypeLabel: (type) => type,
+  reviewEscape: (value) => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;'),
+  daysSinceDate: () => 0, coachReviewData: { analyticsUpdatedAt: '2026-12-18' }, coachReviewLoadState: 'ready', coachReviewRefreshFailed: false,
+};
+vm.createContext(todaySandbox);
+vm.runInContext(['isTrainingCourseComplete', 'isUpcomingTrainingCourse', 'findNextReleasedCourse']
+  .map((name) => extractFunction(trainerCoachEngineJs, name)).join('\n'), todaySandbox);
+vm.runInContext(['todayCourseTitle', 'todayGarminStatus', 'renderTodayTraining']
+  .map((name) => extractFunction(trainerRenderJs, name)).join('\n'), todaySandbox);
+const todayCard = (todayDay, { later = [], nextWeek = [], formal = true, credits, activity, paused = false } = {}) => {
+  const context = {
+    today: '2026-12-18', profile: { paused },
+    plan: [{ formal: true, days: [...(todayDay ? [{ dateStr: '2026-12-18', status: 'planned', km: 6, task: '輕鬆跑', type: 'easy', ...todayDay }] : []), ...later] }, { formal, days: nextWeek }],
+    completion: { makeupCredits: new Map(credits || []) }, activityByDate: new Map(activity ? [['2026-12-18', activity]] : []),
+  };
+  const html = todaySandbox.renderTodayTraining(context, paused ? null : todaySandbox.findNextReleasedCourse(context, context.today));
+  return {
+    html, state: html.match(/data-today-state="([^"]+)"/)?.[1],
+    next: html.match(/data-today-next="([^"]+)"/)?.[1], target: html.match(/data-today-course="([^"]+)"/)?.[1],
+  };
+};
+const todayLater = (dateStr, extra = {}) => ({ dateStr, type: 'long', km: 12, task: '長跑', status: 'planned', ...extra });
+const saturday = todayLater('2026-12-19');
+for (const [label, day, options, state, target] of [
+  ['a ready course opens itself', {}, {}, 'ready', '2026-12-18'],
+  ['a rest day opens the next course', { type: 'rest', km: 0 }, {}, 'rest', '2026-12-19'],
+  ['a done course opens the next course', { status: 'done' }, {}, 'completed', '2026-12-19'],
+  ['a Garmin run completes today', {}, { activity: { actualKm: 6 } }, 'completed', '2026-12-19'],
+  ['a makeup run completes today', {}, { credits: [['2026-12-18', { makeupDate: '2026-12-17' }]] }, 'completed', '2026-12-19'],
+  ['a skipped course opens the next course', { status: 'missed' }, {}, 'skipped', '2026-12-19'],
+  ['a pending course is not offered as runnable', { releaseStatus: 'pending' }, {}, 'pending', '2026-12-19'],
+  ['a missing day stays explicit', null, {}, 'empty', '2026-12-19'],
+  ['a paused plan offers no course', {}, { paused: true }, 'paused', undefined],
+]) {
+  const card = todayCard(day, { later: [saturday], ...options });
+  assertEqual(card.state, state, `today summary: ${label} (state)`);
+  assertEqual(card.target, target, `today summary: ${label} (target)`);
+}
+assertEqual(todayCard({ type: 'rest' }, { later: [{ ...saturday, releaseStatus: 'pending' }, todayLater('2026-12-20', { status: 'done' })], nextWeek: [todayLater('2026-12-22')] }).next, '2026-12-22', 'today summary skips pending and completed courses across weeks');
+assertEqual(todayCard({ type: 'rest' }, { nextWeek: [todayLater('2026-12-22')], formal: false }).html.includes('課表預覽'), true, 'an unpublished next week is labelled as a preview');
+assertEqual(todayCard({ type: 'rest' }, { nextWeek: [todayLater('2026-12-22')] }).html.includes('課表預覽'), false, 'a formal next week is not labelled as a preview');
+assertEqual(todayCard({ type: 'rest' }).target, undefined, 'the end of the plan offers no dead course button');
+assertEqual(todayCard({ task: '<b>輕鬆跑' }).html.includes('<b>'), false, 'today summary escapes course text');
 
 // W16 must keep the dated coach recovery plan even if an older browser plan
 // still contains generic post-race replacement cards.
