@@ -22,11 +22,11 @@ export const NOTIFY_PAGE_SIZE = 10;
 
 export const PAGE_SIZE_OPTIONS = {
   people: [10, 20, 30, 40, 50, "all"],
-  entries: [5, 10, 15, 20, "all"],
+  entries: [5, 10, 30, 50, "all"],
   notify: [5, 10, 30, 50, "all"],
 };
 
-export const ENTRY_GROUP_PAGE_SIZE = 5;
+export const ENTRY_GROUP_PAGE_SIZE = 10;
 
 export const state = {
   races: [],
@@ -54,6 +54,7 @@ export const state = {
   personDetailsId: "",
   entryPersonDetailsEntryId: "",
   focusEntryId: "",
+  entrySelectedKey: "",
   workspaceView: "overview",
   notifyScope: "active",
   notifyQuery: "",
@@ -103,8 +104,14 @@ export const els = {
   peopleFilterSize: document.querySelector("#people-filter-size"),
   peopleFilterPending: document.querySelector("#people-filter-pending"),
   peopleFilterReset: document.querySelector("#people-filter-reset"),
-  entriesScopeTabs: document.querySelector("#entries-scope-tabs"),
-  entriesHistorySummary: document.querySelector("#entries-history-summary"),
+  entriesScope: document.querySelector("#entries-scope"),
+  entriesMore: document.querySelector("#entries-more"),
+  entriesMoreCount: document.querySelector("#entries-more-count"),
+  entriesRaces: document.querySelector("#entries-races"),
+  entriesSummary: document.querySelector("#entries-summary"),
+  entriesEmpty: document.querySelector("#entries-empty"),
+  entriesDetail: document.querySelector("#entries-detail"),
+  entriesDetailHead: document.querySelector("#entries-detail-head"),
   entriesSearch: document.querySelector("#entries-search"),
   entriesFilterYear: document.querySelector("#entries-filter-year"),
   entriesFilterPerson: document.querySelector("#entries-filter-person"),
