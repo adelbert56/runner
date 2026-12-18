@@ -47,6 +47,8 @@ import {
   deleteEntry,
 } from "./registration-actions.js";
 
+import { renderWorkbench } from "./registration-workbench.js";
+
 export function entryTimeBucket(entry) {
   const raceDate = String(entry.raceDate || "").slice(0, 10);
   if (raceDate && raceDate < todayString()) {
@@ -1011,50 +1013,7 @@ export function renderOverview() {
     `;
   }
 
-  const peopleById = new Map(state.people.map((person) => [person.id, person]));
-  const pendingEntries = state.entries
-    .filter((entry) => entryTimeBucket(entry) === "active" && (!entry.isRegistered || !entry.isPaid))
-    .sort((a, b) => {
-      const urgency = Number(a.isRegistered) - Number(b.isRegistered);
-      return urgency || String(a.raceDate || "").localeCompare(String(b.raceDate || ""));
-    });
-  if (els.overviewQueueSummary) {
-    els.overviewQueueSummary.textContent = pendingEntries.length
-      ? `目前有 ${pendingEntries.length} 個待處理事項`
-      : "所有待辦項目都已完成";
-  }
-  els.overviewWorkQueue.innerHTML = pendingEntries.length
-    ? pendingEntries.slice(0, 8).map((entry) => {
-      const person = peopleById.get(entry.personId);
-      const needsSignup = !entry.isRegistered;
-      const taskLabel = needsSignup ? "待完成報名" : "待確認繳費";
-      return `
-        <article class="overview-queue-item ${needsSignup ? "is-signup" : "is-payment"}">
-          <span class="overview-queue-icon" aria-hidden="true">${needsSignup
-    ? '<svg viewBox="0 0 20 20"><path d="M10 2.8a7.2 7.2 0 1 0 0 14.4 7.2 7.2 0 0 0 0-14.4Z" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10 6.2v4.1l2.6 1.6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.7"/></svg>'
-    : '<svg viewBox="0 0 20 20"><path d="M10 2.8a7.2 7.2 0 1 0 0 14.4 7.2 7.2 0 0 0 0-14.4Z" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10 6.2v4.1l2.6 1.6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.7"/></svg>'}</span>
-          <div class="overview-queue-copy">
-            <h3>
-              ${escapeHtml(person?.name || "未指派人員")}
-              <span class="overview-queue-status">${escapeHtml(taskLabel)}</span>
-            </h3>
-            <p>${escapeHtml(entry.raceName || "未命名賽事")}</p>
-            <div class="entry-meta overview-queue-meta">
-              ${entry.raceDate ? `<span><svg aria-hidden="true" viewBox="0 0 20 20"><rect x="3.2" y="4.4" width="13.6" height="12.4" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6.4 2.8v3.4M13.6 2.8v3.4M3.2 8h13.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>${escapeHtml(entry.raceDate)}</span>` : ""}
-              ${entry.distance ? `<span><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M10 17.2s5-4.5 5-8.7A5 5 0 0 0 5 8.5c0 4.2 5 8.7 5 8.7Z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="8.5" r="1.6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>${escapeHtml(entry.distance)}</span>` : ""}
-            </div>
-          </div>
-          <div class="overview-queue-actions">
-            ${entry.paidAmount ? `<span class="overview-queue-amount">${escapeHtml(formatMoney(entry.paidAmount))}</span>` : ""}
-            <button class="mini-action overview-queue-process" type="button" data-open-entry="${escapeHtml(entry.id)}">處理</button>
-            <button class="mini-action" type="button" data-open-notify-entry="${escapeHtml(entry.id)}">通知</button>
-          </div>
-        </article>
-      `;
-    }).join("") + (pendingEntries.length > 8
-      ? `<button class="ghost-action overview-list-more" type="button" data-open-pending>還有 ${escapeHtml(pendingEntries.length - 8)} 筆待辦</button>`
-      : "")
-    : '<div class="empty-state">目前沒有待處理項目，可以從左側帶入新賽事，或管理既有人員與報名紀錄。</div>';
+  renderWorkbench();
 
   const activeGroups = groupEntriesByRace(state.entries.filter((entry) => entryTimeBucket(entry) === "active"))
     .sort((a, b) => String(a.raceDate || "").localeCompare(String(b.raceDate || "")));

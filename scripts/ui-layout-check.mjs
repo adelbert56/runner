@@ -1988,6 +1988,91 @@ async function assertRegistrationHero(page, viewportName) {
   console.log(`OK ${viewportName}/registration hero layout`);
 }
 
+// 報名工作台：核對後才寫入、取消不動資料、寫入失敗要還原，示範模式不碰報名 API。
+async function assertRegistrationWorkbench(page, viewportName) {
+  const url = `${baseUrl.replace("/site/", "/")}local/registration/registration.html`;
+  const context = `${viewportName}/registration-workbench`;
+  const apiCalls = [];
+  const trackApi = (request) => { if (request.url().includes("/api/registration")) apiCalls.push(request.url()); };
+  page.on("request", trackApi);
+  await page.goto(`${url}?demo=1#pending-queue`, { waitUntil: "networkidle" });
+  const count = (key) => page.locator(`[data-workbench-filter="${key}"] strong`).textContent();
+  const counts = async () => [await count("all"), await count("payment"), await count("registration"), await count("missing")].map(Number);
+  const closeWith = (value) => page.locator(`#workbench-confirm [value="${value}"]`).click();
+  const waitForCount = (key, value) => page.waitForFunction(([k, v]) => document.querySelector(`[data-workbench-filter="${k}"] strong`)?.textContent === v, [key, String(value)]);
+
+  assert.deepEqual(await counts(), [7, 4, 2, 1], `${context}: initial counts`);
+  await assertNoHorizontalOverflow(page, context);
+  await assertTextFitsControls(page, context);
+  const small = await page.locator("#registration-workbench").evaluate((root) => [...root.querySelectorAll("button, select, .workbench-check")]
+    .filter((element) => element.getClientRects().length && element.getBoundingClientRect().height < 44).map((element) => element.textContent.trim()));
+  assert.deepEqual(small, [], `${context}: touch targets`);
+  await page.screenshot({ path: resolve(screenshotDir, `${viewportName}-registration-workbench.png`) });
+
+  await page.locator('[data-workbench-open="demo_e2"]').click();
+  assert.equal(await page.evaluate(() => document.activeElement.id), "workbench-detail-title", `${context}: detail focus`);
+  const title = await page.locator("#workbench-detail-title").boundingBox();
+  assert.ok(title.y >= 0 && title.y < page.viewportSize().height - 100, `${context}: detail is in view`);
+  await page.locator('[data-workbench-confirm="payment"]').click();
+  await closeWith("cancel");
+  assert.deepEqual(await counts(), [7, 4, 2, 1], `${context}: cancel keeps data`);
+  await page.locator('[data-workbench-confirm="payment"]').click();
+  await closeWith("approve");
+  await waitForCount("payment", 3);
+
+  await page.locator('[data-workbench-filter="payment"]').click();
+  await page.locator('[data-workbench-check="demo_e1"]').check();
+  await page.locator('[data-workbench-check="demo_e3"]').check();
+  await page.locator("#workbench-batch").click();
+  assert.match(await page.locator("#workbench-confirm-total").textContent(), /2 筆.*NT\$ 750.*1 筆金額未填/, `${context}: missing amount is disclosed`);
+  await page.screenshot({ path: resolve(screenshotDir, `${viewportName}-registration-workbench-confirm.png`) });
+  await closeWith("approve");
+  await waitForCount("payment", 1);
+
+  await page.locator('[data-workbench-filter="registration"]').click();
+  await page.locator('[data-workbench-open="demo_e4"]').click();
+  await page.locator('[data-workbench-confirm="registration"]').click();
+  await closeWith("approve");
+  await waitForCount("payment", 2);
+
+  await page.locator('[data-workbench-filter="missing"]').click();
+  await page.locator("[data-workbench-person]").click();
+  await page.locator("#person-emergency-name").fill("示範聯絡人");
+  await page.locator("#person-emergency-phone").fill("0900000002");
+  await page.locator('#person-form [type="submit"]').click();
+  await page.locator("#registration-workbench").waitFor({ state: "visible" });
+  assert.deepEqual(await counts(), [4, 2, 2, 0], `${context}: completing a profile moves it to registration`);
+  assert.deepEqual(apiCalls, [], `${context}: demo mode must not touch registration data`);
+  page.off("request", trackApi);
+
+  const saved = { version: 1, updatedAt: "2026-01-01T00:00:00.000Z", people: [], entries: [
+    { id: "e1", personName: "<b>測試", raceName: "測試賽", raceDate: "2099-01-01", distance: "10K", isRegistered: true, isPaid: false, paidAmount: 500 },
+  ] };
+  let failSave = true;
+  const puts = [];
+  const handler = (route) => {
+    if (route.request().method() === "GET") return route.fulfill({ json: saved });
+    puts.push(route.request().postDataJSON());
+    return failSave ? route.fulfill({ status: 409, json: { message: "資料已被其他分頁更新" } }) : route.fulfill({ json: { ok: true, updatedAt: "2026-01-02T00:00:00.000Z" } });
+  };
+  await page.route("**/api/registration-data", handler);
+  await page.goto(`${url}#pending-queue`, { waitUntil: "networkidle" });
+  assert.equal(await page.locator("#registration-workbench b").count(), 0, `${context}: names are escaped`);
+  await page.locator('[data-workbench-confirm="payment"]').click();
+  await closeWith("approve");
+  await page.locator(".toast-item.error", { hasText: "沒有儲存" }).waitFor();
+  assert.equal(await count("payment"), "1", `${context}: failed save is rolled back`);
+  failSave = false;
+  await page.locator('[data-workbench-confirm="payment"]').click();
+  await closeWith("approve");
+  await waitForCount("payment", 0);
+  assert.deepEqual(puts.at(-1).entries, [{ ...saved.entries[0], isPaid: true }], `${context}: only the paid flag changes`);
+  assert.equal(await page.locator("#workbench-empty").isVisible(), true, `${context}: empty state`);
+  await page.screenshot({ path: resolve(screenshotDir, `${viewportName}-registration-workbench-empty.png`) });
+  await page.unroute("**/api/registration-data", handler);
+  console.log(`OK ${context} review, rollback and demo isolation`);
+}
+
 async function assertSharedFavorites(page, viewportName) {
   const raceCards = page.locator("#race-list .race-card");
   const favoriteCount = page.locator("#result-count");
@@ -2169,6 +2254,8 @@ try {
     await assertTodayTraining(page, viewport.name);
 
     await assertRegistrationHero(page, viewport.name);
+
+    await assertRegistrationWorkbench(page, viewport.name);
 
     await page.goto(baseUrl, { waitUntil: "networkidle" });
 

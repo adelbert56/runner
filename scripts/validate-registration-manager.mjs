@@ -244,7 +244,7 @@ assertCheck(
   "registration people directory keeps its compact table hierarchy, visual status badges, numeric pagination, and direct new-person entry"
 );
 assertCheck(
-  registrationHtml.includes('id="overview-queue-summary"') &&
+  registrationHtml.includes('id="workbench-filters"') &&
     registrationHtml.includes('id="people-filter-menu"') &&
     registrationHtml.includes('id="people-filter-gender"') &&
     registrationHtml.includes('id="people-filter-size"') &&
@@ -259,7 +259,7 @@ assertCheck(
     registrationSource.includes("savePageSizePreferences") &&
     registrationSource.includes("restorePageSizePreferences") &&
     registrationSource.includes("selectAll.indeterminate") &&
-    registrationCss.includes(".overview-queue-icon") &&
+    registrationSystemCss.includes(".workbench-filter") &&
     registrationCss.includes(".people-filter-popover"),
   "registration pending queue and team directory retain their B2B UI controls, direct workspace hashes, and selection state"
 );
@@ -304,7 +304,7 @@ assertCheck(
   "registration manager restores the selected race after page refresh"
 );
 assertCheck(
-  registrationHtml.includes('id="overview-work-queue"') &&
+  registrationHtml.includes('id="registration-workbench"') &&
     registrationHtml.includes("data-open-pending") &&
     registrationHtml.includes("data-open-unpaid") &&
     !registrationHtml.includes("sidebar-group-preview") &&

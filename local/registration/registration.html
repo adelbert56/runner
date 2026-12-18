@@ -14,7 +14,7 @@
     <link rel="apple-touch-icon" sizes="180x180" href="/site/assets/apple-touch-icon.png?v=20260630-registration-notify1">
     <link rel="stylesheet" href="/site/styles.css?v=20260701-registration-notify8">
     <link rel="stylesheet" href="./registration.css?v=20260824-ux5">
-    <link rel="stylesheet" href="./registration-system.css?v=20260724-workspace-system1">
+    <link rel="stylesheet" href="./registration-system.css?v=20261218-workbench1">
   </head>
   <body class="registration-page">
     <header class="site-header">
@@ -40,6 +40,7 @@
       </nav>
     </header>
 
+    <p class="registration-demo-banner" id="registration-demo-banner" hidden>示範模式：以下是虛構資料，操作不會寫入你的報名檔，重新整理就會重置。</p>
     <main class="registration-app">
       <section class="registration-hero" aria-labelledby="registration-page-title">
         <div class="registration-hero-copy">
@@ -51,6 +52,8 @@
           <p class="registration-storage-line"><span>儲存位置</span><code>runner/報名管理/報名管理資料.json</code></p>
           <p class="last-saved-indicator" id="last-saved-indicator"></p>
         </div>
+        <details class="registration-data-tools">
+          <summary>Excel 與備份</summary>
         <aside class="registration-hero-actions" aria-label="資料工具">
           <div class="hero-actions-heading">
             <span class="hero-actions-icon" aria-hidden="true">↺</span>
@@ -71,6 +74,7 @@
           </label>
           <div id="batch-import-preview" class="batch-import-preview" hidden aria-live="polite"></div>
         </aside>
+        </details>
       </section>
 
       <section class="registration-layout">
@@ -156,6 +160,32 @@
 
           <section class="workspace-views">
             <section class="workspace-view workspace-view-active" id="workspace-overview" role="tabpanel" aria-labelledby="workspace-tab-overview" data-workspace-panel="overview">
+              <div class="registration-workbench" id="registration-workbench">
+                <div class="workbench-head">
+                  <div id="workbench-filters" class="workbench-filters" role="group" aria-label="篩選待辦"></div>
+                  <label class="workbench-race"><span>目前賽事</span><select id="workbench-race"><option value="">資料讀取中</option></select></label>
+                </div>
+                <div class="workbench-layout">
+                  <section class="panel workbench-box" aria-labelledby="workbench-list-title">
+                    <div class="workbench-list-head">
+                      <h2 id="workbench-list-title" tabindex="-1">待辦名單</h2>
+                      <button class="secondary-action" type="button" id="workbench-batch" disabled>核對已選繳費</button>
+                    </div>
+                    <ol class="workbench-people" id="workbench-list"></ol>
+                    <p class="workbench-muted" id="workbench-empty">資料讀取中</p>
+                  </section>
+                  <section class="panel workbench-box" id="workbench-detail" aria-label="報名詳情"></section>
+                </div>
+                <dialog class="workbench-dialog" id="workbench-confirm" aria-labelledby="workbench-confirm-title">
+                  <h2 id="workbench-confirm-title"></h2>
+                  <p id="workbench-confirm-total"></p>
+                  <ul id="workbench-confirm-people"></ul>
+                  <form method="dialog" class="workbench-actions">
+                    <button class="secondary-action" value="cancel" autofocus>取消</button>
+                    <button class="primary-action" value="approve">確認更新</button>
+                  </form>
+                </dialog>
+              </div>
               <div class="overview-grid overview-workspace-grid">
                 <article class="panel panel-block overview-context-panel">
                   <div class="panel-heading compact-heading">
@@ -166,20 +196,6 @@
                   </div>
                   <div id="overview-selected-race" class="overview-selected-race">
                     <div class="empty-state">請先從左側選一場賽事。</div>
-                  </div>
-                </article>
-
-                <article class="panel panel-block overview-queue-panel">
-                  <div class="panel-heading compact-heading">
-                    <div>
-                      <p class="eyebrow">優先處理</p>
-                      <h2>待辦佇列</h2>
-                      <p class="panel-subtitle" id="overview-queue-summary">目前沒有待處理事項</p>
-                    </div>
-                    <button class="ghost-action" type="button" data-open-pending>查看全部待辦</button>
-                  </div>
-                  <div id="overview-work-queue" class="overview-work-queue">
-                    <div class="empty-state">目前沒有待處理項目。</div>
                   </div>
                 </article>
 

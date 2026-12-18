@@ -132,3 +132,59 @@
   .notify-card-head, .notify-results-shell.is-compact .notify-card-head { grid-template-columns: 36px minmax(0, 1fr); gap: 12px; }
   .notify-card-side, .notify-results-shell.is-compact .notify-card-side { grid-column: 1 / -1; }
 }
+
+/* Pending-work bench: filter, pick one person, confirm before anything is written. */
+.registration-page [hidden] { display: none !important; }
+.registration-demo-banner { margin: 0; padding: 12px 24px; background: var(--rm-warning-soft); color: var(--rm-warning); font-weight: 700; text-align: center; }
+.registration-data-tools > summary { min-height: 44px; align-content: center; cursor: pointer; font-weight: 700; }
+.registration-page[data-workspace="overview"] .registration-command-metrics { display: none; }
+.registration-page[data-workspace="overview"] .registration-dashboard-shell { margin: 0; padding: 0; min-height: 0; }
+.registration-page[data-workspace="overview"] .registration-command-bar { grid-template-areas: "tabs"; gap: 0; margin: 0; padding: 0; min-height: 0; }
+.registration-page[data-workspace="overview"] .workspace-views { margin-top: 16px; }
+.registration-workbench { display: grid; gap: 16px; margin-bottom: 16px; }
+.workbench-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(200px, 280px); align-items: end; gap: 16px; }
+.workbench-race { display: grid; gap: 4px; min-width: 0; font-size: 14px; font-weight: 700; }
+.workbench-race select { width: 100%; min-height: 52px; padding: 8px 12px; border: 1px solid var(--rm-border); border-radius: var(--rm-radius); background: var(--rm-surface); color: var(--rm-text); font: inherit; }
+.workbench-filters { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.registration-page .workbench-filter { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 52px; padding: 8px 16px; border: 1px solid var(--rm-border); border-radius: var(--rm-radius); background: var(--rm-surface); color: var(--rm-text); box-shadow: none; font-size: 14px; font-weight: 700; text-align: left; cursor: pointer; }
+.workbench-filter strong { font-size: 20px; }
+.registration-page .workbench-filter[aria-pressed="true"] { border-color: var(--rm-primary); background: var(--rm-primary-soft); color: var(--rm-primary); }
+.workbench-layout { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); align-items: start; gap: 16px; }
+.workbench-layout:has(> #workbench-detail[hidden]) { grid-template-columns: minmax(0, 1fr); }
+.workbench-box { min-width: 0; padding: 20px; }
+.workbench-box h2, .workbench-dialog h2 { margin: 0; }
+.workbench-list-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; min-height: 44px; margin-bottom: 12px; }
+.workbench-people { display: grid; margin: 0; padding: 0; list-style: none; }
+.workbench-person { display: grid; grid-template-columns: 44px minmax(0, 1fr); align-items: center; border-top: 1px solid var(--rm-border); }
+.workbench-person.is-selected { background: var(--rm-primary-soft); }
+.workbench-check { display: grid; place-items: center; min-height: 44px; cursor: pointer; }
+.workbench-check input { width: 18px; height: 18px; margin: 0; accent-color: var(--rm-primary); }
+.registration-page .workbench-open { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 60px; padding: 8px 12px 8px 4px; border: 0; border-radius: 0; background: transparent; color: var(--rm-text); box-shadow: none; text-align: left; cursor: pointer; }
+.workbench-open > span:first-child { min-width: 0; }
+.workbench-open small { display: block; color: var(--rm-muted); font-size: 13px; font-weight: 400; overflow-wrap: anywhere; }
+.workbench-open > span:last-child { flex: none; color: var(--rm-primary); font-size: 13px; font-weight: 700; }
+.workbench-muted { margin: 8px 0 0; color: var(--rm-muted); }
+.workbench-state { display: inline-block; margin: 8px 0 12px; padding: 4px 8px; border-radius: 6px; background: var(--rm-primary-soft); color: var(--rm-primary); font-size: 14px; font-weight: 700; }
+.workbench-note { margin: 0 0 12px; overflow-wrap: anywhere; }
+.workbench-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 16px; margin: 0 0 12px; }
+.workbench-facts dt { color: var(--rm-muted); font-size: 13px; }
+.workbench-facts dd { margin: 0; font-weight: 700; overflow-wrap: anywhere; }
+.workbench-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.workbench-actions button { min-height: 44px; }
+.workbench-back { display: none; }
+.workbench-dialog { width: min(100% - 32px, 480px); max-height: calc(100dvh - 32px); padding: 24px; border: 0; border-radius: var(--rm-radius); color: var(--rm-text); }
+.workbench-dialog h2 { margin-bottom: 12px; }
+.workbench-dialog::backdrop { background: rgba(23, 43, 34, .5); }
+.workbench-dialog ul { margin: 12px 0 20px; padding-left: 20px; }
+
+@media (max-width: 1180px) {
+  /* 單欄時先處理待辦，帶入賽事排在後面。 */
+  .registration-page[data-workspace="overview"] .workspace-sidebar { order: 1; }
+}
+@media (max-width: 760px) {
+  .workbench-head, .workbench-layout { grid-template-columns: minmax(0, 1fr); }
+  .workbench-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .registration-page .workbench-filter { padding: 8px 12px; }
+  .workbench-box { padding: 12px; }
+  .workbench-back { display: inline-flex; align-items: center; }
+}

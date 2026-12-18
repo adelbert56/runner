@@ -72,6 +72,8 @@ import {
   renderNotifyPresetOptions,
 } from "./registration-render.js";
 
+import { wireWorkbench } from "./registration-workbench.js";
+
 let notifyStatusClearTimer = null;
 
 export function workspaceViewFromHash() {
@@ -81,6 +83,7 @@ export function workspaceViewFromHash() {
 export function setWorkspaceView(view, { scroll = false, syncHash = false } = {}) {
   const nextView = ["overview", "people", "entries", "notify"].includes(view) ? view : "overview";
   state.workspaceView = nextView;
+  document.body.dataset.workspace = nextView;
   saveWorkspaceView(nextView);
   els.workspaceViews.forEach((panel) => {
     const active = panel.dataset.workspacePanel === nextView;
@@ -248,6 +251,7 @@ export async function markSelectedEntriesProgress({ paid = false } = {}) {
 }
 
 export function resetPersonForm() {
+  state.pendingWorkbenchReturn = false;
   els.personForm.reset();
   els.personId.value = "";
   if (els.personRequiredDetails) els.personRequiredDetails.open = true;
@@ -1373,10 +1377,16 @@ export async function onPersonSubmit(event) {
   }
   state.people = state.people.filter((item) => item.id !== person.id).concat(person);
   const returningToEntry = state.pendingEntryReturn;
+  const returningToWorkbench = state.pendingWorkbenchReturn;
   state.pendingEntryReturn = false;
-  state.focusPersonId = returningToEntry ? "" : person.id;
+  state.pendingWorkbenchReturn = false;
+  state.focusPersonId = returningToEntry || returningToWorkbench ? "" : person.id;
   await persistAndRender(`已儲存 ${person.name}`);
   resetPersonForm();
+  if (returningToWorkbench) {
+    setWorkspaceView("overview", { scroll: true });
+    return;
+  }
   if (returningToEntry) {
     state.entryBatchPersonIds = new Set([person.id]);
     els.entryPersonId.value = person.id;
@@ -1434,6 +1444,7 @@ export function syncBackToTop() {
 }
 
 export function wireEvents() {
+  wireWorkbench();
   els.raceSearch.addEventListener("input", applyRaceSearch);
   els.personPhone.addEventListener("blur", validatePhoneField);
   els.personNationalId.addEventListener("blur", validateNationalIdField);
