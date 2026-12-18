@@ -942,7 +942,8 @@ export function buildNotifyPreviewHtml(groups, title = "通知卡片預覽") {
       ? `${group.name || "參與者"} 您好，以下為目前需要核對的報名與繳費項目。若需補件或修正，請依原有聯繫流程回覆。`
       : `${group.name || "參與者"} 您好，目前列出的報名與繳費紀錄已整理完成。`;
     const artStage = pendingRegistration ? "register" : pendingPayment ? "pay" : group.entries.some((entry) => entry.isPaid) ? "done" : "";
-    artTurns[artStage] = (artTurns[artStage] || 0) + 1;
+    // 只有用通用圖的人才佔輪替順序，兩款才會真的交錯。
+    if (!group.artProfile) artTurns[artStage] = (artTurns[artStage] || 0) + 1;
     const amountDue = group.unpaidAmount ? formatMoney(group.unpaidAmount) : pendingPayment ? "金額待補" : pendingRegistration ? "報名後再收" : "無待收款項";
     const bandLabel = [pendingRegistration ? `待報名 ${pendingRegistration}` : "", pendingPayment ? `待繳費 ${pendingPayment}` : ""].filter(Boolean).join("　") || (artStage === "done" ? "全部完成" : "目前無待辦");
     return `
@@ -954,7 +955,7 @@ export function buildNotifyPreviewHtml(groups, title = "通知卡片預覽") {
             <p class="participant-message">${escapeHtml(message)}</p>
             <p class="participant-amount"><span>待收金額</span><strong>${escapeHtml(amountDue)}</strong></p>
           </div>
-          ${personStateArt(artStage, artTurns[artStage])}
+          ${personStateArt(artStage, artTurns[artStage], group.artProfile)}
         </header>
         <div class="bib-tear"><i></i><i></i></div>
         <div class="preview-entry-list" role="list" aria-label="賽事清單">

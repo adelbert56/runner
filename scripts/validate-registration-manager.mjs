@@ -2,6 +2,7 @@ import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import ExcelJS from "exceljs";
 import { entryDuplicateKey, findDuplicateEntry, paymentAmountPresentation } from "../local/registration/registration-core.js";
+import { personArtProfile, personStateArt } from "../local/registration/registration-illustrations.js";
 import { createRegistrationBatchWorkbook, prepareRegistrationBatchImport } from "../local/registration/registration-batch-xlsx.js";
 
 const root = resolve(import.meta.dirname, "..");
@@ -348,6 +349,162 @@ assertCheck(
     registrationSystemCss.includes("--rm-primary"),
   "registration workspace keeps the shared UI system and keyboard-accessible tab semantics"
 );
+
+// 人物插圖：角色分類、檔名對應與通用圖退回。
+const artName = (html) => /illustrations\/([\w-]+)\.webp/.exec(html)?.[1];
+const artStages = ["register", "pay", "done"];
+const artPeople = {
+  "adult-male": { gender: "男", birthday: "1990-01-01" },
+  "adult-female": { gender: "女", birthday: "1990-01-01" },
+  "child-male": { gender: "男", birthday: "2016-01-01" },
+  "child-female": { gender: "女", birthday: "2016-01-01" },
+};
+const artToday = "2026-06-15";
+for (const [profile, person] of Object.entries(artPeople)) {
+  for (const stage of artStages) {
+    const html = personStateArt(stage, 1, personArtProfile(person, artToday));
+    const file = await readFile(resolve(root, `local/registration/illustrations/${profile}-${stage}.webp`)).catch(() => null);
+    assertCheck(
+      artName(html) === `${profile}-${stage}` && file?.toString("latin1", 0, 4) === "RIFF" && file.toString("latin1", 8, 12) === "WEBP",
+      `person art maps ${profile} + ${stage} to an existing WebP`
+    );
+  }
+}
+for (const [label, birthday, referenceDate, expected] of [
+  ["the day before turning 18", "2008-06-16", artToday, "child-male"],
+  ["the 18th birthday", "2008-06-15", artToday, "adult-male"],
+  ["a leap-day birthday on Feb 28", "2008-02-29", "2026-02-28", "child-male"],
+  ["a leap-day birthday on Mar 1", "2008-02-29", "2026-03-01", "adult-male"],
+  ["a birth date of today", artToday, artToday, "child-male"],
+  ["a Date reference", "2008-06-15", new Date(2026, 5, 15), "adult-male"],
+  ["a future birthday", "2026-06-16", artToday, null],
+  ["an impossible date", "2026-02-31", "2026-12-31", null],
+  ["Feb 29 in a common year", "2007-02-29", artToday, null],
+  ["month 13", "1990-13-01", artToday, null],
+  ["a non ISO format", "1990/01/01", artToday, null],
+  ["a date with trailing text", "1990-01-01T00:00", artToday, null],
+  ["an empty birthday", "", artToday, null],
+  ["a missing birthday", undefined, artToday, null],
+]) {
+  assertCheck(personArtProfile({ gender: "男", birthday }, referenceDate) === expected, `person art age group handles ${label}`);
+}
+for (const gender of ["其他", "", undefined, null, "male", "toString"]) {
+  assertCheck(personArtProfile({ gender, birthday: "1990-01-01" }, artToday) === null, `person art ignores gender ${JSON.stringify(gender)}`);
+}
+// 髒資料不能讓整批通知中斷，也不能被轉成字串後誤判為有效。
+const noThrow = (run) => {
+  try {
+    return run();
+  } catch (error) {
+    return `threw ${error.name}`;
+  }
+};
+const malformedArtValues = [{ toString: null }, Object.create(null), {}, [], ["男"], ["2000-01-01"], 0, 20000101, true, false, "", "   ", null, undefined];
+assertCheck(
+  malformedArtValues.every((gender) => noThrow(() => personArtProfile({ gender, birthday: "2000-01-01" }, artToday)) === null),
+  "person art rejects malformed gender values without throwing"
+);
+assertCheck(
+  malformedArtValues.every((birthday) => noThrow(() => personArtProfile({ gender: "男", birthday }, artToday)) === null),
+  "person art rejects malformed birthday values without throwing"
+);
+assertCheck(
+  [undefined, null, {}].every((person) => personArtProfile(person, artToday) === null),
+  "person art tolerates entries without a linked person"
+);
+assertCheck(
+  artStages.every((stage) => [1, 2, 3].every((turn) => artName(personStateArt(stage, turn)) === `${stage}-${((turn - 1) % 2) + 1}`)) &&
+    artName(personStateArt("pay", 2, "elder-male")) === "pay-2" &&
+    artName(personStateArt("", 1, "adult-male")) === "race-road" &&
+    artName(personStateArt("")) === "race-road",
+  "person art keeps the generic fallback for existing calls and unknown profiles or stages"
+);
+
+// 從人員資料走完整條路：state.people → buildNotifyGroups → buildNotifyPreviewHtml。
+// 頁面模組載入時會抓 DOM 並呼叫 init()，這裡給空殼 DOM，並讓 fetch 停住，不讀任何真實資料。
+const domStub = new Proxy(function () {}, {
+  get: (target, key) => (key === Symbol.toPrimitive ? () => "" : key === Symbol.iterator ? () => [][Symbol.iterator]() : key === "then" ? undefined : domStub),
+  set: () => true,
+  apply: () => domStub,
+});
+const storageStub = { getItem: () => null, setItem() {}, removeItem() {} };
+for (const [key, value] of Object.entries({
+  document: domStub,
+  window: { location: { search: "", hash: "", origin: "http://localhost" }, localStorage: storageStub, addEventListener() {} },
+  localStorage: storageStub,
+  fetch: () => new Promise(() => {}),
+})) {
+  Object.defineProperty(globalThis, key, { value, configurable: true, writable: true });
+}
+const { state: registrationState, todayString } = await import("../local/registration/registration.js");
+const { buildNotifyGroups } = await import("../local/registration/registration-render.js");
+const { buildNotifyPreviewHtml } = await import("../local/registration/registration-actions.js");
+const childBirthday = `${Number(todayString().slice(0, 4)) - 10}-01-01`;
+const stageFlags = {
+  register: { isRegistered: false, isPaid: false },
+  pay: { isRegistered: true, isPaid: false },
+  done: { isRegistered: true, isPaid: true },
+};
+const previewPerson = (id, gender, birthday) => ({ id, name: id, gender, birthday, nationalId: "A123456789", phone: "0912345678", defaultShirtSize: "M" });
+const previewEntry = (personId, stage) => ({
+  id: `${personId}-${stage}`, personId, personName: personId || "未關聯", raceName: "測試路跑", raceDate: "2026-10-10", distance: "10K", status: "可報名", paidAmount: 500, ...stageFlags[stage],
+});
+// 回傳「人名 → 插圖檔名」，依每張卡片自己的標題對應，不受排序影響。
+const previewArtByName = (html) => Object.fromEntries(html.split('<section class="notice-card').slice(1).map((card) => [
+  /<h2>([^<]*)<\/h2>/.exec(card)?.[1],
+  artName(/<img class="person-art"[^>]* alt="" data-notice-art>/.exec(card)?.[0] || ""),
+]));
+registrationState.people = [
+  previewPerson("adult-male", "男", "1990-01-01"),
+  previewPerson("adult-female", "女", "1990-01-01"),
+  previewPerson("child-male", "男", childBirthday),
+  previewPerson("child-female", "女", childBirthday),
+  previewPerson("generic-a", "其他", "1990-01-01"),
+  previewPerson("generic-b", "女", ""),
+];
+for (const stage of artStages) {
+  const groups = buildNotifyGroups([...registrationState.people.map((person) => person.id), ""].map((id) => previewEntry(id, stage)));
+  const batchHtml = buildNotifyPreviewHtml(groups);
+  const batchArt = previewArtByName(batchHtml);
+  assertCheck(
+    Object.keys(artPeople).every((profile) => batchArt[profile] === `${profile}-${stage}`),
+    `batch notice preview shows each runner's own ${stage} art with the export marker`
+  );
+  assertCheck(
+    [batchArt["generic-a"], batchArt["generic-b"], batchArt["未關聯"]].sort().join() === `${stage}-1,${stage}-1,${stage}-2`,
+    `batch notice preview alternates generic ${stage} art for incomplete or unlinked runners`
+  );
+  assertCheck(
+    groups.every((group) => previewArtByName(buildNotifyPreviewHtml([group]))[group.name]?.endsWith(group.artProfile ? `${group.artProfile}-${stage}` : `${stage}-1`)),
+    `single notice preview picks the same ${stage} art rules`
+  );
+  assertCheck(
+    !batchHtml.includes("A123456789") && !batchHtml.includes(childBirthday) && groups.every((group) => !("nationalId" in group) && !("birthday" in group)),
+    `notice preview keeps ID numbers and birthdays out of the ${stage} cards`
+  );
+}
+
+// 每筆異常資料各成一組，與正常人員同批預覽；另含查無對應人員的 personId。
+const malformedPeople = malformedArtValues.flatMap((value, index) => [
+  previewPerson(`bad-gender-${index}`, value, "2000-01-01"),
+  previewPerson(`bad-birthday-${index}`, "男", value),
+]);
+registrationState.people = [previewPerson("adult-male", "男", "1990-01-01"), ...malformedPeople];
+for (const stage of artStages) {
+  const result = noThrow(() => {
+    const ids = [...registrationState.people.map((person) => person.id), "deleted-person"];
+    return previewArtByName(buildNotifyPreviewHtml(buildNotifyGroups(ids.map((id) => previewEntry(id, stage)))));
+  });
+  assertCheck(
+    result["adult-male"] === `adult-male-${stage}` &&
+      malformedPeople.every((person) => [`${stage}-1`, `${stage}-2`].includes(result[person.name])),
+    `batch notice preview survives malformed people and keeps generic ${stage} art for them`
+  );
+  assertCheck(
+    [`${stage}-1`, `${stage}-2`].includes(result["deleted-person"]),
+    `batch notice preview uses generic ${stage} art when personId matches nobody`
+  );
+}
 
 const failed = checks.filter((check) => !check.ok);
 checks.forEach((check) => {
