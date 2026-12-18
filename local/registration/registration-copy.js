@@ -174,54 +174,6 @@ export function notifyCardPreviewSummary(group) {
   ].join("\n");
 }
 
-export function notifyIcon(name, className = "") {
-  const icons = {
-    race: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="13" height="11" rx="2"></rect><path d="M6.5 3.5v3M13.5 3.5v3M3.5 8.5h13"></path></svg>',
-    record: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="3.5" width="11" height="13" rx="2"></rect><path d="M7.5 8h5M7.5 11h5M7.5 14h4"></path></svg>',
-    shirt: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 5 10 3l3 2 3 1.5-1.5 3-2.5-1V16H8V8.5l-2.5 1L4 6.5 7 5Z"></path></svg>',
-    phone: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.7 4.8c.4-.4 1-.5 1.5-.2l1.6 1c.5.3.7 1 .4 1.5l-.7 1.3a11.5 11.5 0 0 0 2.1 2.1l1.3-.7c.5-.3 1.1-.1 1.5.4l1 1.6c.3.5.2 1.1-.2 1.5l-.7.7c-.7.7-1.7 1-2.7.7-2.3-.7-4.4-2.8-5.1-5.1-.3-1 0-2 .7-2.7l.7-.7Z"></path></svg>',
-    stack: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4 4 7l6 3 6-3-6-3Z"></path><path d="M4 10l6 3 6-3"></path><path d="M4 13l6 3 6-3"></path></svg>',
-    pending: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="6.5"></circle><path d="M10 6.8v3.7l2.3 1.6"></path></svg>',
-    money: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5.2" width="13" height="9.6" rx="2"></rect><circle cx="10" cy="10" r="2.1"></circle><path d="M6 8.2h.01M14 11.8h.01"></path></svg>',
-    person: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="6.6" r="2.6"></circle><path d="M5.2 15.2c1.3-2 3-3 4.8-3 1.8 0 3.5 1 4.8 3"></path></svg>',
-    trophy: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4.5h6v2.1c0 2-1.3 3.8-3 4.5-1.7-.7-3-2.5-3-4.5V4.5Z"></path><path d="M6.8 5H4.8c0 2.1.8 3.4 2.4 4M13.2 5h2c0 2.1-.8 3.4-2.4 4M10 11.2v2.3M7.8 15.5h4.4"></path></svg>',
-    bell: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4.3a3 3 0 0 0-3 3v1.2c0 .9-.3 1.7-.9 2.4l-.8.9h9.4l-.8-.9a3.6 3.6 0 0 1-.9-2.4V7.3a3 3 0 0 0-3-3Z"></path><path d="M8.5 14.3a1.7 1.7 0 0 0 3 0"></path></svg>',
-    open: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11.5 4.5h4v4"></path><path d="M15.3 4.7 9 11"></path><path d="M8.5 5.5h-3a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h7a2 2 0 0 0 2-2v-3"></path></svg>',
-    copy: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="6.2" width="8.3" height="10" rx="2"></rect><path d="M5.2 13.8H5a2 2 0 0 1-2-2V5.5a2 2 0 0 1 2-2h6.3a2 2 0 0 1 2 2v.2"></path></svg>',
-    chevron: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5.5 8 4.5 4.5L14.5 8"></path></svg>',
-  };
-  return `<span class="notify-icon${className ? ` ${className}` : ""}" aria-hidden="true">${icons[name] || ""}</span>`;
-}
-
-export function notifyMetaItem(icon, label, value, tone = "default") {
-  return `
-    <span class="notify-meta-item${tone !== "default" ? ` is-${tone}` : ""}">
-      ${notifyIcon(icon)}
-      <span>${escapeHtml(label)} ${escapeHtml(value)}</span>
-    </span>
-  `;
-}
-
-export function notifySummaryItem(icon, label, value, tone = "default") {
-  return `
-    <span class="notify-summary-item${tone !== "default" ? ` is-${tone}` : ""}">
-      <span class="notify-summary-item-head">
-        ${notifyIcon(icon)}
-        <span>${escapeHtml(label)}</span>
-      </span>
-      <b>${escapeHtml(value)}</b>
-    </span>
-  `;
-}
-
-export function notifySummaryFacts(group) {
-  const facts = [];
-  facts.push(notifySummaryItem("person", "報名進度", `${group.registeredCount} / ${group.entries.length}`));
-  facts.push(notifySummaryItem("stack", "涵蓋賽事", `${group.raceCount} 場`));
-  facts.push(notifySummaryItem("race", "檔期", notifyRangeLabel(group), "date"));
-  return facts.join("");
-}
-
 export function notifyRangeLabel(group) {
   const dated = group.entries
     .map((entry) => String(entry.raceDate || "").slice(0, 10))

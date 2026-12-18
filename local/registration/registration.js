@@ -1,18 +1,14 @@
-import { savedWorkspaceView, savedSidebarCollapsed, setSidebarCollapsed, restoreNotifyPreferences, restorePageSizePreferences, loadNotifyPresets, loadRaces, loadPrivateData } from "./registration-data.js";
-import { renderAll } from "./registration-render.js";
+import { savedWorkspaceView, restoreNotifyPreferences, restorePageSizePreferences, loadNotifyPresets, loadRaces, loadPrivateData } from "./registration-data.js";
+import { renderAll, entryTimeBucket } from "./registration-render.js";
 import { workspaceViewFromHash, wireEvents, resetEntryForm, showStatus, showNotifyStatus } from "./registration-actions.js";
 
 export const DATA_VERSION = "20260714-registration-workspace2";
-
-export const SELECTED_RACE_STORAGE_KEY = "runner.registration.selectedRaceId";
 
 export const WORKSPACE_VIEW_STORAGE_KEY = "runner.registration.workspaceView";
 
 export const NOTIFY_PREFS_STORAGE_KEY = "runner.registration.notifyPrefs";
 
 export const NOTIFY_PRESETS_STORAGE_KEY = "runner.registration.notifyPresets";
-
-export const SIDEBAR_COLLAPSED_STORAGE_KEY = "runner.registration.sidebarCollapsed";
 
 export const PAGE_SIZE_PREFS_STORAGE_KEY = "runner.registration.pageSizePreferences";
 
@@ -51,15 +47,11 @@ export const state = {
   entryPersonDetailsEntryId: "",
   focusEntryId: "",
   workspaceView: "overview",
-  sidebarCollapsed: false,
-  overviewShowAllActive: false,
-  overviewShowAllPeople: false,
   notifyScope: "active",
   notifyQuery: "",
   notifyProgress: "all",
   notifySelectedRaceKeys: new Set(),
   notifySelectedPersonIds: new Set(),
-  notifyDensity: "compact",
   notifyCollapsedGroups: new Set(),
   notifyWorkspacePrimed: false,
   notifyPresets: [],
@@ -67,18 +59,12 @@ export const state = {
   loadState: "idle",
   loadError: "",
   pendingEntryReturn: false,
-  pendingWorkbenchReturn: false,
 };
 
 export const els = {
   raceSearch: document.querySelector("#race-search"),
   raceSelect: document.querySelector("#race-select"),
   raceSelectHints: document.querySelector("#race-select-hints"),
-  useSelectedRace: document.querySelector("#use-selected-race"),
-  exportSelectedRacePayments: document.querySelector("#export-selected-race-payments"),
-  exportSelectedRacePaymentHtml: document.querySelector("#export-selected-race-payment-html"),
-  racePicker: document.querySelector("#race-picker"),
-  sidebarCollapseToggle: document.querySelector("#sidebar-collapse-toggle"),
   peopleList: document.querySelector("#people-list"),
   peoplePagination: document.querySelector("#people-pagination"),
   peopleBulkToolbar: document.querySelector("#people-bulk-toolbar"),
@@ -131,8 +117,6 @@ export const els = {
   notifyPresetSelect: document.querySelector("#notify-preset-select"),
   notifyPresetSave: document.querySelector("#notify-preset-save"),
   notifyPresetDelete: document.querySelector("#notify-preset-delete"),
-  notifyDensityComfortable: document.querySelector("#notify-density-comfortable"),
-  notifyDensityCompact: document.querySelector("#notify-density-compact"),
   notifyExpandAll: document.querySelector("#notify-expand-all"),
   notifyCollapseAll: document.querySelector("#notify-collapse-all"),
   notifyStatusMessage: document.querySelector("#notify-status-message"),
@@ -143,19 +127,18 @@ export const els = {
   notifyResults: document.querySelector("#notify-results"),
   workspaceViewTabs: document.querySelector("#workspace-view-tabs"),
   workspaceViews: [...document.querySelectorAll("[data-workspace-panel]")],
-  overviewSelectedRace: document.querySelector("#overview-selected-race"),
   overviewActiveGroups: document.querySelector("#overview-active-groups"),
-  overviewToggleActiveGroups: document.querySelector("#overview-toggle-active-groups"),
   exportData: document.querySelector("#export-data"),
   importData: document.querySelector("#import-data"),
   exportBatchData: document.querySelector("#export-batch-data"),
   importBatchData: document.querySelector("#import-batch-data"),
   batchImportPreview: document.querySelector("#batch-import-preview"),
   entryStatusMessage: document.querySelector("#entry-status-message"),
-  summaryRaces: document.querySelector("#summary-races"),
-  summaryPeople: document.querySelector("#summary-people"),
-  summaryPending: document.querySelector("#summary-pending"),
-  summaryUnpaid: document.querySelector("#summary-unpaid"),
+  entryDrawer: document.querySelector("#entry-drawer"),
+  entryDrawerTitle: document.querySelector("#entry-drawer-title"),
+  entryRaceSource: document.querySelector("#entry-race-source"),
+  personDrawer: document.querySelector("#person-drawer"),
+  personDrawerTitle: document.querySelector("#person-drawer-title"),
   personForm: document.querySelector("#person-form"),
   personId: document.querySelector("#person-id"),
   personName: document.querySelector("#person-name"),
@@ -220,8 +203,12 @@ export function showToast(message, kind = "success") {
   if (!host) {
     host = document.createElement("div");
     host.id = "toast-host";
+    host.popover = "manual";
     document.body.appendChild(host);
   }
+  // 重新開啟才會疊在抽屜與確認視窗之上。
+  if (host.matches(":popover-open")) host.hidePopover();
+  host.showPopover();
   const toast = document.createElement("div");
   toast.className = `toast-item ${kind}`;
   toast.textContent = message;
@@ -268,7 +255,7 @@ export function updateLastSavedIndicator() {
     return;
   }
   const time = formatSavedTime(state.lastKnownUpdatedAt);
-  els.lastSavedIndicator.textContent = time ? `已同步・${time}` : "";
+  els.lastSavedIndicator.textContent = time ? `最後儲存 ${time}` : "";
 }
 
 export function escapeHtml(value) {
@@ -353,19 +340,19 @@ function isCompactViewport() {
 export async function init() {
   try {
     state.workspaceView = workspaceViewFromHash() || savedWorkspaceView();
-    state.sidebarCollapsed = savedSidebarCollapsed();
     restoreNotifyPreferences();
     restorePageSizePreferences();
     state.notifyPresets = loadNotifyPresets();
     state.loadState = "loading";
     await Promise.all([loadRaces(), loadPrivateData()]);
     state.loadState = "ready";
+    // 沒有未開賽的報名時，直接顯示歷史紀錄，不要給一張空表。
+    if (state.entries.length && !state.entries.some((entry) => entryTimeBucket(entry) === "active")) state.entryScope = "history";
     els.notifyScope.value = state.notifyScope;
     els.notifySearch.value = state.notifyQuery;
     els.notifyProgress.value = state.notifyProgress;
     renderAll();
     updateLastSavedIndicator();
-    setSidebarCollapsed(state.sidebarCollapsed);
     wireEvents();
     resetEntryForm();
   } catch (error) {

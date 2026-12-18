@@ -2,11 +2,9 @@ import {
   state,
   els,
   DATA_VERSION,
-  SELECTED_RACE_STORAGE_KEY,
   WORKSPACE_VIEW_STORAGE_KEY,
   NOTIFY_PREFS_STORAGE_KEY,
   NOTIFY_PRESETS_STORAGE_KEY,
-  SIDEBAR_COLLAPSED_STORAGE_KEY,
   PAGE_SIZE_PREFS_STORAGE_KEY,
   PEOPLE_PAGE_SIZE,
   ENTRY_GROUP_PAGE_SIZE,
@@ -21,22 +19,6 @@ import { renderAll } from "./registration-render.js";
 import { showStatus } from "./registration-actions.js";
 import { DEMO_MODE, demoRegistrationData } from "./registration-demo.js";
 
-export function savedSelectedRaceId() {
-  try {
-    return localStorage.getItem(SELECTED_RACE_STORAGE_KEY) || "";
-  } catch {
-    return "";
-  }
-}
-
-export function saveSelectedRaceId(value) {
-  try {
-    localStorage.setItem(SELECTED_RACE_STORAGE_KEY, String(value || ""));
-  } catch {
-    // The picker still works if browser storage is unavailable.
-  }
-}
-
 export function saveWorkspaceView(value) {
   try {
     localStorage.setItem(WORKSPACE_VIEW_STORAGE_KEY, String(value || "overview"));
@@ -50,26 +32,6 @@ export function savedWorkspaceView() {
     return localStorage.getItem(WORKSPACE_VIEW_STORAGE_KEY) || "overview";
   } catch {
     return "overview";
-  }
-}
-
-export function savedSidebarCollapsed() {
-  try {
-    return localStorage.getItem(SIDEBAR_COLLAPSED_STORAGE_KEY) === "true";
-  } catch {
-    return false;
-  }
-}
-
-export function setSidebarCollapsed(collapsed) {
-  state.sidebarCollapsed = Boolean(collapsed);
-  document.body.classList.toggle("registration-sidebar-collapsed", state.sidebarCollapsed);
-  els.sidebarCollapseToggle?.setAttribute("aria-expanded", String(!state.sidebarCollapsed));
-  els.sidebarCollapseToggle?.setAttribute("title", state.sidebarCollapsed ? "展開賽事側欄" : "收合賽事側欄");
-  try {
-    localStorage.setItem(SIDEBAR_COLLAPSED_STORAGE_KEY, String(state.sidebarCollapsed));
-  } catch {
-    // Sidebar preference is non-essential and must not affect registration data.
   }
 }
 
@@ -100,7 +62,6 @@ export function saveNotifyPreferences() {
       scope: state.notifyScope,
       query: state.notifyQuery,
       progress: state.notifyProgress,
-      density: state.notifyDensity,
       selectedRaceKeys: [...state.notifySelectedRaceKeys],
       selectedPersonIds: [...state.notifySelectedPersonIds],
       collapsedGroups: [...state.notifyCollapsedGroups],
@@ -121,7 +82,6 @@ export function restoreNotifyPreferences() {
     state.notifyScope = ["active", "all", "history"].includes(parsed.scope) ? parsed.scope : "active";
     state.notifyQuery = String(parsed.query || "").trim().toLowerCase();
     state.notifyProgress = typeof parsed.progress === "string" ? parsed.progress : "all";
-    state.notifyDensity = parsed.density === "comfortable" ? "comfortable" : "compact";
     state.notifySelectedRaceKeys = new Set(normalizeArray(parsed.selectedRaceKeys).map((value) => String(value || "")));
     state.notifySelectedPersonIds = new Set(normalizeArray(parsed.selectedPersonIds).map((value) => String(value || "")));
     state.notifyCollapsedGroups = new Set(normalizeArray(parsed.collapsedGroups).map((value) => String(value || "")));
@@ -176,6 +136,12 @@ export async function loadRaces() {
   state.filteredRaces = state.races.filter(isSelectableRace);
 }
 
+let saved = { people: [], entries: [] };
+
+function rememberSaved() {
+  saved = { people: [...state.people], entries: [...state.entries] };
+}
+
 export async function loadPrivateData() {
   let data;
   if (DEMO_MODE) {
@@ -195,6 +161,7 @@ export async function loadPrivateData() {
     distance: normalizeDistanceValue(entry.distance),
   })).sort((a, b) => String(a.raceDate || "").localeCompare(String(b.raceDate || "")));
   state.lastKnownUpdatedAt = data.updatedAt || null;
+  rememberSaved();
 }
 
 export async function savePrivateData() {
@@ -219,7 +186,16 @@ export async function savePrivateData() {
 export async function persistAndRender(message) {
   state.people.sort((a, b) => String(a.name || "").localeCompare(String(b.name || "")));
   state.entries.sort((a, b) => String(a.raceDate || "").localeCompare(String(b.raceDate || "")) || String(a.raceName || "").localeCompare(String(b.raceName || "")));
-  await savePrivateData();
+  try {
+    await savePrivateData();
+  } catch (error) {
+    // 寫入失敗時畫面要回到檔案裡真正的內容，不能看起來像已經存好。
+    state.people = [...saved.people];
+    state.entries = [...saved.entries];
+    renderAll();
+    throw error;
+  }
+  rememberSaved();
   renderAll();
   updateLastSavedIndicator();
   showStatus(message, "success");

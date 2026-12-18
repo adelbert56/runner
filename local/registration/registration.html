@@ -14,7 +14,7 @@
     <link rel="apple-touch-icon" sizes="180x180" href="/site/assets/apple-touch-icon.png?v=20260630-registration-notify1">
     <link rel="stylesheet" href="/site/styles.css?v=20260701-registration-notify8">
     <link rel="stylesheet" href="./registration.css?v=20260824-ux5">
-    <link rel="stylesheet" href="./registration-system.css?v=20261218-workbench1">
+    <link rel="stylesheet" href="./registration-system.css?v=20261218-layout2">
   </head>
   <body class="registration-page">
     <header class="site-header">
@@ -42,26 +42,17 @@
 
     <p class="registration-demo-banner" id="registration-demo-banner" hidden>示範模式：以下是虛構資料，操作不會寫入你的報名檔，重新整理就會重置。</p>
     <main class="registration-app">
-      <section class="registration-hero" aria-labelledby="registration-page-title">
-        <div class="registration-hero-copy">
-          <p class="eyebrow">個人資料工作區</p>
-          <h1 id="registration-page-title">本機報名管理</h1>
-          <p class="registration-hero-description">
-            集中管理隊員、報名與繳費；資料只留在這台電腦，不會進到公開站台。
-          </p>
-          <p class="registration-storage-line"><span>儲存位置</span><code>runner/報名管理/報名管理資料.json</code></p>
-          <p class="last-saved-indicator" id="last-saved-indicator"></p>
+      <header class="registration-hero">
+        <div>
+          <h1 id="registration-page-title">報名管理</h1>
+          <p class="registration-hero-description">資料只留在這台電腦。<span class="last-saved-indicator" id="last-saved-indicator"></span></p>
         </div>
-        <details class="registration-data-tools">
-          <summary>Excel 與備份</summary>
-        <aside class="registration-hero-actions" aria-label="資料工具">
-          <div class="hero-actions-heading">
-            <span class="hero-actions-icon" aria-hidden="true">↺</span>
-            <div>
-              <p class="hero-actions-label">備份與匯出</p>
-              <p class="hero-actions-note">Excel 可批次修改團員與報名資料；JSON 保留給完整備份與還原。</p>
-            </div>
-          </div>
+        <div class="registration-hero-buttons">
+          <details class="registration-data-tools">
+            <summary>Excel 與備份</summary>
+            <div class="registration-hero-actions">
+              <p class="hero-actions-note">Excel 可批次修改隊員與報名，套用前會先預覽。JSON 用於完整備份與還原。</p>
+              <p class="registration-storage-line"><span>儲存位置</span><code>runner/報名管理/報名管理資料.json</code></p>
           <button type="button" class="primary-action hero-data-action" id="export-data"><span>建立備份</span><small>JSON</small></button>
           <button type="button" class="secondary-action hero-data-action" id="export-batch-data"><span>匯出</span><small>Excel</small></button>
           <label class="secondary-action file-action">
@@ -73,93 +64,20 @@
             <input id="import-data" type="file" accept="application/json">
           </label>
           <div id="batch-import-preview" class="batch-import-preview" hidden aria-live="polite"></div>
-        </aside>
-        </details>
-      </section>
-
-      <section class="registration-layout">
-        <aside class="panel race-picker-panel workspace-sidebar">
-          <div class="panel-heading compact-heading sidebar-header">
-            <div>
-              <p class="eyebrow">賽事來源</p>
-              <h2>帶入賽事</h2>
-              <p class="sidebar-intro">先選賽事，再決定要帶入、輸出或開啟外部報名站。</p>
             </div>
-            <button class="icon-action sidebar-collapse-toggle" type="button" id="sidebar-collapse-toggle" aria-expanded="true" aria-controls="race-picker" aria-label="收合賽事側欄" title="收合賽事側欄">
-              <svg aria-hidden="true" viewBox="0 0 20 20" focusable="false"><path d="m12 4-6 6 6 6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/></svg>
-            </button>
-          </div>
-          <section class="sidebar-group">
-            <div class="sidebar-group-title">搜尋</div>
-            <input id="race-search" type="search" placeholder="搜尋賽事名稱、地點、距離">
-          </section>
-          <section class="sidebar-group">
-            <div class="sidebar-group-title">選擇與帶入</div>
-            <div class="race-select-box">
-              <label>
-                <span>選擇賽事</span>
-                <select id="race-select">
-                  <option value="">賽事整理中...</option>
-                </select>
-              </label>
-              <div id="race-select-hints" class="race-select-hints" aria-live="polite"></div>
-              <button class="primary-action" type="button" id="use-selected-race">帶入賽事</button>
-            </div>
-          </section>
-          <section class="sidebar-group">
-            <div class="sidebar-group-title">繳費確認輸出</div>
-            <div class="sidebar-actions-grid">
-              <button class="secondary-action" type="button" id="export-selected-race-payment-html">開啟繳費確認分頁</button>
-              <button class="ghost-action" type="button" id="export-selected-race-payments">匯出繳費確認 CSV</button>
-            </div>
-          </section>
-        </aside>
+          </details>
+          <button class="primary-action" type="button" data-new-entry>新增報名</button>
+        </div>
+      </header>
 
-        <section class="registration-main">
-          <section class="registration-dashboard-shell">
-            <section class="registration-command-bar" aria-label="報名工作台">
-              <div class="registration-command-copy">
-                <p class="eyebrow">報名工作台</p>
-                <h2>先處理待辦，再管理資料</h2>
-                <p>待報名、待繳費與通知會集中在總覽；需要完整資料時，再進入對應工作頁。</p>
-              </div>
-              <div class="registration-command-metrics" aria-label="目前工作狀態">
-                <button type="button" class="command-metric is-warning" data-open-pending>
-                  <svg class="command-metric-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/></svg>
-                  <span>待處理</span>
-                  <strong id="summary-pending">0</strong>
-                  <small class="command-metric-caption" id="summary-pending-caption"></small>
-                </button>
-                <button type="button" class="command-metric is-danger" data-open-unpaid>
-                  <svg class="command-metric-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M3 10h18" stroke="currentColor" stroke-width="1.8"/></svg>
-                  <span>待繳費</span>
-                  <strong id="summary-unpaid">0</strong>
-                  <small class="command-metric-caption" id="summary-unpaid-caption"></small>
-                </button>
-                <button type="button" class="command-metric" data-open-view="people">
-                  <svg class="command-metric-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="9" cy="8" r="3" stroke="currentColor" stroke-width="1.8"/><path d="M4 19c0-3 2.5-5 5-5s5 2 5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="17" cy="9" r="2.4" stroke="currentColor" stroke-width="1.6"/></svg>
-                  <span>人員名單</span>
-                  <strong id="summary-people">0</strong>
-                  <small class="command-metric-caption">活躍隊員</small>
-                </button>
-                <div class="command-metric is-passive">
-                  <svg class="command-metric-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 21V4a1 1 0 011-1h9l6 6v12a1 1 0 01-1 1H5a1 1 0 01-1-1z" stroke="currentColor" stroke-width="1.6"/><path d="M14 3v6h6" stroke="currentColor" stroke-width="1.6"/></svg>
-                  <span>可報名賽事</span>
-                  <strong id="summary-races">0</strong>
-                  <small class="command-metric-caption">已帶入賽事庫</small>
-                </div>
-              </div>
-              <div class="workspace-tabs" id="workspace-view-tabs" role="tablist" aria-label="報名工作區">
-                <button type="button" class="workspace-tab active" id="workspace-tab-overview" role="tab" aria-selected="true" aria-controls="workspace-overview" data-workspace-view="overview">待辦總覽</button>
-                <button type="button" class="workspace-tab" id="workspace-tab-people" role="tab" aria-selected="false" aria-controls="workspace-people" data-workspace-view="people">人員</button>
-                <button type="button" class="workspace-tab" id="workspace-tab-entries" role="tab" aria-selected="false" aria-controls="workspace-entries" data-workspace-view="entries">報名</button>
-                <button type="button" class="workspace-tab" id="workspace-tab-notify" role="tab" aria-selected="false" aria-controls="workspace-notify" data-workspace-view="notify">通知</button>
-              </div>
-            </section>
-          </section>
+      <div class="workspace-tabs" id="workspace-view-tabs" role="tablist" aria-label="報名工作區">
+        <button type="button" class="workspace-tab active" id="workspace-tab-overview" role="tab" aria-selected="true" aria-controls="workspace-overview" data-workspace-view="overview">待辦 <span class="tab-count" id="tab-count-overview"></span></button>
+        <button type="button" class="workspace-tab" id="workspace-tab-entries" role="tab" aria-selected="false" aria-controls="workspace-entries" data-workspace-view="entries">報名紀錄 <span class="tab-count" id="tab-count-entries"></span></button>
+        <button type="button" class="workspace-tab" id="workspace-tab-people" role="tab" aria-selected="false" aria-controls="workspace-people" data-workspace-view="people">隊員 <span class="tab-count" id="tab-count-people"></span></button>
+        <button type="button" class="workspace-tab" id="workspace-tab-notify" role="tab" aria-selected="false" aria-controls="workspace-notify" data-workspace-view="notify">通知</button>
+      </div>
 
-          <section class="workspace-views">
-            <section class="workspace-view workspace-view-active" id="workspace-overview" role="tabpanel" aria-labelledby="workspace-tab-overview" data-workspace-panel="overview">
+      <section class="workspace-view workspace-view-active" id="workspace-overview" role="tabpanel" aria-labelledby="workspace-tab-overview" data-workspace-panel="overview">
               <div class="registration-workbench" id="registration-workbench">
                 <div class="workbench-head">
                   <div id="workbench-filters" class="workbench-filters" role="group" aria-label="篩選待辦"></div>
@@ -186,134 +104,96 @@
                   </form>
                 </dialog>
               </div>
-              <div class="overview-grid overview-workspace-grid">
-                <article class="panel panel-block overview-context-panel">
-                  <div class="panel-heading compact-heading">
-                    <div>
-                      <p class="eyebrow">目前情境</p>
-                      <h2>鎖定賽事</h2>
-                    </div>
-                  </div>
-                  <div id="overview-selected-race" class="overview-selected-race">
-                    <div class="empty-state">請先從左側選一場賽事。</div>
-                  </div>
-                </article>
+        <section class="panel workbench-box" aria-labelledby="overview-races-title">
+          <div class="workbench-list-head">
+            <h2 id="overview-races-title">賽事進度</h2>
+            <button class="secondary-action" type="button" data-open-view="entries">查看報名紀錄</button>
+          </div>
+          <ul id="overview-active-groups" class="race-progress-list"></ul>
+        </section>
+      </section>
 
-                <article class="panel panel-block overview-wide-panel">
-                  <div class="panel-heading compact-heading">
-                    <div>
-                      <p class="eyebrow">進行中</p>
-                      <h2>近期賽事</h2>
-                    </div>
-                    <button class="ghost-action" type="button" id="overview-toggle-active-groups" data-toggle-overview-active aria-expanded="false">查看全部報名</button>
+      <section class="workspace-view" id="workspace-entries" role="tabpanel" aria-labelledby="workspace-tab-entries" data-workspace-panel="entries" hidden>
+        <section class="panel workbench-box registration-records">
+                  <div class="list-tabs" id="entries-scope-tabs" role="tablist" aria-label="報名紀錄範圍">
+                    <button type="button" class="tab-button active" role="tab" id="entries-scope-tab-active" aria-selected="true" aria-controls="entries-list" tabindex="0" data-entry-scope="active">目前賽事</button>
+                    <button type="button" class="tab-button" role="tab" id="entries-scope-tab-history" aria-selected="false" aria-controls="entries-list" tabindex="-1" data-entry-scope="history">歷史紀錄</button>
+                    <button type="button" class="tab-button" role="tab" id="entries-scope-tab-all" aria-selected="false" aria-controls="entries-list" tabindex="-1" data-entry-scope="all">全部</button>
                   </div>
-                  <div id="overview-active-groups" class="overview-list">
-                    <div class="empty-state">尚未建立目前賽事報名。</div>
-                  </div>
-                </article>
-              </div>
-            </section>
-
-            <section class="workspace-view" id="workspace-people" role="tabpanel" aria-labelledby="workspace-tab-people" data-workspace-panel="people" hidden>
-              <div class="split-layout">
-                <section class="panel panel-block sticky-panel">
-                  <div class="panel-heading compact-heading">
-                    <div>
-                      <p class="eyebrow">人員資料</p>
-                      <h2>新增／編輯人員</h2>
-                    </div>
-                  </div>
-                  <form id="person-form" class="data-form">
-                    <input type="hidden" id="person-id">
-                    <div class="form-section-head">
-                      <div>
-                        <p class="eyebrow">基本資料</p>
-                        <strong>建立可報名的隊員資料</strong>
-                      </div>
-                      <span class="panel-tip">必填</span>
-                    </div>
-                    <div class="field-grid three">
-                      <label>
-                        <span>姓名 <b aria-hidden="true">*</b></span>
-                        <input id="person-name" required>
-                      </label>
-                      <label>
-                        <span>性別 <b aria-hidden="true">*</b></span>
-                        <select id="person-gender" required>
-                          <option value="">請選擇</option>
-                          <option>男</option>
-                          <option>女</option>
-                          <option>其他</option>
-                        </select>
-                      </label>
-                      <label>
-                        <span>衣服尺寸 <b aria-hidden="true">*</b></span>
-                        <select id="person-shirt-size" required>
-                          <option value="">請選擇</option>
-                          <option>XS</option>
-                          <option>S</option>
-                          <option>M</option>
-                          <option>L</option>
-                          <option>XL</option>
-                          <option>2XL</option>
-                          <option>3XL</option>
-                          <option>童裝</option>
-                        </select>
-                      </label>
-                    </div>
-                    <p class="form-completion-summary" id="person-profile-progress" aria-live="polite"></p>
-                    <details class="workspace-form-details" id="person-required-details" open>
-                      <summary>
-                        <span>聯絡與緊急資訊 <b aria-hidden="true">*</b></span>
-                        <small>首次建立時必填</small>
-                      </summary>
-                      <div class="workspace-form-details-body">
-                        <div class="field-grid three">
-                          <label>
-                            <span>手機 <b aria-hidden="true">*</b></span>
-                            <input id="person-phone" required inputmode="tel">
-                            <small class="field-error" id="person-phone-error"></small>
-                          </label>
-                          <label>
-                            <span>身分證號碼 <b aria-hidden="true">*</b></span>
-                            <input id="person-national-id" required autocomplete="off">
-                            <small class="field-error" id="person-national-id-error"></small>
-                          </label>
-                          <label>
-                            <span>出生年月日 <b aria-hidden="true">*</b></span>
-                            <input id="person-birthday" type="date" required>
-                          </label>
-                        </div>
-                        <div class="field-grid three">
-                          <label>
-                            <span>緊急聯絡人 <b aria-hidden="true">*</b></span>
-                            <input id="person-emergency-name" required>
-                          </label>
-                          <label>
-                            <span>關係 <b aria-hidden="true">*</b></span>
-                            <input id="person-emergency-relationship" required>
-                          </label>
-                          <label>
-                            <span>緊急聯絡人手機 <b aria-hidden="true">*</b></span>
-                            <input id="person-emergency-phone" required inputmode="tel">
-                          </label>
-                        </div>
+                  <div id="entries-history-summary" class="history-summary"></div>
+                  <div class="list-toolbar entries-toolbar">
+                    <input id="entries-search" type="search" placeholder="搜尋賽事、人員、距離、地點">
+                    <select id="entries-filter-year">
+                      <option value="all">全部年份</option>
+                    </select>
+                    <select id="entries-filter-person">
+                      <option value="">全部人員</option>
+                    </select>
+                    <details class="entries-advanced-filters">
+                      <summary>更多篩選</summary>
+                      <div class="entries-advanced-filter-menu">
+                        <label>進度
+                          <select id="entries-filter-progress">
+                            <option value="all">全部進度</option>
+                            <option value="pending">只看未完成</option>
+                            <option value="complete">只看已完成</option>
+                          </select>
+                        </label>
+                        <label>狀態
+                          <select id="entries-filter-status">
+                            <option value="">全部狀態</option>
+                            <option value="待報名">待報名</option>
+                            <option value="待確認">待確認</option>
+                            <option value="尚未開報">尚未開報</option>
+                            <option value="可報名">可報名</option>
+                            <option value="已報名未繳費">已報名未繳費</option>
+                            <option value="已完成">已完成</option>
+                            <option value="已截止">已截止</option>
+                            <option value="停辦">停辦</option>
+                            <option value="停賽">停賽</option>
+                            <option value="取消">取消</option>
+                          </select>
+                        </label>
                       </div>
                     </details>
-                    <div class="form-actions">
-                      <button class="primary-action" type="submit">儲存人員</button>
-                      <button class="ghost-action" type="button" id="person-reset">清空</button>
-                    </div>
-                  </form>
-                </section>
+                    <button class="ghost-action" type="button" id="entries-filter-reset">清空篩選</button>
+                  </div>
+                  <div class="bulk-toolbar" id="entries-bulk-toolbar" hidden>
+                    <span class="bulk-toolbar-count"></span>
+                    <button type="button" class="secondary-action" id="entries-bulk-mark-registered">標示已報名</button>
+                    <button type="button" class="secondary-action" id="entries-bulk-mark-paid">標示已繳費</button>
+                    <button type="button" class="secondary-action" id="entries-bulk-status">批次更新狀態</button>
+                    <button type="button" class="secondary-action danger-action" id="entries-bulk-delete">刪除已選</button>
+                    <button type="button" class="ghost-action" id="entries-bulk-clear">清除選取</button>
+                  </div>
+                  <div class="bulk-status-panel" id="entries-bulk-status-panel" hidden>
+                    <label class="checkbox-field"><span>是否報名</span><input id="bulk-status-registered" type="checkbox"></label>
+                    <label class="checkbox-field"><span>是否繳費</span><input id="bulk-status-paid" type="checkbox"></label>
+                    <label><span>金額</span><input id="bulk-status-amount" type="number" min="0" step="1"></label>
+                    <label><span>繳費日期</span><input id="bulk-status-date" type="date"></label>
+                    <label><span>付款方式</span>
+                      <select id="bulk-status-method">
+                        <option value="">未設定</option>
+                        <option>信用卡</option>
+                        <option>ATM轉帳</option>
+                        <option>超商</option>
+                        <option>現金</option>
+                        <option>其他</option>
+                      </select>
+                    </label>
+                    <button type="button" class="primary-action" id="entries-bulk-status-apply">套用到已選</button>
+                  </div>
+                  <div id="entries-list" class="list-shell" role="tabpanel" aria-labelledby="entries-scope-tab-active entries-scope-tab-history entries-scope-tab-all">
+                    <div class="empty-state">尚未建立報名紀錄</div>
+                  </div>
+                  <div id="entries-pagination" class="list-pagination"></div>
+        </section>
+      </section>
 
-                <section class="panel panel-block people-list-panel">
-                  <div class="panel-heading people-list-heading">
-                    <div>
-                      <p class="eyebrow">隊員資料</p>
-                      <h2>隊員名單</h2>
-                      <p class="panel-subtitle">管理隊員基本資料、賽事進度與待處理事項</p>
-                    </div>
+      <section class="workspace-view" id="workspace-people" role="tabpanel" aria-labelledby="workspace-tab-people" data-workspace-panel="people" hidden>
+                <section class="panel workbench-box people-records">
+                  <div class="workbench-list-head">
+                    <h2>隊員名單</h2>
                     <div class="people-list-controls">
                       <button class="primary-action people-add-action" type="button" id="people-add">新增隊員</button>
                       <details class="people-filter-menu" id="people-filter-menu">
@@ -340,30 +220,102 @@
                   </div>
                   <div id="people-pagination" class="list-pagination"></div>
                 </section>
-              </div>
-            </section>
+      </section>
 
-            <section class="workspace-view" id="workspace-entries" role="tabpanel" aria-labelledby="workspace-tab-entries" data-workspace-panel="entries" hidden>
-              <div class="split-layout entries-layout">
-                <section class="panel panel-block sticky-panel">
-                  <div class="panel-heading compact-heading">
-                    <div>
-                      <p class="eyebrow">報名表單</p>
-                      <h2>建立 / 編輯報名</h2>
-                    </div>
-                    <span class="panel-tip">一人一賽事一筆</span>
+      <section class="workspace-view" id="workspace-notify" role="tabpanel" aria-labelledby="workspace-tab-notify" data-workspace-panel="notify" hidden>
+        <section class="panel workbench-box notify-filters" aria-labelledby="notify-filter-title">
+          <div class="workbench-list-head">
+            <h2 id="notify-filter-title">選擇通知對象</h2>
+            <div class="notify-presets">
+              <select id="notify-preset-select" aria-label="常用篩選"><option value="">套用常用篩選…</option></select>
+              <button class="secondary-action" type="button" id="notify-preset-save">儲存篩選</button>
+              <button class="secondary-action danger-action" type="button" id="notify-preset-delete">刪除</button>
+            </div>
+          </div>
+                  <div class="notify-fields">
+                    <label>
+                      <span>範圍</span>
+                      <select id="notify-scope">
+                        <option value="active">目前賽事</option>
+                        <option value="all">全部</option>
+                        <option value="history">歷史紀錄</option>
+                      </select>
+                    </label>
+                    <label>
+                      <span>關鍵字</span>
+                      <input id="notify-search" type="search" placeholder="姓名、賽事、距離、備註、尺寸">
+                    </label>
+                    <label>
+                      <span>進度</span>
+                      <select id="notify-progress">
+                        <option value="all">全部</option>
+                        <option value="pending">只看未完成</option>
+                        <option value="unpaid">只看未繳費</option>
+                        <option value="registered">只看已報名</option>
+                        <option value="unregistered">只看未報名</option>
+                        <option value="complete">只看已完成</option>
+                      </select>
+                    </label>
                   </div>
+          <div class="notify-pickers">
+            <details class="notify-race-picker"><summary>指定賽事</summary>
+              <div class="notify-picker-actions"><button class="secondary-action" type="button" id="notify-races-all">全選</button><button class="secondary-action" type="button" id="notify-races-clear">清空</button></div>
+                    <div id="notify-race-list" class="notify-chip-list">
+                      <div class="empty-state">尚無賽事資料</div>
+                    </div>
+            </details>
+            <details class="notify-people-picker"><summary>指定隊員</summary>
+              <div class="notify-picker-actions"><button class="secondary-action" type="button" id="notify-people-all">全選</button><button class="secondary-action" type="button" id="notify-people-clear">清空</button></div>
+                    <div id="notify-people-list" class="notify-chip-list">
+                      <div class="empty-state">尚未建立人員</div>
+                    </div>
+            </details>
+          </div>
+        </section>
+        <section class="panel workbench-box" aria-labelledby="notify-results-title">
+          <div class="workbench-list-head">
+            <h2 id="notify-results-title">通知清單</h2>
+            <div class="notify-batch-actions">
+              <button class="secondary-action" type="button" id="notify-reset">清空篩選</button>
+              <button class="secondary-action" type="button" id="notify-open-preview">開啟通知分頁</button>
+              <button class="primary-action" type="button" id="notify-copy-batch">複製全部通知</button>
+            </div>
+          </div>
+          <dl class="notify-totals">
+            <div><dt>隊員</dt><dd id="notify-summary-people">0</dd></div>
+            <div><dt>賽事</dt><dd id="notify-summary-races">0</dd></div>
+            <div><dt>待處理</dt><dd id="notify-summary-pending">0</dd></div>
+            <div><dt>待收金額</dt><dd id="notify-summary-unpaid">0</dd></div>
+          </dl>
+          <div class="notify-view-actions">
+            <button class="ghost-action" type="button" id="notify-expand-all">全部展開</button>
+            <button class="ghost-action" type="button" id="notify-collapse-all">全部收合</button>
+          </div>
+          <div id="notify-status-message" class="status-message" aria-live="polite"></div>
+          <div id="notify-results" class="notify-results-shell"><div class="empty-state">尚未建立報名紀錄</div></div>
+        </section>
+      </section>
+    </main>
+
+    <dialog class="registration-drawer" id="entry-drawer" aria-labelledby="entry-drawer-title">
+      <div class="drawer-head"><h2 id="entry-drawer-title">新增報名</h2><button class="secondary-action" type="button" data-close-drawer>關閉</button></div>
+      <div id="entry-status-message" class="status-message" aria-live="polite"></div>
               <form id="entry-form" class="data-form">
                 <input type="hidden" id="entry-id">
+                <section class="entry-race-source" id="entry-race-source">
+                  <label><span>選擇賽事</span><select id="race-select"><option value="">賽事讀取中</option></select></label>
+                  <label><span>篩選賽事清單</span><input id="race-search" type="search" placeholder="名稱、地點或距離"></label>
+                  <div id="race-select-hints" class="race-select-hints" aria-live="polite"></div>
+                </section>
                 <ol class="entry-workflow" id="entry-workflow" aria-label="建立報名流程">
                   <li class="entry-workflow-step is-active" data-entry-workflow-step="people"><span>1</span><div><strong>選擇隊員</strong><small id="entry-workflow-people-note">可多人建立</small></div></li>
-                  <li class="entry-workflow-step" data-entry-workflow-step="distance"><span>2</span><div><strong>選擇組別</strong><small id="entry-workflow-distance-note">帶入賽事後選擇</small></div></li>
+                  <li class="entry-workflow-step" data-entry-workflow-step="distance"><span>2</span><div><strong>選擇組別</strong><small id="entry-workflow-distance-note">選擇賽事後帶入</small></div></li>
                   <li class="entry-workflow-step" data-entry-workflow-step="save"><span>3</span><div><strong>建立報名</strong><small id="entry-workflow-save-note">確認後儲存</small></div></li>
                 </ol>
                 <div class="field-grid two">
                   <label>
                     <span>賽事</span>
-                    <input id="entry-race-name" required placeholder="可從左側帶入或手動輸入">
+                    <input id="entry-race-name" required placeholder="選擇賽事後自動帶入，也可手動輸入">
                   </label>
                   <label>
                     <span class="field-label-row">參加人員<button type="button" class="mini-action" id="entry-add-person">+ 新增人員</button></span>
@@ -507,206 +459,86 @@
                   <button class="ghost-action" type="button" id="entry-reset">清空</button>
                 </div>
               </form>
-                  <div id="entry-status-message" class="status-message" aria-live="polite"></div>
-                </section>
+    </dialog>
 
-                <section class="panel panel-block">
-                  <div class="panel-heading compact-heading">
-                    <div>
-                      <p class="eyebrow">報名紀錄</p>
-                      <h2>報名紀錄</h2>
+    <dialog class="registration-drawer" id="person-drawer" aria-labelledby="person-drawer-title">
+      <div class="drawer-head"><h2 id="person-drawer-title">新增隊員</h2><button class="secondary-action" type="button" data-close-drawer>關閉</button></div>
+                  <form id="person-form" class="data-form">
+                    <input type="hidden" id="person-id">
+                    <div class="field-grid three">
+                      <label>
+                        <span>姓名 <b aria-hidden="true">*</b></span>
+                        <input id="person-name" required>
+                      </label>
+                      <label>
+                        <span>性別 <b aria-hidden="true">*</b></span>
+                        <select id="person-gender" required>
+                          <option value="">請選擇</option>
+                          <option>男</option>
+                          <option>女</option>
+                          <option>其他</option>
+                        </select>
+                      </label>
+                      <label>
+                        <span>衣服尺寸 <b aria-hidden="true">*</b></span>
+                        <select id="person-shirt-size" required>
+                          <option value="">請選擇</option>
+                          <option>XS</option>
+                          <option>S</option>
+                          <option>M</option>
+                          <option>L</option>
+                          <option>XL</option>
+                          <option>2XL</option>
+                          <option>3XL</option>
+                          <option>童裝</option>
+                        </select>
+                      </label>
                     </div>
-                  </div>
-                  <div class="list-tabs" id="entries-scope-tabs" role="tablist" aria-label="報名紀錄範圍">
-                    <button type="button" class="tab-button active" role="tab" id="entries-scope-tab-active" aria-selected="true" aria-controls="entries-list" tabindex="0" data-entry-scope="active">目前賽事</button>
-                    <button type="button" class="tab-button" role="tab" id="entries-scope-tab-history" aria-selected="false" aria-controls="entries-list" tabindex="-1" data-entry-scope="history">歷史紀錄</button>
-                    <button type="button" class="tab-button" role="tab" id="entries-scope-tab-all" aria-selected="false" aria-controls="entries-list" tabindex="-1" data-entry-scope="all">全部</button>
-                  </div>
-                  <div id="entries-history-summary" class="history-summary"></div>
-                  <div class="list-toolbar entries-toolbar">
-                    <input id="entries-search" type="search" placeholder="搜尋賽事、人員、距離、地點">
-                    <select id="entries-filter-year">
-                      <option value="all">全部年份</option>
-                    </select>
-                    <select id="entries-filter-person">
-                      <option value="">全部人員</option>
-                    </select>
-                    <details class="entries-advanced-filters">
-                      <summary>更多篩選</summary>
-                      <div class="entries-advanced-filter-menu">
-                        <label>進度
-                          <select id="entries-filter-progress">
-                            <option value="all">全部進度</option>
-                            <option value="pending">只看未完成</option>
-                            <option value="complete">只看已完成</option>
-                          </select>
-                        </label>
-                        <label>狀態
-                          <select id="entries-filter-status">
-                            <option value="">全部狀態</option>
-                            <option value="待報名">待報名</option>
-                            <option value="待確認">待確認</option>
-                            <option value="尚未開報">尚未開報</option>
-                            <option value="可報名">可報名</option>
-                            <option value="已報名未繳費">已報名未繳費</option>
-                            <option value="已完成">已完成</option>
-                            <option value="已截止">已截止</option>
-                            <option value="停辦">停辦</option>
-                            <option value="停賽">停賽</option>
-                            <option value="取消">取消</option>
-                          </select>
-                        </label>
+                    <p class="form-completion-summary" id="person-profile-progress" aria-live="polite"></p>
+                    <details class="workspace-form-details" id="person-required-details" open>
+                      <summary>
+                        <span>聯絡與緊急資訊 <b aria-hidden="true">*</b></span>
+                        <small>首次建立時必填</small>
+                      </summary>
+                      <div class="workspace-form-details-body">
+                        <div class="field-grid three">
+                          <label>
+                            <span>手機 <b aria-hidden="true">*</b></span>
+                            <input id="person-phone" required inputmode="tel">
+                            <small class="field-error" id="person-phone-error"></small>
+                          </label>
+                          <label>
+                            <span>身分證號碼 <b aria-hidden="true">*</b></span>
+                            <input id="person-national-id" required autocomplete="off">
+                            <small class="field-error" id="person-national-id-error"></small>
+                          </label>
+                          <label>
+                            <span>出生年月日 <b aria-hidden="true">*</b></span>
+                            <input id="person-birthday" type="date" required>
+                          </label>
+                        </div>
+                        <div class="field-grid three">
+                          <label>
+                            <span>緊急聯絡人 <b aria-hidden="true">*</b></span>
+                            <input id="person-emergency-name" required>
+                          </label>
+                          <label>
+                            <span>關係 <b aria-hidden="true">*</b></span>
+                            <input id="person-emergency-relationship" required>
+                          </label>
+                          <label>
+                            <span>緊急聯絡人手機 <b aria-hidden="true">*</b></span>
+                            <input id="person-emergency-phone" required inputmode="tel">
+                          </label>
+                        </div>
                       </div>
                     </details>
-                    <button class="ghost-action" type="button" id="entries-filter-reset">清空篩選</button>
-                  </div>
-                  <div class="bulk-toolbar" id="entries-bulk-toolbar" hidden>
-                    <span class="bulk-toolbar-count"></span>
-                    <button type="button" class="secondary-action" id="entries-bulk-mark-registered">標示已報名</button>
-                    <button type="button" class="secondary-action" id="entries-bulk-mark-paid">標示已繳費</button>
-                    <button type="button" class="secondary-action" id="entries-bulk-status">批次更新狀態</button>
-                    <button type="button" class="secondary-action danger-action" id="entries-bulk-delete">刪除已選</button>
-                    <button type="button" class="ghost-action" id="entries-bulk-clear">清除選取</button>
-                  </div>
-                  <div class="bulk-status-panel" id="entries-bulk-status-panel" hidden>
-                    <label class="checkbox-field"><span>是否報名</span><input id="bulk-status-registered" type="checkbox"></label>
-                    <label class="checkbox-field"><span>是否繳費</span><input id="bulk-status-paid" type="checkbox"></label>
-                    <label><span>金額</span><input id="bulk-status-amount" type="number" min="0" step="1"></label>
-                    <label><span>繳費日期</span><input id="bulk-status-date" type="date"></label>
-                    <label><span>付款方式</span>
-                      <select id="bulk-status-method">
-                        <option value="">未設定</option>
-                        <option>信用卡</option>
-                        <option>ATM轉帳</option>
-                        <option>超商</option>
-                        <option>現金</option>
-                        <option>其他</option>
-                      </select>
-                    </label>
-                    <button type="button" class="primary-action" id="entries-bulk-status-apply">套用到已選</button>
-                  </div>
-                  <div id="entries-list" class="list-shell" role="tabpanel" aria-labelledby="entries-scope-tab-active entries-scope-tab-history entries-scope-tab-all">
-                    <div class="empty-state">尚未建立報名紀錄</div>
-                  </div>
-                  <div id="entries-pagination" class="list-pagination"></div>
-                </section>
-              </div>
-            </section>
-
-            <section class="workspace-view" id="workspace-notify" role="tabpanel" aria-labelledby="workspace-tab-notify" data-workspace-panel="notify" hidden>
-              <div class="notify-layout">
-                <section class="panel panel-block sticky-panel notify-filter-panel">
-                  <div class="notify-control-hero">
-                    <div>
-                      <p class="eyebrow">通知台</p>
-                      <h2>多人多賽事篩選</h2>
-                      <p class="notify-control-note">先圈定範圍，再用人員清單逐一展開或直接開分頁通知。</p>
+                    <div class="form-actions">
+                      <button class="primary-action" type="submit">儲存人員</button>
+                      <button class="ghost-action" type="button" id="person-reset">清空</button>
                     </div>
-                  </div>
-                  <div class="notify-summary-strip" id="notify-summary-strip">
-                    <article class="notify-summary-card">
-                      <span>符合人員</span>
-                      <strong id="notify-summary-people">0</strong>
-                    </article>
-                    <article class="notify-summary-card">
-                      <span>符合賽事</span>
-                      <strong id="notify-summary-races">0</strong>
-                    </article>
-                    <article class="notify-summary-card is-warning">
-                      <span>待通知</span>
-                      <strong id="notify-summary-pending">0</strong>
-                    </article>
-                    <article class="notify-summary-card is-danger">
-                      <span>待收金額</span>
-                      <strong id="notify-summary-unpaid">0</strong>
-                    </article>
-                  </div>
-                  <div class="notify-preset-bar">
-                    <select id="notify-preset-select"><option value="">套用常用篩選…</option></select>
-                    <button class="mini-action" type="button" id="notify-preset-save">儲存目前篩選</button>
-                    <button class="mini-action danger-action" type="button" id="notify-preset-delete">刪除</button>
-                  </div>
-                  <div class="notify-filter-stack">
-                    <label>
-                      <span>範圍</span>
-                      <select id="notify-scope">
-                        <option value="active">目前賽事</option>
-                        <option value="all">全部</option>
-                        <option value="history">歷史紀錄</option>
-                      </select>
-                    </label>
-                    <label>
-                      <span>關鍵字</span>
-                      <input id="notify-search" type="search" placeholder="姓名、賽事、距離、備註、尺寸">
-                    </label>
-                    <label>
-                      <span>進度</span>
-                      <select id="notify-progress">
-                        <option value="all">全部</option>
-                        <option value="pending">只看未完成</option>
-                        <option value="unpaid">只看未繳費</option>
-                        <option value="registered">只看已報名</option>
-                        <option value="unregistered">只看未報名</option>
-                        <option value="complete">只看已完成</option>
-                      </select>
-                    </label>
-                  </div>
-                  <details class="notify-picker-panel notify-race-picker" open>
-                    <summary class="notify-picker-head">
-                      <strong>賽事</strong>
-                      <div class="notify-chip-actions">
-                        <button class="mini-action" type="button" id="notify-races-all">全選</button>
-                        <button class="mini-action" type="button" id="notify-races-clear">清空</button>
-                      </div>
-                    </summary>
-                    <div id="notify-race-list" class="notify-chip-list">
-                      <div class="empty-state">尚無賽事資料</div>
-                    </div>
-                  </details>
-                  <details class="notify-picker-panel notify-people-picker" open>
-                    <summary class="notify-picker-head">
-                      <strong>人員</strong>
-                      <div class="notify-chip-actions">
-                        <button class="mini-action" type="button" id="notify-people-all">全選</button>
-                        <button class="mini-action" type="button" id="notify-people-clear">清空</button>
-                      </div>
-                    </summary>
-                    <div id="notify-people-list" class="notify-chip-list">
-                      <div class="empty-state">尚未建立人員</div>
-                    </div>
-                  </details>
-                  <div class="form-actions notify-actions">
-                    <button class="secondary-action" type="button" id="notify-open-preview">開啟通知分頁</button>
-                    <button class="primary-action" type="button" id="notify-copy-batch">複製通知文字</button>
-                    <button class="ghost-action" type="button" id="notify-reset">清空篩選</button>
-                  </div>
-                  <div id="notify-status-message" class="status-message" aria-live="polite"></div>
-                </section>
-
-                <section class="panel panel-block notify-results-panel">
-                  <div class="panel-heading compact-heading notify-results-head">
-                    <div>
-                      <p class="eyebrow">結果清單</p>
-                      <h2>人員通知卡</h2>
-                      <p class="notify-results-note">以人員為主軸的可收合工作列，避免左篩選右卡片的拼貼堆疊。</p>
-                    </div>
-                    <div class="notify-results-actions">
-                      <button class="mini-action" type="button" id="notify-density-comfortable">一般</button>
-                      <button class="mini-action" type="button" id="notify-density-compact">緊湊</button>
-                      <button class="mini-action" type="button" id="notify-expand-all">全部展開</button>
-                      <button class="mini-action" type="button" id="notify-collapse-all">全部收合</button>
-                    </div>
-                  </div>
-                  <div id="notify-results" class="notify-results-shell">
-                    <div class="empty-state">尚未建立報名紀錄</div>
-                  </div>
-                </section>
-              </div>
-            </section>
-          </section>
-        </section>
-      </section>
-    </main>
+                  </form>
+    </dialog>
 
     <button class="back-to-top" type="button" id="back-to-top" aria-label="回到頁面頂端" aria-hidden="true">
       <svg aria-hidden="true" viewBox="0 0 20 20"><path d="m5 11 5-5 5 5M10 6v9" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/></svg>

@@ -17,11 +17,8 @@ import {
   notifyRaceLabel,
   overviewStatusTag,
   pendingTone,
-  notifyMetaItem,
-  notifySummaryFacts,
-  notifyIcon,
+  notifyRangeLabel,
   notifyCardPreviewSummary,
-  isSelectableRace,
   personLabel,
   raceId,
   compactRaceOptionLabel,
@@ -29,12 +26,10 @@ import {
   formatRaceLocation,
   raceDateTag,
   dedupeRaceDistances,
-  isSameRaceEntry,
   raceName,
-  workspaceRaceStatus,
   avatarColor,
 } from "./registration-copy.js";
-import { saveNotifyPreferences, savedSelectedRaceId, saveSelectedRaceId, savePageSizePreferences } from "./registration-data.js";
+import { saveNotifyPreferences, savePageSizePreferences } from "./registration-data.js";
 import {
   syncEntryPersonSelectFromBatch,
   selectedRaceFromDropdown,
@@ -339,12 +334,10 @@ export function renderNotifyPresetOptions() {
 
 export function renderNotifyWorkspace() {
   if (state.loadState === "loading") {
-    els.notifyResults.className = `notify-results-shell${state.notifyDensity === "compact" ? " is-compact" : ""}`;
     els.notifyResults.innerHTML = '<div class="empty-state">正在讀取報名與賽事資料…</div>';
     return [];
   }
   if (state.loadState === "error") {
-    els.notifyResults.className = `notify-results-shell${state.notifyDensity === "compact" ? " is-compact" : ""}`;
     els.notifyResults.innerHTML = `<div class="empty-state">資料讀取失敗：${escapeHtml(state.loadError || "請重新整理後再試一次。")}</div>`;
     return [];
   }
@@ -358,13 +351,10 @@ export function renderNotifyWorkspace() {
   els.notifySummaryRaces.textContent = String(uniqueRaceCount);
   els.notifySummaryPending.textContent = String(unpaidGroups.length);
   els.notifySummaryUnpaid.textContent = formatMoney(unpaidAmount);
-  els.notifyDensityComfortable?.classList.toggle("is-active", state.notifyDensity === "comfortable");
-  els.notifyDensityCompact?.classList.toggle("is-active", state.notifyDensity === "compact");
   saveNotifyPreferences();
 
   if (!groups.length) {
-    els.notifyResults.className = `notify-results-shell${state.notifyDensity === "compact" ? " is-compact" : ""}`;
-    els.notifyResults.innerHTML = `<div class="empty-state">${state.entries.length ? "目前篩選條件下沒有符合的人員卡片" : "尚未建立報名紀錄"}</div>`;
+    els.notifyResults.innerHTML = `<div class="empty-state">${state.entries.length ? "目前沒有符合條件的通知對象。要看已結束的賽事，可把範圍改成「歷史紀錄」。" : "尚未建立報名紀錄"}</div>`;
     return groups;
   }
 
@@ -376,63 +366,22 @@ export function renderNotifyWorkspace() {
     }
     state.notifyWorkspacePrimed = true;
   }
-  els.notifyResults.className = `notify-results-shell${state.notifyDensity === "compact" ? " is-compact" : ""}`;
-  els.notifyResults.innerHTML = groups.map((group, index) => `
+  els.notifyResults.innerHTML = groups.map((group) => `
     <article class="notify-person-card${state.notifyCollapsedGroups.has(group.key) ? " is-collapsed" : ""}">
       <div class="notify-card-head">
-        <div class="notify-person-rank">${String(index + 1).padStart(2, "0")}</div>
-        <div class="notify-card-main">
-          <div class="notify-card-title-row">
-            <h3>${escapeHtml(group.name)}</h3>
-            ${overviewStatusTag(group.pendingCount ? `待處理 ${group.pendingCount}` : "目前完成", pendingTone(group.pendingCount))}
-          </div>
-          <div class="notify-card-meta">
-            ${group.defaultShirtSize ? notifyMetaItem("shirt", "衣服", group.defaultShirtSize) : ""}
-            ${group.phone ? notifyMetaItem("phone", "手機", maskedPhone(group.phone)) : ""}
-          </div>
-          <div class="notify-card-summaryrow">
-            ${notifySummaryFacts(group)}
-          </div>
+        <div>
+          <h3>${escapeHtml(group.name)} ${overviewStatusTag(group.pendingCount ? `待處理 ${group.pendingCount}` : "全部完成", pendingTone(group.pendingCount))}</h3>
+          <p>${escapeHtml([`已報名 ${group.registeredCount}/${group.entries.length}`, notifyRangeLabel(group), group.defaultShirtSize && `衣服 ${group.defaultShirtSize}`, group.phone && `手機 ${maskedPhone(group.phone)}`].filter(Boolean).join(" · "))}</p>
         </div>
-        <div class="notify-card-side">
-          <div class="notify-card-total">
-            <small class="notify-card-total-label">待收金額</small>
-            <strong>${escapeHtml(formatMoney(group.unpaidAmount))}</strong>
-            <span>${group.unpaidAmount ? "依未繳費項目合計" : "目前無待收"}</span>
-          </div>
-          <div class="notify-card-toolbar">
-            <div class="notify-card-actions">
-              <button class="notify-action-button is-secondary" type="button" data-open-notify-person="${escapeHtml(group.key)}">
-                ${notifyIcon("open")}
-                <span>開分頁</span>
-              </button>
-              <button class="notify-action-button is-primary" type="button" data-copy-notify-person="${escapeHtml(group.key)}">
-                ${notifyIcon("copy")}
-                <span>複製通知</span>
-              </button>
-            </div>
-            <button class="notify-card-expand" type="button" data-toggle-notify-group="${escapeHtml(group.key)}">
-              ${notifyIcon("chevron")}
-              <span>${state.notifyCollapsedGroups.has(group.key) ? "展開" : "收合"}</span>
-            </button>
-          </div>
+        <p class="notify-card-amount${group.unpaidAmount ? " is-open" : ""}">${group.unpaidAmount ? `待收 ${escapeHtml(formatMoney(group.unpaidAmount))}` : "沒有待收"}</p>
+        <div class="notify-card-actions">
+          <button class="secondary-action" type="button" data-toggle-notify-group="${escapeHtml(group.key)}" aria-expanded="${!state.notifyCollapsedGroups.has(group.key)}">${state.notifyCollapsedGroups.has(group.key) ? "展開" : "收合"}</button>
+          <button class="secondary-action" type="button" data-open-notify-person="${escapeHtml(group.key)}">開分頁</button>
+          <button class="secondary-action" type="button" data-copy-notify-person="${escapeHtml(group.key)}">複製通知</button>
         </div>
       </div>
       <div class="notify-card-body">
-        <section class="notify-message-panel">
-          <div class="notify-message-marker">${notifyIcon("bell")}</div>
-          <div class="notify-message-copy">
-            <div class="notify-message-head">
-              <div class="notify-message-title">
-                <div>
-                  <span>通知摘要</span>
-                  <strong>可直接轉傳給報名者</strong>
-                </div>
-              </div>
-            </div>
-            <pre>${escapeHtml(notifyCardPreviewSummary(group))}</pre>
-          </div>
-        </section>
+        <pre>${escapeHtml(notifyCardPreviewSummary(group))}</pre>
         <div class="notify-entry-list">
           ${group.entries.map((entry) => `
             <section class="notify-entry-row ${statusClass(entry)}">
@@ -442,12 +391,7 @@ export function renderNotifyWorkspace() {
               </div>
               <div class="notify-entry-main">
                 <strong>${escapeHtml(entry.raceName || "未命名賽事")}</strong>
-                <div class="entry-meta notify-entry-statuses">
-                  <span class="meta-pill">${escapeHtml(entry.isRegistered ? "已報名" : "未報名")}</span>
-                  <span class="meta-pill">${escapeHtml(entry.isPaid ? "已繳費" : "未繳費")}</span>
-                  <span class="meta-pill">${escapeHtml(entry.status || "待報名")}</span>
-                </div>
-                <p>${escapeHtml([entry.notes, [entry.county, entry.location].filter(Boolean).join(" · ")].filter(Boolean).join("｜") || "無補充說明")}</p>
+                <p>${escapeHtml([entry.isRegistered ? "已報名" : "未報名", entry.isPaid ? "已繳費" : "未繳費", entry.notes, [entry.county, entry.location].filter(Boolean).join(" · ")].filter(Boolean).join("｜") || "無補充說明")}</p>
               </div>
               <div class="notify-entry-amount">
                 <strong>${escapeHtml(formatMoney(entry.paidAmount))}</strong>
@@ -462,28 +406,9 @@ export function renderNotifyWorkspace() {
   return groups;
 }
 
-export function renderSummary() {
-  const missingSignupCount = state.entries.filter((entry) => !entry.isRegistered).length;
-  const awaitingPaymentCount = state.entries.filter((entry) => entry.isRegistered && !entry.isPaid).length;
-  const pendingCount = missingSignupCount + awaitingPaymentCount;
-  const unpaidCount = awaitingPaymentCount;
-  const unpaidTotal = state.entries
-    .filter((entry) => entry.isRegistered && !entry.isPaid)
-    .reduce((sum, entry) => sum + Number(entry.paidAmount || 0), 0);
-  els.summaryRaces.textContent = String(state.races.filter(isSelectableRace).length);
-  els.summaryPeople.textContent = String(state.people.length);
-  els.summaryPending.textContent = String(pendingCount);
-  els.summaryUnpaid.textContent = String(unpaidCount);
-  const pendingCaption = document.querySelector("#summary-pending-caption");
-  if (pendingCaption) {
-    pendingCaption.textContent = pendingCount
-      ? `${awaitingPaymentCount}筆繳費確認・${missingSignupCount}筆表單缺漏`
-      : "";
-  }
-  const unpaidCaption = document.querySelector("#summary-unpaid-caption");
-  if (unpaidCaption) {
-    unpaidCaption.textContent = unpaidCount ? `合計 ${formatMoney(unpaidTotal)}` : "";
-  }
+export function renderTabCounts() {
+  document.querySelector("#tab-count-people").textContent = String(state.people.length);
+  document.querySelector("#tab-count-entries").textContent = String(state.entries.length);
 }
 
 export function renderPeopleOptions() {
@@ -491,7 +416,9 @@ export function renderPeopleOptions() {
     .concat(state.people.map((person) => (
       `<option value="${escapeHtml(person.id)}">${escapeHtml(personLabel(person))}</option>`
     )));
+  const selectedPersonId = els.entryPersonId.value;
   els.entryPersonId.innerHTML = options.join("");
+  els.entryPersonId.value = state.people.some((person) => person.id === selectedPersonId) ? selectedPersonId : "";
   const filterOptions = ['<option value="">全部人員</option>']
     .concat(state.people.map((person) => (
       `<option value="${escapeHtml(person.id)}">${escapeHtml(person.name)}</option>`
@@ -536,27 +463,11 @@ export function renderEntryPersonBatch() {
 }
 
 export function renderRacePicker() {
-  if (!state.filteredRaces.length) {
-    els.raceSelect.innerHTML = '<option value="">目前沒有可處理的未開賽賽事</option>';
-    if (els.raceSelectHints) els.raceSelectHints.innerHTML = "";
-    els.useSelectedRace.disabled = true;
-    els.exportSelectedRacePayments.disabled = true;
-    els.exportSelectedRacePaymentHtml.disabled = true;
-    renderSelectedRaceSummary(null);
-    return;
-  }
-
-  const previousValue = els.raceSelect.value || savedSelectedRaceId();
-  els.raceSelect.innerHTML = state.filteredRaces.map((race) => {
-    return `<option value="${escapeHtml(raceId(race))}">${escapeHtml(compactRaceOptionLabel(race))}</option>`;
-  }).join("");
-  const hasPrevious = state.filteredRaces.some((race) => String(raceId(race)) === previousValue);
-  els.raceSelect.value = hasPrevious ? previousValue : String(raceId(state.filteredRaces[0]));
-  saveSelectedRaceId(els.raceSelect.value);
-  els.useSelectedRace.disabled = false;
-  els.exportSelectedRacePayments.disabled = false;
-  els.exportSelectedRacePaymentHtml.disabled = false;
-  renderSelectedRaceSummary(selectedRaceFromDropdown());
+  const previousValue = els.raceSelect.value;
+  els.raceSelect.innerHTML = `<option value="">${state.filteredRaces.length ? "請選擇賽事" : "沒有符合的未開賽賽事"}</option>${state.filteredRaces.map((race) => (
+    `<option value="${escapeHtml(raceId(race))}">${escapeHtml(compactRaceOptionLabel(race))}</option>`
+  )).join("")}`;
+  els.raceSelect.value = state.filteredRaces.some((race) => String(raceId(race)) === previousValue) ? previousValue : "";
   renderRaceSelectHints(selectedRaceFromDropdown());
 }
 
@@ -593,62 +504,6 @@ export function setEntryDistanceOptions(race, selectedValue = "") {
     hasRaceOptions ? "請選擇組別" : normalizedSelected ? "無組別資料" : "請先帶入賽事"
   );
   els.entryDistance.disabled = !hasRaceOptions && !normalizedSelected;
-}
-
-export function raceEntryStats(race) {
-  const entries = race ? state.entries.filter((entry) => isSameRaceEntry(entry, race)) : [];
-  const uniquePeople = new Set(entries.map((entry) => entry.personId).filter(Boolean)).size;
-  const paidCount = entries.filter((entry) => entry.isPaid).length;
-  const registeredCount = entries.filter((entry) => entry.isRegistered).length;
-  const pendingCount = entries.filter((entry) => !entry.isRegistered || !entry.isPaid).length;
-  return {
-    total: entries.length,
-    uniquePeople,
-    paidCount,
-    registeredCount,
-    pendingCount,
-  };
-}
-
-export function renderSelectedRaceSummary(race) {
-  if (!els.racePicker) return;
-  if (!race) {
-    els.racePicker.innerHTML = '<div class="empty-state">請先選擇賽事</div>';
-    return;
-  }
-  const stats = raceEntryStats(race);
-  els.racePicker.innerHTML = `
-    <article class="race-picker-item compact sidebar-race-snapshot">
-      <div class="card-title-row">
-        <div class="sidebar-race-copy">
-          <span class="sidebar-race-label">目前鎖定</span>
-          <h3>${escapeHtml(raceName(race))}</h3>
-        </div>
-        ${overviewStatusTag(stats.pendingCount ? "待處理" : "已就緒", pendingTone(stats.pendingCount))}
-      </div>
-      <div class="race-picker-meta">
-        <span class="meta-pill">${escapeHtml(race.race_date || "日期待補")}</span>
-        <span class="meta-pill">${escapeHtml(dedupeRaceDistances(race) || "距離待補")}</span>
-        <span class="meta-pill">${escapeHtml(workspaceRaceStatus(race))}</span>
-      </div>
-      <p class="sidebar-race-location">${escapeHtml(formatRaceLocation(race) || "地點待補")}</p>
-      <div class="sidebar-race-stats">
-        <div class="sidebar-race-stat">
-          <strong>${escapeHtml(String(stats.total))}</strong>
-          <span>已建名額</span>
-        </div>
-        <div class="sidebar-race-stat">
-          <strong>${escapeHtml(String(stats.uniquePeople))}</strong>
-          <span>參加人員</span>
-        </div>
-        <div class="sidebar-race-stat">
-          <strong>${escapeHtml(String(stats.pendingCount))}</strong>
-          <span>待處理</span>
-        </div>
-      </div>
-      ${race.registration_link ? `<a class="mini-action sidebar-race-link" href="${escapeHtml(race.registration_link)}" target="_blank" rel="noreferrer">打開報名站</a>` : ""}
-    </article>
-  `;
 }
 
 export function personBasicDataRows(person) {
@@ -979,78 +834,24 @@ export function groupDistanceLabel(group) {
 }
 
 export function renderOverview() {
-  const selectedRace = selectedRaceFromDropdown();
-  if (!selectedRace) {
-    els.overviewSelectedRace.innerHTML = '<div class="empty-state">請先從左側選一場賽事。</div>';
-  } else {
-    const stats = raceEntryStats(selectedRace);
-    els.overviewSelectedRace.innerHTML = `
-      <article class="overview-race-card">
-        <div class="overview-race-head">
-          <div class="overview-race-copy">
-            <div class="overview-card-kicker">
-              ${overviewStatusTag(stats.pendingCount ? `待完成 ${stats.pendingCount}` : "目前已就緒", pendingTone(stats.pendingCount))}
-              ${overviewStatusTag(workspaceRaceStatus(selectedRace), "neutral")}
-            </div>
-            <h3>${escapeHtml(raceName(selectedRace))}</h3>
-            <p>${escapeHtml(formatRaceLocation(selectedRace) || "地點待補")}</p>
-          </div>
-        </div>
-        <div class="race-picker-meta">
-          <span class="meta-pill">${escapeHtml(selectedRace.race_date || "日期待補")}</span>
-          <span class="meta-pill">${escapeHtml(dedupeRaceDistances(selectedRace) || "距離待補")}</span>
-          <span class="meta-pill">${escapeHtml(`已建立 ${stats.total} 筆`)}</span>
-        </div>
-        <div class="overview-race-side">
-          <div class="overview-race-facts">
-            <span><b>${escapeHtml(stats.uniquePeople)}</b> 位參加人員</span>
-            <span><b>${escapeHtml(stats.registeredCount)}</b> 筆已報名</span>
-            <span class="${stats.pendingCount ? "is-warning" : ""}"><b>${escapeHtml(stats.pendingCount)}</b> 筆待處理</span>
-          </div>
-          ${selectedRace.registration_link ? `<div class="overview-race-actions"><a class="mini-action" href="${escapeHtml(selectedRace.registration_link)}" target="_blank" rel="noreferrer">開啟報名站</a></div>` : ""}
-        </div>
-      </article>
-    `;
-  }
-
   renderWorkbench();
-
-  const activeGroups = groupEntriesByRace(state.entries.filter((entry) => entryTimeBucket(entry) === "active"))
-    .sort((a, b) => String(a.raceDate || "").localeCompare(String(b.raceDate || "")));
-  const hasMoreActiveGroups = activeGroups.length > 6;
-  if (els.overviewToggleActiveGroups) {
-    els.overviewToggleActiveGroups.hidden = !hasMoreActiveGroups;
-    els.overviewToggleActiveGroups.setAttribute("aria-expanded", String(state.overviewShowAllActive));
-    const defaultVisibleCount = Math.min(6, activeGroups.length);
-    els.overviewToggleActiveGroups.textContent = state.overviewShowAllActive
-      ? `收合至 ${defaultVisibleCount} 場・已顯示 ${activeGroups.length}／${activeGroups.length} 場`
-      : `展開其餘 ${activeGroups.length - defaultVisibleCount} 場・目前 ${defaultVisibleCount}／${activeGroups.length} 場`;
-  }
-  els.overviewActiveGroups.innerHTML = activeGroups.length
-    ? (state.overviewShowAllActive ? activeGroups : activeGroups.slice(0, 6)).map((group) => {
-      const pendingCount = group.entries.filter((entry) => !entry.isRegistered || !entry.isPaid).length;
-      return `
-        <article class="overview-item ${pendingCount ? "is-pending" : ""}">
-          <div class="overview-item-head">
-            <div>
-              <div class="overview-card-kicker">
-                ${overviewStatusTag(pendingCount ? `待處理 ${pendingCount}` : "全部完成", pendingTone(pendingCount))}
-              </div>
-              <h3>${escapeHtml(group.raceName)}</h3>
-              <p>${escapeHtml([group.county, group.location].filter(Boolean).join(" · ") || "地點未填")}</p>
-            </div>
-            <button class="mini-action" type="button" data-open-group="${escapeHtml(group.key)}">查看</button>
-          </div>
-          <div class="entry-meta">
-            ${group.raceDate ? `<span class="meta-pill">${escapeHtml(group.raceDate)}</span>` : ""}
-            ${groupDistanceLabel(group) ? `<span class="meta-pill">${escapeHtml(groupDistanceLabel(group))}</span>` : ""}
-            <span class="meta-pill">${escapeHtml(`${group.entries.length} 人`)}</span>
-            <span class="meta-pill">${escapeHtml(pendingCount ? `未完成 ${pendingCount}` : "全部完成")}</span>
-          </div>
-        </article>
-      `;
-    }).join("")
-    : '<div class="empty-state">尚未建立目前賽事報名。</div>';
+  const groups = groupEntriesByRace(state.entries);
+  const byDate = (a, b) => String(a.raceDate || "9999").localeCompare(String(b.raceDate || "9999"));
+  const active = groups.filter((group) => entryTimeBucket(group.entries[0]) === "active").sort(byDate);
+  const shown = active.length ? active : groups.sort((a, b) => byDate(b, a)).slice(0, 5);
+  document.querySelector("#overview-races-title").textContent = active.length || !groups.length ? "賽事進度" : "最近完成的賽事";
+  els.overviewActiveGroups.innerHTML = shown.length ? shown.map((group) => {
+    const total = group.entries.length;
+    const registered = group.entries.filter((entry) => entry.isRegistered).length;
+    const paid = group.entries.filter((entry) => entry.isPaid).length;
+    return `<li class="race-progress">
+      <time>${escapeHtml(group.raceDate || "日期未填")}</time>
+      <div class="race-progress-name"><strong>${escapeHtml(group.raceName)}</strong><small>${escapeHtml([group.county, groupDistanceLabel(group)].filter(Boolean).join(" · "))}</small></div>
+      <span class="${registered < total ? "is-open" : ""}">已報名 ${registered}/${total}</span>
+      <span class="${paid < total ? "is-open" : ""}">已繳費 ${paid}/${total}</span>
+      <button class="secondary-action" type="button" data-open-group="${escapeHtml(group.key)}">查看</button>
+    </li>`;
+  }).join("") : '<li class="workbench-muted">還沒有報名紀錄。按「新增報名」選一場賽事開始。</li>';
 }
 
 export function updateEntriesBulkToolbar() {
@@ -1163,25 +964,20 @@ export function renderEntriesList() {
     const focused = state.focusEntryId && group.entries.some((entry) => entry.id === state.focusEntryId);
     return `
       <article class="entry-card ${pendingCount ? "is-pending" : "is-complete"}${focused ? " is-focused" : ""}" id="entry-card-${escapeHtml(group.entries[0]?.id || group.key)}">
-        <div class="entry-group-header">
+        <header class="entry-group-header">
           <div>
-            <div class="overview-card-kicker">
-              ${overviewStatusTag(pendingCount ? `待處理 ${pendingCount}` : "本組完成", pendingTone(pendingCount))}
-            </div>
-            <h3>${escapeHtml(group.raceName)}</h3>
-            <div class="entry-meta">
-              ${group.raceDate ? `<span class="meta-pill">${escapeHtml(group.raceDate)}</span>` : ""}
-              ${distanceLabel ? `<span class="meta-pill">${escapeHtml(distanceLabel)}</span>` : ""}
-              <span class="meta-pill">${escapeHtml(participantLabel)}</span>
-              ${pendingCount ? `<span class="meta-pill">未完成 ${escapeHtml(pendingCount)}</span>` : `<span class="meta-pill">全部完成</span>`}
-            </div>
+            <h3>${escapeHtml(group.raceName)} ${overviewStatusTag(pendingCount ? `待處理 ${pendingCount}` : "全部完成", pendingTone(pendingCount))}</h3>
+            <p>${escapeHtml([group.raceDate || "日期未填", group.county || group.location, distanceLabel, participantLabel].filter(Boolean).join(" · "))}</p>
           </div>
-        </div>
-        <p>${escapeHtml([group.county, group.location].filter(Boolean).join(" · ") || "地點未填")}</p>
+          <div class="entry-group-actions">
+            <button class="secondary-action" type="button" data-payment-sheet="${escapeHtml(group.key)}">繳費確認表</button>
+            <button class="secondary-action" type="button" data-payment-csv="${escapeHtml(group.key)}">匯出 CSV</button>
+          </div>
+        </header>
         <div class="entry-table-wrap">
           <table class="entry-table">
             <thead>
-              <tr><th class="entry-table-check"></th><th>姓名</th><th>距離</th><th>衣服</th><th>報名</th><th>繳費</th><th class="entry-table-actions"></th></tr>
+              <tr><th class="entry-table-check"><span class="visually-hidden">選取</span></th><th>姓名</th><th>距離</th><th>衣服</th><th>報名</th><th>繳費</th><th class="entry-table-actions"><span class="visually-hidden">操作</span></th></tr>
             </thead>
             <tbody>
               ${group.entries.map((entry) => {
@@ -1193,9 +989,9 @@ export function renderEntriesList() {
                   <td class="entry-table-check"><input type="checkbox" class="entry-select" value="${escapeHtml(entry.id)}" aria-label="選取 ${escapeHtml(personName)} 的報名紀錄"${state.selectedEntryIds.has(entry.id) ? " checked" : ""}></td>
                   <td><strong class="avatar-name">${escapeHtml(personName)}</strong></td>
                   <td>${escapeHtml(entry.distance || "—")}</td>
-                  <td>${escapeHtml(entry.shirtSize || "—")}</td>
-                  <td><span class="status-dot ${entry.isRegistered ? "is-on" : "is-off"}"></span>${entry.isRegistered ? "是" : "否"}</td>
-                  <td><span class="status-dot ${entry.isPaid ? "is-on" : "is-off"}"></span>${entry.isPaid ? "是" : "否"}</td>
+                  <td data-label="衣服">${escapeHtml(entry.shirtSize || "—")}</td>
+                  <td class="entry-flag${entry.isRegistered ? "" : " is-open"}">${entry.isRegistered ? "已報名" : "未報名"}</td>
+                  <td class="entry-flag${entry.isPaid ? "" : " is-open"}">${entry.isPaid ? "已繳費" : "未繳費"}</td>
                   <td class="entry-table-actions">
                     ${person ? `<button class="mini-action${isShowingPersonDetails ? " is-active" : ""}" type="button" data-show-entry-person-details="${escapeHtml(entry.id)}" aria-expanded="${isShowingPersonDetails ? "true" : "false"}">查看</button>` : ""}
                     <button class="mini-action" type="button" data-edit-entry="${escapeHtml(entry.id)}">編輯</button>
@@ -1273,7 +1069,7 @@ export function renderEntriesList() {
 }
 
 export function renderAll() {
-  renderSummary();
+  renderTabCounts();
   renderPeopleOptions();
   renderEntryPersonBatch();
   renderRacePicker();
