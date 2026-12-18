@@ -31,7 +31,6 @@ import {
   notifyRangeLabel,
   maskedPhone,
   formatNotifyRangeDate,
-  isSameRaceEntry,
   notifyCardMessage,
 } from "./registration-copy.js";
 import {
@@ -44,8 +43,6 @@ import {
   missingPersonFields,
   collectEntryDraft,
   selectedEntryPersonIds,
-  setSidebarCollapsed,
-  saveSelectedRaceId,
   saveNotifyPresets,
 } from "./registration-data.js";
 import {
@@ -57,7 +54,6 @@ import {
   setEntryDistanceOptions,
   renderEntryPersonBatch,
   renderRacePicker,
-  renderOverview,
   renderBatchImportPreview,
   renderAll,
   personBasicDataText,
@@ -66,9 +62,7 @@ import {
   filteredNotifyEntries,
   statusClass,
   renderPeopleList,
-  renderSelectedRaceSummary,
   renderRaceSelectHints,
-  updatePeopleBulkToolbar,
   renderNotifyPresetOptions,
 } from "./registration-render.js";
 
@@ -83,7 +77,6 @@ export function workspaceViewFromHash() {
 export function setWorkspaceView(view, { scroll = false, syncHash = false } = {}) {
   const nextView = ["overview", "people", "entries", "notify"].includes(view) ? view : "overview";
   state.workspaceView = nextView;
-  document.body.dataset.workspace = nextView;
   saveWorkspaceView(nextView);
   els.workspaceViews.forEach((panel) => {
     const active = panel.dataset.workspacePanel === nextView;
@@ -125,16 +118,6 @@ export function openNotifyForEntry(entryId) {
   state.notifySelectedRaceKeys = new Set([notifyRaceKey(entry)]);
   state.notifySelectedPersonIds = new Set(entry.personId ? [entry.personId] : []);
   state.notifyProgress = entry.isRegistered && !entry.isPaid ? "unpaid" : "pending";
-  setWorkspaceView("notify", { scroll: true });
-  els.notifyProgress.value = state.notifyProgress;
-  renderNotifyPickerLists();
-  renderNotifyWorkspace();
-}
-
-export function openUnpaidNotifications() {
-  state.notifySelectedRaceKeys = new Set();
-  state.notifySelectedPersonIds = new Set();
-  state.notifyProgress = "unpaid";
   setWorkspaceView("notify", { scroll: true });
   els.notifyProgress.value = state.notifyProgress;
   renderNotifyPickerLists();
@@ -250,9 +233,28 @@ export async function markSelectedEntriesProgress({ paid = false } = {}) {
   await persistAndRender(`已將 ${ids.length} 筆紀錄標示為${paid ? "已繳費（並確認已報名）" : "已報名"}`);
 }
 
+function openDrawer(drawer, focusTarget) {
+  if (!drawer.open) drawer.showModal();
+  drawer.scrollTop = 0;
+  focusTarget?.focus({ preventScroll: true });
+}
+
+// 只有還沒存的新草稿會保留，關掉再開不必重打。
+export function openNewEntry() {
+  if (els.entryId.value || els.entryForm.dataset.dirty !== "true") resetEntryForm();
+  els.entryDrawerTitle.textContent = "新增報名";
+  openDrawer(els.entryDrawer, els.raceSelect);
+}
+
+export function openNewPerson() {
+  if (els.personId.value || els.personForm.dataset.dirty !== "true") resetPersonForm();
+  els.personDrawerTitle.textContent = "新增隊員";
+  openDrawer(els.personDrawer, els.personName);
+}
+
 export function resetPersonForm() {
-  state.pendingWorkbenchReturn = false;
   els.personForm.reset();
+  els.personForm.dataset.dirty = "false";
   els.personId.value = "";
   if (els.personRequiredDetails) els.personRequiredDetails.open = true;
   updatePersonProfileProgress();
@@ -261,7 +263,13 @@ export function resetPersonForm() {
 export function resetEntryForm() {
   const defaultStatus = "待報名";
   els.entryForm.reset();
+  els.entryForm.dataset.dirty = "false";
   els.entryId.value = "";
+  els.entryRaceSource.hidden = false;
+  els.entryStatusMessage.textContent = "";
+  els.entryStatusMessage.className = "status-message";
+  state.filteredRaces = state.races.filter(isSelectableRace);
+  renderRacePicker();
   els.entryStatus.value = defaultStatus;
   state.entryBatchPersonIds = new Set();
   setEntryDistanceOptions(null, "");
@@ -273,7 +281,9 @@ export function fillEntryFromRace(race) {
   els.entryId.value = "";
   els.entryRaceName.value = raceName(race);
   els.entryRaceDate.value = String(race.race_date || "").slice(0, 10);
-  const defaultDistance = normalizeArray(race.distances).map((value) => normalizeDistanceValue(value)).find(Boolean) || "";
+  // 多個組別時必須自己選，避免預設成最長的距離而報錯組。
+  const distances = normalizeArray(race.distances).map((value) => normalizeDistanceValue(value)).filter(Boolean);
+  const defaultDistance = distances.length === 1 ? distances[0] : "";
   setEntryDistanceOptions(race, defaultDistance);
   els.entryCounty.value = raceCounty(race);
   els.entryLocation.value = raceLocation(race);
@@ -284,7 +294,6 @@ export function fillEntryFromRace(race) {
   const person = selectedPerson();
   els.entryShirtSize.value = person?.defaultShirtSize || "";
   updateEntryWorkflow();
-  showStatus(`已帶入 ${raceName(race)} 的基本資料`, "success");
 }
 
 export function updatePersonProfileProgress() {
@@ -345,8 +354,9 @@ export function editPerson(personId) {
   els.personEmergencyPhone.value = person.emergencyPhone || "";
   if (els.personRequiredDetails) els.personRequiredDetails.open = false;
   updatePersonProfileProgress();
-  setWorkspaceView("people");
-  els.personForm.scrollIntoView({ behavior: "smooth", block: "start" });
+  els.personForm.dataset.dirty = "false";
+  els.personDrawerTitle.textContent = `編輯隊員：${person.name}`;
+  openDrawer(els.personDrawer, els.personName);
 }
 
 export function editEntry(entryId) {
@@ -354,7 +364,8 @@ export function editEntry(entryId) {
   if (!entry) {
     return;
   }
-  state.entryScope = entryTimeBucket(entry);
+  resetEntryForm();
+  els.entryRaceSource.hidden = true;
   state.entryBatchPersonIds = new Set([entry.personId]);
   const matchedRace = raceByNameAndDate(entry.raceName, entry.raceDate);
   setEntryDistanceOptions(matchedRace, entry.distance || "");
@@ -381,9 +392,9 @@ export function editEntry(entryId) {
   els.entryNotes.value = entry.notes || "";
   renderEntryPersonBatch();
   updateEntryWorkflow();
-  setWorkspaceView("entries");
-  showStatus(`正在編輯 ${entry.raceName}`, "success");
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  els.entryDrawerTitle.textContent = `編輯報名：${entry.raceName || "未命名賽事"}`;
+  els.entryForm.querySelector(".entry-advanced-fields").open = true;
+  openDrawer(els.entryDrawer, els.entryRaceName);
 }
 
 export function duplicateEntryToForm(entryId) {
@@ -391,8 +402,7 @@ export function duplicateEntryToForm(entryId) {
   if (!entry) {
     return;
   }
-  state.entryScope = entryTimeBucket(entry);
-  state.entryBatchPersonIds = new Set();
+  resetEntryForm();
   const matchedRace = raceByNameAndDate(entry.raceName, entry.raceDate);
   setEntryDistanceOptions(matchedRace, entry.distance || "");
   els.entryId.value = "";
@@ -418,7 +428,9 @@ export function duplicateEntryToForm(entryId) {
   els.entryNotes.value = entry.notes || "";
   renderEntryPersonBatch();
   updateEntryWorkflow();
-  setWorkspaceView("entries", { scroll: true });
+  els.entryForm.dataset.dirty = "true";
+  els.entryDrawerTitle.textContent = `複製報名：${entry.raceName || "未命名賽事"}`;
+  openDrawer(els.entryDrawer, els.entryPersonId);
   showStatus(`已複製「${entry.raceName}」的報名內容，請選擇人員後儲存`, "success");
 }
 
@@ -473,7 +485,6 @@ export function applyRaceSearch() {
     return haystack.includes(query);
   });
   renderRacePicker();
-  renderOverview();
 }
 
 export function downloadBackup() {
@@ -1299,36 +1310,25 @@ export function openPreviewWindow(html, title = "預覽") {
   }, { once: true });
 }
 
-export function downloadSelectedRacePaymentCsv() {
-  const race = selectedRaceFromDropdown();
-  if (!race) {
-    showStatus("請先選擇要匯出的賽事。", "error");
-    return;
-  }
-  const entries = state.entries.filter((entry) => isSameRaceEntry(entry, race));
-  if (!entries.length) {
-    showStatus(`目前沒有 ${raceName(race)} 的報名紀錄可匯出。`, "error");
-    return;
-  }
-  const csv = `\uFEFF${paymentExportRows(entries)}`;
+function paymentGroup(key) {
+  const group = groupEntriesByRace(state.entries).find((item) => item.key === key);
+  if (!group) throw new Error("找不到這場賽事的報名紀錄。");
+  const race = raceByNameAndDate(group.raceName, group.raceDate) || {
+    race_name: group.raceName, race_date: group.raceDate, race_county: group.county, race_location: group.location,
+  };
+  return { race, entries: group.entries };
+}
+
+export function downloadGroupPaymentCsv(key) {
+  const { race, entries } = paymentGroup(key);
   const filename = `繳費確認-${String(race.race_date || "日期待補").slice(0, 10)}-${safeFilenamePart(raceName(race))}-${todayString()}.csv`;
-  downloadTextFile(filename, csv, "text/csv;charset=utf-8");
+  downloadTextFile(filename, `\uFEFF${paymentExportRows(entries)}`, "text/csv;charset=utf-8");
   showStatus(`已匯出 ${raceName(race)} 繳費確認 CSV，共 ${entries.length} 筆。`, "success");
 }
 
-export function downloadSelectedRacePaymentHtml() {
-  const race = selectedRaceFromDropdown();
-  if (!race) {
-    showStatus("請先選擇要匯出的賽事。", "error");
-    return;
-  }
-  const entries = state.entries.filter((entry) => isSameRaceEntry(entry, race));
-  if (!entries.length) {
-    showStatus(`目前沒有 ${raceName(race)} 的報名紀錄可開啟。`, "error");
-    return;
-  }
-  const html = buildPaymentReminderHtml(race, entries);
-  openPreviewWindow(html, `${raceName(race)} 繳費確認`);
+export function openGroupPaymentSheet(key) {
+  const { race, entries } = paymentGroup(key);
+  openPreviewWindow(buildPaymentReminderHtml(race, entries), `${raceName(race)} 繳費確認`);
   showStatus(`已開啟 ${raceName(race)} 繳費確認截圖分頁，共 ${entries.length} 筆。`, "success");
 }
 
@@ -1377,25 +1377,18 @@ export async function onPersonSubmit(event) {
   }
   state.people = state.people.filter((item) => item.id !== person.id).concat(person);
   const returningToEntry = state.pendingEntryReturn;
-  const returningToWorkbench = state.pendingWorkbenchReturn;
-  state.pendingEntryReturn = false;
-  state.pendingWorkbenchReturn = false;
-  state.focusPersonId = returningToEntry || returningToWorkbench ? "" : person.id;
+  state.focusPersonId = returningToEntry ? "" : person.id;
   await persistAndRender(`已儲存 ${person.name}`);
   resetPersonForm();
-  if (returningToWorkbench) {
-    setWorkspaceView("overview", { scroll: true });
-    return;
-  }
+  els.personDrawer.close();
   if (returningToEntry) {
-    state.entryBatchPersonIds = new Set([person.id]);
+    if (!els.entryId.value) state.entryBatchPersonIds.add(person.id);
     els.entryPersonId.value = person.id;
     renderEntryPersonBatch();
     if (person.defaultShirtSize && !els.entryShirtSize.value) {
       els.entryShirtSize.value = person.defaultShirtSize;
     }
-    setWorkspaceView("entries", { scroll: true });
-    els.entryForm.scrollIntoView({ behavior: "smooth", block: "start" });
+    updateEntryWorkflow();
   }
 }
 
@@ -1435,6 +1428,7 @@ export async function onEntrySubmit(event) {
   state.entryScope = nextEntries[0] ? entryTimeBucket(nextEntries[0]) : state.entryScope;
   await persistAndRender(`已儲存 ${draft.raceName} 的報名紀錄${nextEntries.length > 1 ? `（${nextEntries.length} 人）` : ""}`);
   resetEntryForm();
+  els.entryDrawer.close();
 }
 
 export function syncBackToTop() {
@@ -1472,12 +1466,14 @@ export function wireEvents() {
       showStatus("請先勾選人員", "error");
       return;
     }
+    resetEntryForm();
+    openNewEntry();
     state.entryBatchPersonIds = new Set(state.selectedPersonIds);
     syncEntryPersonSelectFromBatch();
     renderEntryPersonBatch();
+    updateEntryWorkflow();
     state.selectedPersonIds.clear();
-    updatePeopleBulkToolbar();
-    setWorkspaceView("entries", { scroll: true });
+    renderPeopleList();
   });
   els.peopleBulkCopy?.addEventListener("click", bulkCopySelectedPeople);
   els.peopleBulkDelete?.addEventListener("click", () => {
@@ -1487,11 +1483,11 @@ export function wireEvents() {
     state.selectedPersonIds.clear();
     renderPeopleList();
   });
-  els.peopleAdd?.addEventListener("click", () => {
-    resetPersonForm();
-    els.personForm.scrollIntoView({ behavior: "smooth", block: "start" });
-    els.personName.focus({ preventScroll: true });
-  });
+  els.peopleAdd?.addEventListener("click", openNewPerson);
+  [els.entryForm, els.personForm].forEach((form) => form.addEventListener("input", (event) => {
+    if (event.target !== els.raceSearch) form.dataset.dirty = "true";
+  }));
+  els.personDrawer.addEventListener("close", () => { state.pendingEntryReturn = false; });
   els.backToTop?.addEventListener("click", () => {
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
@@ -1517,8 +1513,13 @@ export function wireEvents() {
   els.bulkStatusApply?.addEventListener("click", () => {
     applyBulkEntryStatus().catch((error) => showStatus(error.message || "批次更新狀態失敗", "error"));
   });
+  document.addEventListener("click", (event) => {
+    document.querySelectorAll(":is(.registration-data-tools, .people-filter-menu, .entries-advanced-filters, .person-more-actions)[open]").forEach((menu) => {
+      if (!menu.contains(event.target)) menu.open = false;
+    });
+  }, true);
   document.addEventListener("keydown", (event) => {
-    if (event.key !== "Escape") {
+    if (event.key !== "Escape" || document.querySelector("dialog[open]")) {
       return;
     }
     let handled = false;
@@ -1547,7 +1548,7 @@ export function wireEvents() {
   });
   els.workspaceViewTabs?.querySelectorAll("[data-workspace-view]").forEach((button) => {
     button.addEventListener("click", () => {
-      setWorkspaceView(button.dataset.workspaceView || "overview", { scroll: true, syncHash: true });
+      setWorkspaceView(button.dataset.workspaceView || "overview", { syncHash: true });
     });
   });
   els.workspaceViewTabs?.addEventListener("keydown", (event) => {
@@ -1654,20 +1655,23 @@ export function wireEvents() {
     renderEntriesList();
   });
   document.addEventListener("click", (event) => {
-    const toggleOverviewActiveButton = event.target.closest("[data-toggle-overview-active]");
-    if (toggleOverviewActiveButton) {
-      state.overviewShowAllActive = !state.overviewShowAllActive;
-      renderOverview();
+    const closeDrawerButton = event.target.closest("[data-close-drawer]");
+    if (closeDrawerButton) {
+      closeDrawerButton.closest("dialog").close();
       return;
     }
-    const openPendingButton = event.target.closest("[data-open-pending]");
-    if (openPendingButton) {
-      openEntriesForWork("", "pending");
+    if (event.target.closest("[data-new-entry]")) {
+      openNewEntry();
       return;
     }
-    const openUnpaidButton = event.target.closest("[data-open-unpaid]");
-    if (openUnpaidButton) {
-      openUnpaidNotifications();
+    const paymentButton = event.target.closest("[data-payment-sheet], [data-payment-csv]");
+    if (paymentButton) {
+      try {
+        if (paymentButton.dataset.paymentSheet) openGroupPaymentSheet(paymentButton.dataset.paymentSheet);
+        else downloadGroupPaymentCsv(paymentButton.dataset.paymentCsv);
+      } catch (error) {
+        showStatus(error.message || "輸出失敗", "error");
+      }
       return;
     }
     const openEntryButton = event.target.closest("[data-open-entry]");
@@ -1756,33 +1760,10 @@ export function wireEvents() {
     renderEntriesList();
   });
   els.raceSelect.addEventListener("change", () => {
-    saveSelectedRaceId(els.raceSelect.value);
-    renderSelectedRaceSummary(selectedRaceFromDropdown());
-    renderRaceSelectHints(selectedRaceFromDropdown());
-    renderOverview();
-    if (!els.entryId.value && !els.entryRaceName.value.trim()) {
-      const race = selectedRaceFromDropdown();
-      if (race) {
-        fillEntryFromRace(race);
-      }
-    }
-  });
-  els.sidebarCollapseToggle?.addEventListener("click", () => {
-    setSidebarCollapsed(!state.sidebarCollapsed);
-  });
-  els.useSelectedRace.addEventListener("click", () => {
     const race = selectedRaceFromDropdown();
-    if (race) {
-      fillEntryFromRace(race);
-      setWorkspaceView("entries", { scroll: true });
-      requestAnimationFrame(() => {
-        const next = state.people.length ? els.entryPersonBatch.querySelector('input[type="checkbox"]') : els.entryAddPerson;
-        next?.focus({ preventScroll: true });
-      });
-    }
+    renderRaceSelectHints(race);
+    if (race) fillEntryFromRace(race);
   });
-  els.exportSelectedRacePayments.addEventListener("click", downloadSelectedRacePaymentCsv);
-  els.exportSelectedRacePaymentHtml.addEventListener("click", downloadSelectedRacePaymentHtml);
   els.notifyScope?.addEventListener("change", () => {
     state.notifyScope = els.notifyScope.value;
     renderNotifyWorkspace();
@@ -1837,7 +1818,6 @@ export function wireEvents() {
     state.notifySelectedRaceKeys = new Set();
     state.notifySelectedPersonIds = new Set();
     state.notifyCollapsedGroups = new Set();
-    state.notifyDensity = "compact";
     state.notifyWorkspacePrimed = false;
     els.notifyScope.value = "active";
     els.notifySearch.value = "";
@@ -1903,16 +1883,6 @@ export function wireEvents() {
     els.notifyPresetSelect.value = "";
     showNotifyStatus(`已刪除篩選：${preset.name}`, "success");
   });
-  els.notifyDensityComfortable?.addEventListener("click", () => {
-    state.notifyDensity = "comfortable";
-    renderNotifyWorkspace();
-    showNotifyStatus("已切回一般密度", "success");
-  });
-  els.notifyDensityCompact?.addEventListener("click", () => {
-    state.notifyDensity = "compact";
-    renderNotifyWorkspace();
-    showNotifyStatus("已切換緊湊密度", "success");
-  });
   els.notifyExpandAll?.addEventListener("click", () => {
     state.notifyCollapsedGroups = new Set();
     renderNotifyWorkspace();
@@ -1965,11 +1935,8 @@ export function wireEvents() {
   });
   els.personReset.addEventListener("click", resetPersonForm);
   els.entryAddPerson?.addEventListener("click", () => {
+    openNewPerson();
     state.pendingEntryReturn = true;
-    resetPersonForm();
-    setWorkspaceView("people");
-    els.personForm.scrollIntoView({ behavior: "smooth", block: "start" });
-    els.personName.focus({ preventScroll: true });
   });
   els.entryReset.addEventListener("click", resetEntryForm);
   els.entryPersonId.addEventListener("change", () => {

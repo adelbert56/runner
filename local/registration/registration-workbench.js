@@ -85,6 +85,7 @@ export function renderWorkbench() {
     return;
   }
   const tasks = openTasks();
+  document.querySelector("#tab-count-overview").textContent = String(tasks.length);
   const groups = groupEntriesByRace(tasks);
   if (!groups.some((group) => group.key === view.raceKey)) view.raceKey = "";
   $("race").innerHTML = `<option value="">全部賽事（${tasks.length}）</option>${groups.map((group) => (
@@ -119,7 +120,7 @@ export function renderWorkbench() {
   $("empty").hidden = visible.length > 0;
   $("empty").textContent = tasks.length
     ? "目前沒有這類待辦。"
-    : "目前沒有待辦。要新增報名，可從「帶入賽事」選一場開始。";
+    : "目前沒有待辦。要新增報名，按右上角「新增報名」。";
   $("batch").hidden = !scoped.some((entry) => workbenchTask(entry) === "payment");
   $("batch").disabled = view.checked.size === 0;
   $("batch").textContent = view.checked.size ? `核對已選繳費（${view.checked.size} 筆）` : "核對已選繳費";
@@ -149,19 +150,15 @@ async function applyConfirm() {
   const pending = view.confirming;
   view.confirming = null;
   if (!pending || view.saving || $("confirm").returnValue !== "approve") return;
-  const previous = state.entries;
   const ids = new Set(pending.ids);
   const change = pending.kind === "payment" ? { isPaid: true } : { isRegistered: true };
   view.saving = true;
-  state.entries = previous.map((entry) => (
+  state.entries = state.entries.map((entry) => (
     ids.has(entry.id) && workbenchTask(entry) === pending.kind ? { ...entry, ...change } : entry
   ));
   try {
     await persistAndRender(pending.kind === "payment" ? `已確認 ${ids.size} 筆繳費` : `已確認 ${ids.size} 筆報名`);
   } catch (error) {
-    // 寫入失敗時畫面不能停在「已繳費」，否則使用者會以為帳已經對完。
-    state.entries = previous;
-    renderWorkbench();
     showStatus(`沒有儲存：${error.message}`, "error");
   } finally {
     view.saving = false;
@@ -207,7 +204,6 @@ export function wireWorkbench() {
     } else if (button.dataset.workbenchConfirm) {
       openConfirm(button.dataset.workbenchConfirm, [selected.id]);
     } else if ("workbenchPerson" in button.dataset) {
-      state.pendingWorkbenchReturn = true;
       editPerson(selected.personId);
       revealPersonRequiredFields({ focus: true });
     } else if ("workbenchEdit" in button.dataset) {

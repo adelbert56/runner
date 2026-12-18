@@ -2069,7 +2069,69 @@ async function assertRegistrationWorkbench(page, viewportName) {
   assert.deepEqual(puts.at(-1).entries, [{ ...saved.entries[0], isPaid: true }], `${context}: only the paid flag changes`);
   assert.equal(await page.locator("#workbench-empty").isVisible(), true, `${context}: empty state`);
   await page.screenshot({ path: resolve(screenshotDir, `${viewportName}-registration-workbench-empty.png`) });
+
+  // 存檔失敗時抽屜與已填內容都要留著，重試才寫入。
+  failSave = true;
+  await page.locator("[data-new-entry]").click();
+  const drawer = page.locator("#entry-drawer");
+  assert.equal(await page.locator("#race-select").inputValue(), "", `${context}: no preselected race`);
+  await page.locator("#entry-race-name").fill("草稿賽事");
+  await drawer.locator("[data-close-drawer]").click();
+  await page.locator("[data-new-entry]").click();
+  assert.equal(await page.locator("#entry-race-name").inputValue(), "草稿賽事", `${context}: unsaved draft is kept`);
+  await page.locator("#entry-race-date").fill("2099-02-01");
+  failSave = false;
+  await page.locator("#entry-add-person").click();
+  const person = { name: "測試隊員", phone: "0900000000", "national-id": "A123456789", birthday: "1990-01-01", "emergency-name": "聯絡人", "emergency-relationship": "家人", "emergency-phone": "0900000001" };
+  for (const [field, value] of Object.entries(person)) await page.locator(`#person-${field}`).fill(value);
+  await page.locator("#person-gender").selectOption("其他");
+  await page.locator("#person-shirt-size").selectOption("M");
+  await page.locator('#person-form [type="submit"]').click();
+  await page.locator("#person-drawer").waitFor({ state: "hidden" });
+  assert.equal(await drawer.isVisible(), true, `${context}: saving a person returns to the entry form`);
+  assert.equal(await page.locator("#entry-person-batch input:checked").count(), 1, `${context}: the new person is selected`);
+  await assertNoHorizontalOverflow(page, `${context}/drawer`);
+  await page.screenshot({ path: resolve(screenshotDir, `${viewportName}-registration-drawer.png`) });
+  failSave = true;
+  const before = puts.length;
+  await page.locator('#entry-form [type="submit"]').click();
+  await page.waitForFunction(() => document.querySelector("#entry-status-message").classList.contains("error"));
+  assert.equal(puts.length, before + 1);
+  assert.equal(await drawer.isVisible(), true, `${context}: a failed save keeps the form open`);
+  assert.equal(await page.locator("#entry-race-name").inputValue(), "草稿賽事", `${context}: a failed save keeps the input`);
+  assert.equal(await page.locator("#tab-count-entries").textContent(), "1", `${context}: a failed save is not shown as stored`);
+  failSave = false;
+  await page.locator('#entry-form [type="submit"]').click();
+  await drawer.waitFor({ state: "hidden" });
+  assert.equal(await page.locator("#tab-count-entries").textContent(), "2", `${context}: retry stores the entry once`);
+  assert.equal(puts.at(-1).entries.filter((entry) => entry.raceName === "草稿賽事").length, 1);
   await page.unroute("**/api/registration-data", handler);
+
+  await page.goto("about:blank");
+  await page.goto(`${url}?demo=1#pending-queue`, { waitUntil: "networkidle" });
+  for (const view of ["overview", "entries", "people", "notify"]) {
+    await page.locator(`#workspace-tab-${view}`).click();
+    await assertNoHorizontalOverflow(page, `${context}/${view}`);
+    await assertTextFitsControls(page, `${context}/${view}`);
+    const broken = await page.locator(`#workspace-${view}`).evaluate((root) => {
+      const limit = root.getBoundingClientRect();
+      return [...root.querySelectorAll("button, input, select, summary, h2, h3, p, td, strong")]
+        .filter((element) => element.checkVisibility() && element.getClientRects().length && !element.closest(".visually-hidden"))
+        .filter((element) => { const box = element.getBoundingClientRect(); return box.left < limit.left - 1 || box.right > limit.right + 1; })
+        .map((element) => element.textContent.trim().slice(0, 30) || element.id);
+    });
+    assert.equal(broken.join("|"), "", `${context}/${view}: content leaves its panel: ${broken.join("|")}`);
+    await page.screenshot({ path: resolve(screenshotDir, `${viewportName}-registration-${view}.png`), fullPage: true });
+  }
+  await page.locator("#workspace-tab-entries").click();
+  const [download] = await Promise.all([page.waitForEvent("download"), page.locator("[data-payment-csv]").first().click()]);
+  assert.match(download.suggestedFilename(), /^繳費確認-.*\.csv$/, `${context}: payment CSV`);
+  await page.locator("[data-edit-entry]").first().click();
+  assert.equal(await page.locator("#entry-race-source").isVisible(), false, `${context}: editing cannot swap the race by accident`);
+  await page.locator("#entry-drawer [data-close-drawer]").click();
+  await page.locator("[data-new-entry]").click();
+  assert.equal(await page.locator("#entry-race-name").inputValue(), "", `${context}: a new entry does not inherit the edited one`);
+  await page.locator("#entry-drawer [data-close-drawer]").click();
   console.log(`OK ${context} review, rollback and demo isolation`);
 }
 

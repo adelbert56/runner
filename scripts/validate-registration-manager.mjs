@@ -159,7 +159,7 @@ assertCheck(
 );
 assertCheck(
   registrationHtml.includes('id="race-select"') &&
-    registrationHtml.includes('id="use-selected-race"') &&
+    registrationHtml.includes('id="entry-race-source"') &&
     registrationSource.includes("selectedRaceFromDropdown") &&
     !registrationSource.includes("data-use-race"),
   "registration manager uses a dropdown race picker instead of a long card list"
@@ -192,7 +192,7 @@ assertCheck(
     registrationHtml.includes('id="workspace-overview"') &&
     registrationHtml.includes('id="workspace-people"') &&
     registrationHtml.includes('id="workspace-entries"') &&
-    registrationHtml.includes('id="overview-selected-race"') &&
+    registrationHtml.includes('id="overview-active-groups"') &&
     registrationHtml.includes('id="entries-scope-tabs"') &&
     registrationHtml.includes('id="entries-history-summary"') &&
     registrationHtml.includes('id="entries-pagination"') &&
@@ -232,14 +232,13 @@ assertCheck(
   "registration manager masks list contacts, shows and copies full local basic details on demand, keeps history shortcuts, and returns focus after save"
 );
 assertCheck(
-  registrationHtml.includes('class="panel-subtitle"') &&
-    registrationHtml.includes('id="people-add"') &&
+  registrationHtml.includes('id="people-add"') &&
     registrationSource.includes("people-select-all-page") &&
     registrationSource.includes("els.peopleAdd") &&
     registrationSource.includes("AVATAR_PALETTE") &&
     registrationSource.includes("page-number") &&
-    registrationCss.includes("--people-row-columns: 34px") &&
-    registrationCss.includes(".person-row-pending.has-pending") &&
+    registrationSystemCss.includes(".person-row { display: grid") &&
+    registrationSystemCss.includes(".person-row-pending.has-pending") &&
     registrationCss.includes(".pagination-controls"),
   "registration people directory keeps its compact table hierarchy, visual status badges, numeric pagination, and direct new-person entry"
 );
@@ -260,30 +259,29 @@ assertCheck(
     registrationSource.includes("restorePageSizePreferences") &&
     registrationSource.includes("selectAll.indeterminate") &&
     registrationSystemCss.includes(".workbench-filter") &&
-    registrationCss.includes(".people-filter-popover"),
+    registrationSystemCss.includes(".people-filter-popover"),
   "registration pending queue and team directory retain their B2B UI controls, direct workspace hashes, and selection state"
 );
 assertCheck(
-    registrationHtml.includes('id="export-selected-race-payments"') &&
-    registrationSource.includes("downloadSelectedRacePaymentCsv") &&
+  registrationSource.includes("data-payment-csv") &&
+    registrationSource.includes("downloadGroupPaymentCsv") &&
     registrationSource.includes("paymentExportRows") &&
     registrationSource.includes("繳費狀態") &&
-    registrationSource.includes("手機末三碼") &&
     registrationSource.includes("phoneLastThree") &&
     registrationSource.includes("text/csv;charset=utf-8") &&
     registrationSource.includes("\\uFEFF"),
-  "registration manager exports selected-race payment confirmation CSV"
+  "registration manager exports a payment confirmation CSV for each race"
 );
 assertCheck(
-  registrationHtml.includes('id="export-selected-race-payment-html"') &&
-    registrationSource.includes("downloadSelectedRacePaymentHtml") &&
+  registrationSource.includes("data-payment-sheet") &&
+    registrationSource.includes("openGroupPaymentSheet") &&
     registrationSource.includes("buildPaymentReminderHtml") &&
     registrationSource.includes("Registration Payment Check") &&
     registrationSource.includes("報名繳費確認表") &&
     registrationSource.includes("text/html;charset=utf-8") &&
     registrationSource.includes("繳費確認截圖") &&
     !registrationSource.includes("催款"),
-  "registration manager exports selected-race payment confirmation screenshot HTML"
+  "registration manager opens a payment confirmation sheet for each race"
 );
 assertCheck(
   registrationSource.includes("participant-summary-card") &&
@@ -296,30 +294,27 @@ assertCheck(
   "notification preview keeps responsive participant, status, and amount presentation"
 );
 assertCheck(
-  registrationSource.includes("SELECTED_RACE_STORAGE_KEY") &&
-    registrationSource.includes("savedSelectedRaceId") &&
-    registrationSource.includes("saveSelectedRaceId") &&
-    registrationSource.includes("localStorage") &&
-    registrationSource.includes("els.raceSelect.value || savedSelectedRaceId()"),
-  "registration manager restores the selected race after page refresh"
+  !registrationSource.includes("selectedRaceId") &&
+    registrationSource.includes("請選擇賽事") &&
+    registrationSource.includes("distances.length === 1"),
+  "new entries start without a preselected race, and a distance is only prefilled when there is one"
 );
 assertCheck(
   registrationHtml.includes('id="registration-workbench"') &&
-    registrationHtml.includes("data-open-pending") &&
-    registrationHtml.includes("data-open-unpaid") &&
-    !registrationHtml.includes("sidebar-group-preview") &&
+    registrationHtml.includes('id="entry-drawer"') &&
+    registrationHtml.includes('id="person-drawer"') &&
+    !registrationHtml.includes("workspace-sidebar") &&
     registrationSource.includes("openEntriesForWork") &&
-    registrationSource.includes("openNotifyForEntry") &&
-    registrationSource.includes("openUnpaidNotifications"),
-  "registration workbench routes pending tasks into entries and notifications without duplicate race context"
+    registrationSource.includes("openNotifyForEntry"),
+  "registration workbench keeps forms in drawers and routes tasks into entries and notifications"
 );
 assertCheck(
   registrationHtml.includes("workspace-form-details") &&
     registrationHtml.includes("entry-advanced-fields") &&
     registrationHtml.includes("notify-race-picker") &&
     registrationHtml.includes("notify-people-picker") &&
-    registrationCss.includes("grid-template-areas") &&
-    registrationCss.includes(".notify-race-picker"),
+    registrationSystemCss.includes(".notify-fields") &&
+    registrationSystemCss.includes(".notify-pickers"),
   "registration workspace layers optional form fields and keeps notification filters integrated horizontally"
 );
 assertCheck(
