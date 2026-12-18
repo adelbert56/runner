@@ -14,8 +14,8 @@
     <link rel="apple-touch-icon" sizes="180x180" href="/site/assets/apple-touch-icon.png?v=20260630-registration-notify1">
     <link rel="stylesheet" href="/site/styles.css?v=20261103-backup1">
     <link rel="stylesheet" href="/site/modern.css?v=20261201-row-tone1">
-    <link rel="stylesheet" href="./registration.css?v=20261218-site-shell1">
-    <link rel="stylesheet" href="./registration-system.css?v=20261218-site-shell1">
+    <link rel="stylesheet" href="./registration.css?v=20261218-notify1">
+    <link rel="stylesheet" href="./registration-system.css?v=20261218-notify1">
   </head>
   <body class="registration-page">
     <header class="site-header">
@@ -220,77 +220,60 @@
       </section>
 
       <section class="workspace-view" id="workspace-notify" role="tabpanel" aria-labelledby="workspace-tab-notify" data-workspace-panel="notify" hidden>
-        <section class="panel workbench-box notify-filters" aria-labelledby="notify-filter-title">
-          <div class="workbench-list-head">
-            <h2 id="notify-filter-title">選擇通知對象</h2>
-            <div class="notify-presets">
-              <select id="notify-preset-select" aria-label="常用篩選"><option value="">套用常用篩選…</option></select>
-              <button class="secondary-action" type="button" id="notify-preset-save">儲存篩選</button>
-              <button class="secondary-action danger-action" type="button" id="notify-preset-delete">刪除</button>
+        <div class="notify-fields">
+          <label><span>範圍</span>
+            <select id="notify-scope">
+              <option value="active">目前賽事</option>
+              <option value="history">歷史紀錄</option>
+              <option value="all">全部</option>
+            </select>
+          </label>
+          <label><span>進度</span>
+            <select id="notify-progress">
+              <option value="all">全部</option>
+              <option value="pending">只看未完成</option>
+              <option value="unpaid">只看未繳費</option>
+              <option value="registered">只看已報名</option>
+              <option value="unregistered">只看未報名</option>
+              <option value="complete">只看已完成</option>
+            </select>
+          </label>
+          <label><span>關鍵字</span><input id="notify-search" type="search" placeholder="姓名、賽事、距離、備註、尺寸"></label>
+          <details class="notify-more" id="notify-more">
+            <summary>更多條件<span id="notify-more-count"></span></summary>
+            <div class="notify-more-panel">
+              <fieldset class="notify-race-picker"><legend>指定賽事</legend>
+                <div class="notify-picker-actions"><button class="secondary-action" type="button" id="notify-races-all">全選</button><button class="secondary-action" type="button" id="notify-races-clear">清空</button></div>
+                <div id="notify-race-list" class="notify-chip-list"></div>
+              </fieldset>
+              <fieldset class="notify-people-picker"><legend>指定隊員</legend>
+                <div class="notify-picker-actions"><button class="secondary-action" type="button" id="notify-people-all">全選</button><button class="secondary-action" type="button" id="notify-people-clear">清空</button></div>
+                <div id="notify-people-list" class="notify-chip-list"></div>
+              </fieldset>
+              <div class="notify-presets">
+                <select id="notify-preset-select" aria-label="常用篩選"><option value="">套用常用篩選…</option></select>
+                <button class="secondary-action" type="button" id="notify-preset-save">儲存目前篩選</button>
+                <button class="secondary-action danger-action" type="button" id="notify-preset-delete">刪除篩選</button>
+                <button class="secondary-action" type="button" id="notify-reset">全部重設</button>
+              </div>
             </div>
-          </div>
-                  <div class="notify-fields">
-                    <label>
-                      <span>範圍</span>
-                      <select id="notify-scope">
-                        <option value="active">目前賽事</option>
-                        <option value="all">全部</option>
-                        <option value="history">歷史紀錄</option>
-                      </select>
-                    </label>
-                    <label>
-                      <span>關鍵字</span>
-                      <input id="notify-search" type="search" placeholder="姓名、賽事、距離、備註、尺寸">
-                    </label>
-                    <label>
-                      <span>進度</span>
-                      <select id="notify-progress">
-                        <option value="all">全部</option>
-                        <option value="pending">只看未完成</option>
-                        <option value="unpaid">只看未繳費</option>
-                        <option value="registered">只看已報名</option>
-                        <option value="unregistered">只看未報名</option>
-                        <option value="complete">只看已完成</option>
-                      </select>
-                    </label>
-                  </div>
-          <div class="notify-pickers">
-            <details class="notify-race-picker"><summary>指定賽事</summary>
-              <div class="notify-picker-actions"><button class="secondary-action" type="button" id="notify-races-all">全選</button><button class="secondary-action" type="button" id="notify-races-clear">清空</button></div>
-                    <div id="notify-race-list" class="notify-chip-list">
-                      <div class="empty-state">尚無賽事資料</div>
-                    </div>
-            </details>
-            <details class="notify-people-picker"><summary>指定隊員</summary>
-              <div class="notify-picker-actions"><button class="secondary-action" type="button" id="notify-people-all">全選</button><button class="secondary-action" type="button" id="notify-people-clear">清空</button></div>
-                    <div id="notify-people-list" class="notify-chip-list">
-                      <div class="empty-state">尚未建立人員</div>
-                    </div>
-            </details>
-          </div>
-        </section>
-        <section class="panel workbench-box" aria-labelledby="notify-results-title">
-          <div class="workbench-list-head">
-            <h2 id="notify-results-title">通知清單</h2>
-            <div class="notify-batch-actions">
-              <button class="secondary-action" type="button" id="notify-reset">清空篩選</button>
-              <button class="secondary-action" type="button" id="notify-open-preview">開啟通知分頁</button>
-              <button class="primary-action" type="button" id="notify-copy-batch">複製全部通知</button>
+          </details>
+        </div>
+        <div class="workbench-layout notify-layout">
+          <section class="panel workbench-box" aria-labelledby="notify-results-title">
+            <div class="workbench-list-head">
+              <div><h2 id="notify-results-title" tabindex="-1">通知對象</h2><p class="workbench-muted" id="notify-summary"></p></div>
+              <div class="notify-batch-actions">
+                <button class="secondary-action" type="button" id="notify-open-preview">全部開分頁</button>
+                <button class="secondary-action" type="button" id="notify-copy-batch">複製全部</button>
+              </div>
             </div>
-          </div>
-          <dl class="notify-totals">
-            <div><dt>隊員</dt><dd id="notify-summary-people">0</dd></div>
-            <div><dt>賽事</dt><dd id="notify-summary-races">0</dd></div>
-            <div><dt>待處理</dt><dd id="notify-summary-pending">0</dd></div>
-            <div><dt>待收金額</dt><dd id="notify-summary-unpaid">0</dd></div>
-          </dl>
-          <div class="notify-view-actions">
-            <button class="ghost-action" type="button" id="notify-expand-all">全部展開</button>
-            <button class="ghost-action" type="button" id="notify-collapse-all">全部收合</button>
-          </div>
-          <div id="notify-status-message" class="status-message" aria-live="polite"></div>
-          <div id="notify-results" class="notify-results-shell"><div class="empty-state">尚未建立報名紀錄</div></div>
-        </section>
+            <ol class="workbench-people" id="notify-results"></ol>
+            <p class="workbench-muted" id="notify-empty">資料讀取中</p>
+          </section>
+          <section class="panel workbench-box" id="notify-detail" aria-label="通知內容" hidden></section>
+        </div>
+        <div id="notify-status-message" class="status-message" aria-live="polite"></div>
       </section>
     </main>
 

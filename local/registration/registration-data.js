@@ -64,8 +64,6 @@ export function saveNotifyPreferences() {
       progress: state.notifyProgress,
       selectedRaceKeys: [...state.notifySelectedRaceKeys],
       selectedPersonIds: [...state.notifySelectedPersonIds],
-      collapsedGroups: [...state.notifyCollapsedGroups],
-      workspacePrimed: state.notifyWorkspacePrimed,
     }));
   } catch {
     // Notify filters still work without storage.
@@ -84,8 +82,6 @@ export function restoreNotifyPreferences() {
     state.notifyProgress = typeof parsed.progress === "string" ? parsed.progress : "all";
     state.notifySelectedRaceKeys = new Set(normalizeArray(parsed.selectedRaceKeys).map((value) => String(value || "")));
     state.notifySelectedPersonIds = new Set(normalizeArray(parsed.selectedPersonIds).map((value) => String(value || "")));
-    state.notifyCollapsedGroups = new Set(normalizeArray(parsed.collapsedGroups).map((value) => String(value || "")));
-    state.notifyWorkspacePrimed = Boolean(parsed.workspacePrimed);
   } catch {
     // Ignore malformed saved prefs.
   }

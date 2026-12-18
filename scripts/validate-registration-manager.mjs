@@ -314,7 +314,7 @@ assertCheck(
     registrationHtml.includes("notify-race-picker") &&
     registrationHtml.includes("notify-people-picker") &&
     registrationSystemCss.includes(".notify-fields") &&
-    registrationSystemCss.includes(".notify-pickers"),
+    registrationSource.includes("data-notify-open"),
   "registration workspace layers optional form fields and keeps notification filters integrated horizontally"
 );
 assertCheck(

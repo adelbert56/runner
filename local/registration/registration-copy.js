@@ -129,49 +129,27 @@ export function notifyRaceLabel(entry) {
   return [raceDate || "日期待補", entry.raceName || "未命名賽事"].join("｜");
 }
 
+// 待處理的排前面並寫清楚差哪一步；已完成的每場只留一行。畫面預覽與複製共用這段文字。
 export function notifyCardMessage(group) {
-  const lines = group.entries.map((entry, index) => {
-    const bits = [
-      `${index + 1}. ${entry.raceName || "未命名賽事"}`,
-      entry.raceDate ? `日期 ${String(entry.raceDate).slice(0, 10)}` : "",
-      entry.distance ? `組別 ${entry.distance}` : "",
-      `報名 ${entry.isRegistered ? "已完成" : "未完成"}`,
-      `繳費 ${entry.isPaid ? "已完成" : "未完成"}`,
-      entry.paidAmount ? `金額 ${formatMoney(entry.paidAmount)}` : "",
-      entry.notes ? `備註 ${entry.notes}` : "",
-    ].filter(Boolean);
-    return bits.join("｜");
-  });
-  const totals = [
-    group.unpaidAmount ? `待收合計：${formatMoney(group.unpaidAmount)}` : "",
-    group.pendingCount ? `待處理筆數：${group.pendingCount}` : "目前皆已完成",
-  ].filter(Boolean);
-  return [
-    `${group.name} 您好，`,
-    "以下是目前報名狀態整理：",
-    ...lines,
-    ...totals,
-  ].join("\n");
-}
-
-export function notifyCardPreviewSummary(group) {
-  const previewEntries = group.entries.slice(0, 3).map((entry) => {
-    const bits = [
-      entry.raceDate ? String(entry.raceDate).slice(0, 10) : "日期待補",
-      entry.raceName || "未命名賽事",
-      entry.distance || "未填組別",
-      entry.isPaid ? "已繳費" : entry.isRegistered ? "待繳費" : "待報名",
-    ];
-    return `• ${bits.join("｜")}`;
-  });
-  if (group.entries.length > 3) {
-    previewEntries.push(`• 其餘 ${group.entries.length - 3} 場請直接開分頁查看摘要表`);
+  const line = (entry, index, todo = "") => `${index + 1}. ${[
+    entry.raceName || "未命名賽事",
+    String(entry.raceDate || "").slice(0, 10) || "日期待補",
+    entry.distance,
+    entry.paidAmount ? formatMoney(entry.paidAmount) : "",
+    todo,
+    entry.notes ? `備註 ${entry.notes}` : "",
+  ].filter(Boolean).join("｜")}`;
+  const pending = group.entries.filter((entry) => !entry.isRegistered || !entry.isPaid);
+  const done = group.entries.filter((entry) => entry.isRegistered && entry.isPaid);
+  const blocks = [`${group.name} 您好，以下是您的報名狀態：`];
+  if (pending.length) {
+    blocks.push(["【待處理】", ...pending.map((entry, index) => line(entry, index, entry.isRegistered ? "待繳費" : "待完成報名"))].join("\n"));
   }
-  return [
-    `${group.name} 目前共有 ${group.entries.length} 筆紀錄，待處理 ${group.pendingCount} 筆。`,
-    group.unpaidAmount ? `待收總額 ${formatMoney(group.unpaidAmount)}。` : "目前沒有待收金額。",
-    ...previewEntries,
-  ].join("\n");
+  if (done.length) {
+    blocks.push(["【已完成報名與繳費】", ...done.map((entry, index) => line(entry, index))].join("\n"));
+  }
+  if (group.unpaidAmount) blocks.push(`待收合計：${formatMoney(group.unpaidAmount)}`);
+  return blocks.join("\n\n");
 }
 
 export function notifyRangeLabel(group) {

@@ -114,11 +114,11 @@
 .entries-advanced-filter-menu { position: absolute; z-index: 10; top: calc(100% + 4px); right: 0; display: grid; gap: 12px; width: 220px; padding: 16px; border: 1px solid var(--rm-border); border-radius: var(--rm-radius); background: var(--rm-surface); box-shadow: 0 10px 24px rgba(19, 49, 35, .12); }
 .entries-advanced-filter-menu label { display: grid; gap: 4px; font-weight: 700; }
 .entry-year-title { margin: 16px 0 8px; font-size: 16px; }
-.entry-card, .notify-person-card { margin: 0 0 12px; padding: 16px; border: 1px solid var(--rm-border); border-radius: 10px; background: var(--rm-surface); }
+.entry-card { margin: 0 0 12px; padding: 16px; border: 1px solid var(--rm-border); border-radius: 10px; background: var(--rm-surface); }
 .is-focused { outline: 2px solid var(--rm-primary); outline-offset: 2px; }
 .entry-group-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
-.registration-page :is(.entry-group-header, .notify-card-head) h3 { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; font-size: 17px; }
-.registration-page :is(.entry-group-header, .notify-card-head) p { margin: 4px 0 0; color: var(--rm-muted); font-size: 14px; overflow-wrap: anywhere; }
+.registration-page .entry-group-header h3 { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; font-size: 17px; }
+.registration-page .entry-group-header p { margin: 4px 0 0; color: var(--rm-muted); font-size: 14px; overflow-wrap: anywhere; }
 .entry-group-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .entry-table { width: 100%; border-collapse: collapse; }
 .entry-table th { padding: 8px; color: var(--rm-muted); font-size: 13px; font-weight: 400; text-align: left; }
@@ -126,7 +126,7 @@
 .entry-table-check { width: 44px; }
 .entry-table-check input { width: 18px; height: 18px; margin: 0; accent-color: var(--rm-primary); }
 .entry-flag { color: var(--rm-primary); }
-.entry-flag.is-open, .registration-page .notify-card-amount.is-open { color: var(--rm-warning); font-weight: 700; }
+.entry-flag.is-open { color: var(--rm-warning); font-weight: 700; }
 td.entry-table-actions { white-space: nowrap; text-align: right; }
 .registration-page .entry-table-actions .mini-action { min-height: 44px; padding: 0 12px; border-color: transparent; background: none; }
 .registration-page .entry-table-actions .mini-action:hover { background: var(--rm-primary-soft); }
@@ -191,28 +191,22 @@ td.entry-table-actions { white-space: nowrap; text-align: right; }
 .entry-race-source .race-select-hints { grid-column: 1 / -1; }
 
 /* Notifications: choose on top, read the full-width list below. */
-.notify-fields { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr); gap: 12px; }
-.notify-fields label { display: grid; gap: 4px; min-width: 0; font-size: 14px; font-weight: 700; }
-.notify-pickers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
-.registration-page .notify-pickers > details { padding: 0 12px; border: 1px solid var(--rm-border); border-radius: 8px; background: none; }
-.notify-pickers summary { min-height: 44px; align-content: center; cursor: pointer; font-weight: 700; }
-.notify-picker-actions, .notify-presets, .notify-batch-actions, .notify-view-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-.registration-page .notify-chip-list { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; max-height: 240px; overflow-y: auto; }
-.notify-totals { display: flex; flex-wrap: wrap; gap: 8px 32px; margin: 0 0 12px; }
-.notify-totals div { display: flex; align-items: baseline; gap: 8px; }
-.notify-totals dt { color: var(--rm-muted); font-size: 14px; }
-.notify-totals dd { margin: 0; font-size: 18px; font-weight: 700; }
-.notify-view-actions { margin-bottom: 12px; }
-.notify-card-head { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 12px 24px; }
-.registration-page .notify-card-amount { margin: 0; font-variant-numeric: tabular-nums; }
-.notify-card-actions { display: flex; flex-wrap: wrap; gap: 8px; }
-.notify-card-actions button { min-height: 44px; }
-.notify-person-card.is-collapsed .notify-card-body { display: none; }
-.notify-card-body { margin-top: 12px; }
-.notify-card-body pre { margin: 0; padding: 12px; border-radius: 8px; background: var(--rm-surface-subtle); font: inherit; white-space: pre-wrap; overflow-wrap: anywhere; }
-.notify-entry-row { display: grid; grid-template-columns: 110px minmax(0, 1fr) auto; gap: 8px 16px; padding: 12px 0; border-bottom: 1px solid var(--rm-border); }
-.notify-entry-row :is(strong, span, small) { display: block; }
-.notify-entry-row :is(span, small, p) { margin: 2px 0 0; color: var(--rm-muted); font-size: 13px; }
+.notify-fields { display: grid; grid-template-columns: 180px 180px minmax(0, 1fr) auto; align-items: end; gap: 12px; margin-bottom: 16px; }
+.notify-fields > label { display: grid; gap: 4px; min-width: 0; font-size: 14px; font-weight: 700; }
+.registration-page .notify-fields :is(select, input[type="search"]) { box-sizing: border-box; width: 100%; min-width: 0; min-height: 44px; padding: 8px 12px; border: 1px solid var(--rm-border); border-radius: 8px; background: var(--rm-surface); color: var(--rm-text); font: inherit; }
+.notify-more { position: relative; }
+.notify-more > summary { box-sizing: border-box; min-height: 44px; padding: 0 12px; align-content: center; border: 1px solid var(--rm-border); border-radius: 8px; background: var(--rm-surface); cursor: pointer; font-weight: 700; }
+.notify-more-panel { position: absolute; z-index: 10; top: calc(100% + 4px); right: 0; display: grid; gap: 16px; box-sizing: border-box; width: min(640px, calc(100vw - 32px)); padding: 16px; border: 1px solid var(--rm-border); border-radius: var(--rm-radius); background: var(--rm-surface); box-shadow: 0 10px 24px rgba(19, 49, 35, .12); }
+.notify-more fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+.notify-more legend { padding: 0 0 8px; font-weight: 700; }
+.notify-picker-actions, .notify-presets, .notify-batch-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.registration-page .notify-presets select { flex: 1 1 180px; width: auto; }
+.registration-page .notify-chip-list { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 0; max-height: 200px; overflow-y: auto; }
+.notify-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); }
+.notify-person { grid-template-columns: minmax(0, 1fr); }
+.registration-page .notify-person .workbench-open { padding-left: 12px; }
+.workbench-open > span.is-open { color: var(--rm-warning); }
+.notify-message { margin: 0 0 12px; padding: 16px; border-radius: 8px; background: var(--rm-surface-subtle); color: var(--rm-text); font: inherit; line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere; }
 
 #toast-host { margin: 0; padding: 0; border: 0; inset: auto 22px 22px auto; background: none; overflow: visible; }
 #toast-host:not(:popover-open) { display: none; }
@@ -244,13 +238,15 @@ td.entry-table-actions { white-space: nowrap; text-align: right; }
   .entry-table td.entry-table-actions { display: flex; justify-content: space-between; padding-left: 40px; grid-column: 1 / -1; text-align: left; white-space: normal; }
   .entry-table .entry-person-details-row { display: block; }
   .entry-table .entry-person-details-row td { display: block; }
-  .notify-card-head { grid-template-columns: minmax(0, 1fr); }
-  .notify-entry-row { grid-template-columns: minmax(0, 1fr); }
+  .notify-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .notify-fields > :is(label:nth-of-type(3), .notify-more) { grid-column: 1 / -1; }
+  .notify-more-panel { right: auto; left: 0; width: 100%; }
+  .notify-layout { grid-template-columns: minmax(0, 1fr); }
   .registration-page .registration-drawer .form-actions { display: flex; flex-direction: row; gap: 8px; }
   .registration-page .registration-drawer .form-actions .primary-action { flex: 1; width: auto; }
   .registration-page .registration-drawer .form-actions .ghost-action { flex: none; width: auto; }
   .registration-drawer { padding: 0 16px 24px; }
-  .registration-page .registration-drawer .field-grid, .entry-race-source, .notify-fields, .notify-pickers { grid-template-columns: minmax(0, 1fr); }
+  .registration-page .registration-drawer .field-grid, .entry-race-source { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 900px) {
   .person-row { grid-template-columns: 34px minmax(0, 1fr) auto; }

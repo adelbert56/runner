@@ -115,10 +115,14 @@ export function openEntriesForWork(entryId = "", progress = "all") {
 export function openNotifyForEntry(entryId) {
   const entry = state.entries.find((item) => item.id === entryId);
   if (!entry) return;
+  state.notifyScope = entryTimeBucket(entry);
+  state.notifyQuery = "";
   state.notifySelectedRaceKeys = new Set([notifyRaceKey(entry)]);
   state.notifySelectedPersonIds = new Set(entry.personId ? [entry.personId] : []);
-  state.notifyProgress = entry.isRegistered && !entry.isPaid ? "unpaid" : "pending";
+  state.notifyProgress = "all";
   setWorkspaceView("notify", { scroll: true });
+  els.notifyScope.value = state.notifyScope;
+  els.notifySearch.value = "";
   els.notifyProgress.value = state.notifyProgress;
   renderNotifyPickerLists();
   renderNotifyWorkspace();
@@ -1514,8 +1518,8 @@ export function wireEvents() {
     applyBulkEntryStatus().catch((error) => showStatus(error.message || "批次更新狀態失敗", "error"));
   });
   document.addEventListener("click", (event) => {
-    document.querySelectorAll(":is(.registration-data-tools, .people-filter-menu, .entries-advanced-filters, .person-more-actions)[open]").forEach((menu) => {
-      if (!menu.contains(event.target)) menu.open = false;
+    document.querySelectorAll(":is(.registration-data-tools, .people-filter-menu, .entries-advanced-filters, .person-more-actions, .notify-more)[open]").forEach((menu) => {
+      if (!event.composedPath().includes(menu)) menu.open = false;
     });
   }, true);
   document.addEventListener("keydown", (event) => {
@@ -1734,15 +1738,18 @@ export function wireEvents() {
       }
       return;
     }
-    const toggleNotifyGroupButton = event.target.closest("[data-toggle-notify-group]");
-    if (toggleNotifyGroupButton) {
-      const key = toggleNotifyGroupButton.dataset.toggleNotifyGroup || "";
-      if (!key) {
-        return;
-      }
-      if (state.notifyCollapsedGroups.has(key)) state.notifyCollapsedGroups.delete(key);
-      else state.notifyCollapsedGroups.add(key);
+    const openNotifyRow = event.target.closest("[data-notify-open]");
+    if (openNotifyRow) {
+      state.notifySelectedKey = openNotifyRow.dataset.notifyOpen;
       renderNotifyWorkspace();
+      document.querySelector("#notify-detail-title")?.focus({ preventScroll: true });
+      if (window.matchMedia("(max-width: 760px)").matches) els.notifyDetail.scrollIntoView({ block: "start", behavior: "instant" });
+      return;
+    }
+    if (event.target.closest("[data-notify-back]")) {
+      const title = document.querySelector("#notify-results-title");
+      title.focus({ preventScroll: true });
+      title.scrollIntoView({ block: "center", behavior: "instant" });
       return;
     }
     const pageButton = event.target.closest("[data-page-kind]");
@@ -1766,6 +1773,7 @@ export function wireEvents() {
   });
   els.notifyScope?.addEventListener("change", () => {
     state.notifyScope = els.notifyScope.value;
+    renderNotifyPickerLists();
     renderNotifyWorkspace();
   });
   els.notifySearch?.addEventListener("input", debounce(() => {
@@ -1777,7 +1785,7 @@ export function wireEvents() {
     renderNotifyWorkspace();
   });
   els.notifyRacesAll?.addEventListener("click", () => {
-    state.notifySelectedRaceKeys = new Set(state.entries.map((entry) => notifyRaceKey(entry)));
+    state.notifySelectedRaceKeys = new Set([...els.notifyRaceList.querySelectorAll("input")].map((input) => input.value));
     renderNotifyPickerLists();
     renderNotifyWorkspace();
   });
@@ -1817,8 +1825,7 @@ export function wireEvents() {
     state.notifyProgress = "all";
     state.notifySelectedRaceKeys = new Set();
     state.notifySelectedPersonIds = new Set();
-    state.notifyCollapsedGroups = new Set();
-    state.notifyWorkspacePrimed = false;
+    state.notifySelectedKey = "";
     els.notifyScope.value = "active";
     els.notifySearch.value = "";
     els.notifyProgress.value = "all";
@@ -1882,17 +1889,6 @@ export function wireEvents() {
     renderNotifyPresetOptions();
     els.notifyPresetSelect.value = "";
     showNotifyStatus(`已刪除篩選：${preset.name}`, "success");
-  });
-  els.notifyExpandAll?.addEventListener("click", () => {
-    state.notifyCollapsedGroups = new Set();
-    renderNotifyWorkspace();
-    showNotifyStatus("已展開全部人員卡", "success");
-  });
-  els.notifyCollapseAll?.addEventListener("click", () => {
-    const groups = buildNotifyGroups(filteredNotifyEntries());
-    state.notifyCollapsedGroups = new Set(groups.map((group) => group.key));
-    renderNotifyWorkspace();
-    showNotifyStatus("已收合全部人員卡", "success");
   });
   els.exportBatchData?.addEventListener("click", () => {
     downloadBatchWorkbook().then(() => showStatus("已匯出可批次編輯的 Excel", "success")).catch((error) => showStatus(error.message || "Excel 匯出失敗", "error"));

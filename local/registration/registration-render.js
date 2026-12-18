@@ -18,7 +18,7 @@ import {
   overviewStatusTag,
   pendingTone,
   notifyRangeLabel,
-  notifyCardPreviewSummary,
+  notifyCardMessage,
   personLabel,
   raceId,
   compactRaceOptionLabel,
@@ -272,8 +272,10 @@ export function buildNotifyGroups(entries) {
 }
 
 export function renderNotifyPickerLists() {
+  const picked = state.notifySelectedRaceKeys.size + state.notifySelectedPersonIds.size;
+  els.notifyMoreCount.textContent = picked ? `（已選 ${picked}）` : "";
   const raceEntries = state.entries
-    .slice()
+    .filter((entry) => state.notifyScope === "all" || entryTimeBucket(entry) === state.notifyScope || state.notifySelectedRaceKeys.has(notifyRaceKey(entry)))
     .sort((a, b) => `${a.raceDate}|${a.raceName}`.localeCompare(`${b.raceDate}|${b.raceName}`, "zh-Hant"))
     .reduce((items, entry) => {
       const key = notifyRaceKey(entry);
@@ -332,77 +334,55 @@ export function renderNotifyPresetOptions() {
   }
 }
 
+function notifyRowStatus(group) {
+  if (group.unpaidAmount) return `待收 ${formatMoney(group.unpaidAmount)}`;
+  return group.pendingCount ? `待處理 ${group.pendingCount} 筆` : "已完成";
+}
+
 export function renderNotifyWorkspace() {
-  if (state.loadState === "loading") {
-    els.notifyResults.innerHTML = '<div class="empty-state">正在讀取報名與賽事資料…</div>';
+  const showEmpty = (message) => {
+    els.notifyResults.innerHTML = "";
+    els.notifySummary.textContent = "";
+    els.notifyEmpty.hidden = false;
+    els.notifyEmpty.textContent = message;
+    els.notifyDetail.hidden = true;
+    els.notifyCopyBatch.disabled = true;
+    els.notifyOpenPreview.disabled = true;
     return [];
-  }
-  if (state.loadState === "error") {
-    els.notifyResults.innerHTML = `<div class="empty-state">資料讀取失敗：${escapeHtml(state.loadError || "請重新整理後再試一次。")}</div>`;
-    return [];
-  }
-  const filteredEntries = filteredNotifyEntries();
-  const groups = buildNotifyGroups(filteredEntries);
-  const uniqueRaceCount = new Set(filteredEntries.map((entry) => notifyRaceKey(entry))).size;
-  const unpaidGroups = groups.filter((group) => group.unpaidAmount > 0 || group.pendingCount > 0);
-  const unpaidAmount = groups.reduce((sum, group) => sum + group.unpaidAmount, 0);
-
-  els.notifySummaryPeople.textContent = String(groups.length);
-  els.notifySummaryRaces.textContent = String(uniqueRaceCount);
-  els.notifySummaryPending.textContent = String(unpaidGroups.length);
-  els.notifySummaryUnpaid.textContent = formatMoney(unpaidAmount);
+  };
+  if (state.loadState === "loading") return showEmpty("正在讀取報名與賽事資料…");
+  if (state.loadState === "error") return showEmpty(`資料讀取失敗：${state.loadError || "請重新整理後再試一次。"}`);
+  const groups = buildNotifyGroups(filteredNotifyEntries());
   saveNotifyPreferences();
-
   if (!groups.length) {
-    els.notifyResults.innerHTML = `<div class="empty-state">${state.entries.length ? "目前沒有符合條件的通知對象。要看已結束的賽事，可把範圍改成「歷史紀錄」。" : "尚未建立報名紀錄"}</div>`;
-    return groups;
+    return showEmpty(state.entries.length ? "目前沒有符合條件的通知對象。要看已結束的賽事，可把範圍改成「歷史紀錄」。" : "尚未建立報名紀錄");
   }
+  const pendingPeople = groups.filter((group) => group.pendingCount).length;
+  const unpaidAmount = groups.reduce((sum, group) => sum + group.unpaidAmount, 0);
+  els.notifySummary.textContent = [`${groups.length} 人`, pendingPeople ? `${pendingPeople} 人待處理` : "全部完成", unpaidAmount ? `待收 ${formatMoney(unpaidAmount)}` : ""].filter(Boolean).join(" · ");
+  els.notifyEmpty.hidden = true;
+  els.notifyCopyBatch.disabled = false;
+  els.notifyOpenPreview.disabled = false;
 
-  const validGroupKeys = new Set(groups.map((group) => group.key));
-  state.notifyCollapsedGroups = new Set([...state.notifyCollapsedGroups].filter((key) => validGroupKeys.has(key)));
-  if (!state.notifyWorkspacePrimed) {
-    if (groups.length > 1) {
-      state.notifyCollapsedGroups = new Set(groups.map((group) => group.key));
-    }
-    state.notifyWorkspacePrimed = true;
-  }
-  els.notifyResults.innerHTML = groups.map((group) => `
-    <article class="notify-person-card${state.notifyCollapsedGroups.has(group.key) ? " is-collapsed" : ""}">
-      <div class="notify-card-head">
-        <div>
-          <h3>${escapeHtml(group.name)} ${overviewStatusTag(group.pendingCount ? `待處理 ${group.pendingCount}` : "全部完成", pendingTone(group.pendingCount))}</h3>
-          <p>${escapeHtml([`已報名 ${group.registeredCount}/${group.entries.length}`, notifyRangeLabel(group), group.defaultShirtSize && `衣服 ${group.defaultShirtSize}`, group.phone && `手機 ${maskedPhone(group.phone)}`].filter(Boolean).join(" · "))}</p>
-        </div>
-        <p class="notify-card-amount${group.unpaidAmount ? " is-open" : ""}">${group.unpaidAmount ? `待收 ${escapeHtml(formatMoney(group.unpaidAmount))}` : "沒有待收"}</p>
-        <div class="notify-card-actions">
-          <button class="secondary-action" type="button" data-toggle-notify-group="${escapeHtml(group.key)}" aria-expanded="${!state.notifyCollapsedGroups.has(group.key)}">${state.notifyCollapsedGroups.has(group.key) ? "展開" : "收合"}</button>
-          <button class="secondary-action" type="button" data-open-notify-person="${escapeHtml(group.key)}">開分頁</button>
-          <button class="secondary-action" type="button" data-copy-notify-person="${escapeHtml(group.key)}">複製通知</button>
-        </div>
+  const selected = groups.find((group) => group.key === state.notifySelectedKey) || groups[0];
+  state.notifySelectedKey = selected.key;
+  els.notifyResults.innerHTML = groups.map((group) => `<li class="workbench-person notify-person${group === selected ? " is-selected" : ""}">
+    <button type="button" class="workbench-open" data-notify-open="${escapeHtml(group.key)}" aria-pressed="${group === selected}">
+      <span><strong>${escapeHtml(group.name)}</strong><small>${escapeHtml(`${group.entries.length} 場 · ${notifyRangeLabel(group)}`)}</small></span>
+      <span class="${group.pendingCount ? "is-open" : ""}">${escapeHtml(notifyRowStatus(group))}</span>
+    </button>
+  </li>`).join("");
+  els.notifyDetail.hidden = false;
+  els.notifyDetail.innerHTML = `
+    <div class="workbench-list-head">
+      <h2 id="notify-detail-title" tabindex="-1">給${escapeHtml(selected.name)}的通知</h2>
+      <div class="notify-batch-actions">
+        <button class="secondary-action" type="button" data-open-notify-person="${escapeHtml(selected.key)}">開分頁</button>
+        <button class="primary-action" type="button" data-copy-notify-person="${escapeHtml(selected.key)}">複製通知</button>
       </div>
-      <div class="notify-card-body">
-        <pre>${escapeHtml(notifyCardPreviewSummary(group))}</pre>
-        <div class="notify-entry-list">
-          ${group.entries.map((entry) => `
-            <section class="notify-entry-row ${statusClass(entry)}">
-              <div class="notify-entry-date">
-                <strong>${escapeHtml(String(entry.raceDate || "日期待補").slice(0, 10) || "日期待補")}</strong>
-                <span>${escapeHtml(entry.distance || "未分組")}</span>
-              </div>
-              <div class="notify-entry-main">
-                <strong>${escapeHtml(entry.raceName || "未命名賽事")}</strong>
-                <p>${escapeHtml([entry.isRegistered ? "已報名" : "未報名", entry.isPaid ? "已繳費" : "未繳費", entry.notes, [entry.county, entry.location].filter(Boolean).join(" · ")].filter(Boolean).join("｜") || "無補充說明")}</p>
-              </div>
-              <div class="notify-entry-amount">
-                <strong>${escapeHtml(formatMoney(entry.paidAmount))}</strong>
-                <small>${escapeHtml(entry.isPaid ? "費用已確認" : entry.isRegistered ? "待收此筆費用" : "尚未完成報名" )}</small>
-              </div>
-            </section>
-          `).join("")}
-        </div>
-      </div>
-    </article>
-  `).join("");
+    </div>
+    <pre class="notify-message">${escapeHtml(notifyCardMessage(selected))}</pre>
+    <button class="secondary-action workbench-back" type="button" data-notify-back>回通知對象</button>`;
   return groups;
 }
 
