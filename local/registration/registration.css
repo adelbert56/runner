@@ -3,60 +3,16 @@
   --surface-0: rgba(255, 255, 252, 0.98);
   --surface-1: rgba(251, 251, 248, 0.97);
   --surface-2: rgba(246, 248, 244, 0.96);
-  --border-soft: rgba(23, 45, 35, 0.08);
-  --border-strong: rgba(25, 92, 67, 0.15);
-  --text-body: #44524c;
-  --text-muted: #68756f;
-  --text-strong: #17392d;
-  --accent: #1b6a4d;
-  --accent-soft: #edf3ef;
+  --border-soft: var(--line);
+  --border-strong: var(--line);
+  --text-body: var(--ink);
+  --text-muted: var(--muted);
+  --text-strong: var(--ink);
+  --accent: var(--green-dark);
+  --accent-soft: var(--tint-green);
   --panel-radius: 24px;
   --card-radius: 18px;
   --action-radius: 14px;
-  min-height: 100vh;
-  background:
-    radial-gradient(circle at 12% 14%, rgba(223, 237, 225, 0.26), transparent 28%),
-    radial-gradient(circle at 88% 10%, rgba(250, 232, 196, 0.24), transparent 22%),
-    linear-gradient(180deg, #f7f3ea 0%, #f1ecdf 100%);
-}
-
-.registration-page h1,
-.registration-page h2,
-.registration-page h3 {
-  letter-spacing: 0;
-  line-height: 1.15;
-  overflow-wrap: normal;
-  word-break: keep-all;
-  text-wrap: balance;
-}
-
-.registration-page h1 {
-  font-size: clamp(2.5rem, 4.5vw, 4.2rem);
-  font-weight: 850;
-  line-height: 1.03;
-  letter-spacing: -0.035em;
-}
-
-.registration-page h2 {
-  font-size: clamp(1.38rem, 2vw, 1.92rem);
-  font-weight: 850;
-  letter-spacing: -0.025em;
-}
-
-.eyebrow {
-  color: var(--accent);
-  font-size: 0.74rem;
-  font-weight: 800;
-  letter-spacing: 0.1em;
-  line-height: 1.25;
-  text-transform: uppercase;
-}
-
-.panel {
-  background: var(--surface-0);
-  border: 1px solid var(--border-soft);
-  border-radius: var(--panel-radius);
-  box-shadow: 0 12px 28px rgba(42, 48, 38, 0.038);
 }
 
 .panel h2 {
@@ -180,11 +136,6 @@
 
 .status-message {
   color: #5d705d;
-}
-
-.panel {
-  padding: 22px;
-  box-shadow: 0 10px 24px rgba(47, 55, 39, 0.04);
 }
 
 #race-search {
@@ -655,21 +606,21 @@
 
 /* SaaS workspace refinement: preserves the existing data and interaction surface. */
 :root {
-  --color-primary-700: #145c46;
-  --color-primary-600: #197153;
-  --color-primary-500: #238462;
-  --color-primary-100: #e8f3ee;
-  --color-primary-50: #f4f9f6;
-  --color-neutral-950: #17201c;
-  --color-neutral-800: #303b35;
-  --color-neutral-600: #66716b;
-  --color-neutral-400: #a8a396;
-  --color-neutral-300: #d6d0c0;
-  --color-neutral-200: #e5e1d3;
-  --color-neutral-100: #f1efe6;
-  --color-neutral-50: #f6f5ef;
+  --color-primary-700: var(--green-dark);
+  --color-primary-600: var(--green-dark);
+  --color-primary-500: var(--green);
+  --color-primary-100: var(--tint-green);
+  --color-primary-50: var(--tint-green);
+  --color-neutral-950: var(--ink);
+  --color-neutral-800: var(--ink);
+  --color-neutral-600: var(--muted);
+  --color-neutral-400: var(--muted);
+  --color-neutral-300: var(--line);
+  --color-neutral-200: var(--line);
+  --color-neutral-100: var(--panel);
+  --color-neutral-50: var(--soft);
   --color-warning-700: #8c5a12;
-  --color-warning-100: #fff1d8;
+  --color-warning-100: var(--tint-yellow);
   --color-danger-700: #a23b3b;
   --color-danger-100: #fbe8e8;
 }
@@ -678,27 +629,16 @@
   --surface-0: #fff;
   --surface-1: var(--color-neutral-50);
   --surface-2: var(--color-neutral-100);
-  --border-soft: var(--color-neutral-200);
-  --border-strong: var(--color-neutral-300);
-  --text-body: var(--color-neutral-800);
-  --text-muted: var(--color-neutral-600);
-  --text-strong: var(--color-neutral-950);
-  --accent: var(--color-primary-600);
-  --accent-soft: var(--color-primary-50);
+  --border-soft: var(--line);
+  --border-strong: var(--line);
+  --text-body: var(--ink);
+  --text-muted: var(--muted);
+  --text-strong: var(--ink);
+  --accent: var(--green-dark);
+  --accent-soft: var(--tint-green);
   --panel-radius: 10px;
   --card-radius: 10px;
   --action-radius: 8px;
-  background: #f6f5ef;
-}
-
-.registration-page h1 { font-size: 28px; line-height: 36px; letter-spacing: -0.02em; }
-.registration-page h2 { font-size: 18px; line-height: 26px; letter-spacing: -0.01em; }
-.eyebrow { color: var(--color-primary-600); font-size: 12px; letter-spacing: .04em; }
-
-.panel {
-  border: 1px solid var(--color-neutral-200);
-  border-radius: 10px;
-  box-shadow: 0 2px 8px rgba(24, 40, 32, .04);
 }
 .batch-import-preview { grid-column: 1 / -1; display: grid; gap: 10px; width: 100% !important; margin-top: 4px; padding: 12px; border: 1px solid var(--color-primary-200); border-radius: 9px; background: var(--color-primary-50); color: var(--color-neutral-800); }
 .batch-import-preview[hidden] { display: none; }
@@ -714,7 +654,6 @@
 .batch-import-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .batch-import-actions .primary-action,
 .batch-import-actions .ghost-action { min-height: 34px; padding: 0 11px; }
-.panel { padding: 20px; }
 .data-form,
 .field-grid { gap: 16px; }
 .data-form input,
@@ -729,10 +668,6 @@
 .batch-picker-list { max-height: 360px; overflow-y: auto; }
 
 @media (max-width: 760px) {
-  .panel { padding: 16px; }
-}
-
-@media (max-width: 760px) {
   .registration-page {
     --site-header-offset: 76px;
   }
@@ -745,10 +680,6 @@
 .field-grid.three,
 .field-grid.four {
     grid-template-columns: 1fr;
-  }
-
-  .panel {
-    padding: 16px;
   }
 
   .workspace-form-details summary {
@@ -766,14 +697,6 @@
     flex: 1 1 calc(50% - 10px);
     justify-content: center;
     text-align: center;
-  }
-
-  .registration-page h1 {
-    font-size: 2.2rem;
-  }
-
-  .registration-page h2 {
-    font-size: 1.45rem;
   }
 }
 
@@ -875,11 +798,6 @@
   overflow-wrap: anywhere;
 }
 
-.registration-page h1,
-.registration-page h2 {
-  font-family: "Noto Serif TC", "Songti TC", "PMingLiU", serif;
-}
-
 .registration-page {
   font-variant-numeric: tabular-nums;
 }
@@ -887,18 +805,12 @@
 /* Shared visual language for every registration workspace surface. */
 .registration-page {
   --workspace-radius: 12px;
-  --workspace-border: #dfe8e2;
+  --workspace-border: var(--line);
   --workspace-shadow: 0 5px 16px rgba(27, 69, 51, .045);
-  --workspace-success: #23734b;
-  --workspace-success-soft: #edf8f0;
+  --workspace-success: var(--green-dark);
+  --workspace-success-soft: var(--tint-green);
   --workspace-warning: #aa6816;
-  --workspace-warning-soft: #fff5df;
-}
-
-.registration-page .panel {
-  border-radius: var(--workspace-radius);
-  border-color: var(--workspace-border);
-  box-shadow: var(--workspace-shadow);
+  --workspace-warning-soft: var(--tint-yellow);
 }
 
 .registration-page .primary-action,
@@ -968,73 +880,10 @@
   white-space: nowrap;
 }
 
-/* On a wide workspace, stop stretching the directory across the full canvas:
-   cap and center the whole people workspace so headers, controls, and rows
-   share one bounded reading width instead of leaving dead space in the grid. */
-
-.back-to-top {
-  position: fixed;
-  right: 24px;
-  bottom: 88px;
-  z-index: 20;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 40px;
-  padding: 0 12px;
-  border: 1px solid var(--color-primary-600);
-  border-radius: 999px;
-  background: var(--color-primary-700);
-  box-shadow: 0 8px 20px rgba(23, 57, 45, .2);
-  color: #fff;
-  cursor: pointer;
-  opacity: 0;
-  pointer-events: none;
-  transform: translateY(10px);
-  transition: opacity .18s ease, transform .18s ease, background .18s ease;
-  visibility: hidden;
-}
-
-.back-to-top.is-visible {
-  opacity: 1;
-  pointer-events: auto;
-  transform: translateY(0);
-  visibility: visible;
-}
-
-.back-to-top:hover,
-.back-to-top:focus-visible {
-  background: var(--color-primary-800);
-}
-
-.back-to-top svg {
-  width: 16px;
-  height: 16px;
-}
-
-.back-to-top span {
-  font-size: 13px;
-  font-weight: 800;
-}
-
-@media (max-width: 760px) {
-
-  .back-to-top {
-    right: 16px;
-    bottom: 16px;
-  }
-}
-
 /* Registration workbench: each workspace uses the same calm canvas, while
    keeping its task-specific information groups intact.  This replaces the
    previous edge-to-edge action placement that made the overview feel pasted
    together from unrelated cards. */
-
-#workspace-entries .panel,
-#workspace-notify .panel {
-  border-color: #e2e9e3;
-  box-shadow: 0 10px 28px rgba(23, 57, 45, .045);
-}
 
 #workspace-entries .panel:not(.sticky-panel) {
   background: #fff;

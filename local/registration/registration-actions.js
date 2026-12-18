@@ -1433,7 +1433,7 @@ export async function onEntrySubmit(event) {
 
 export function syncBackToTop() {
   const visible = window.scrollY > 360;
-  els.backToTop?.classList.toggle("is-visible", visible);
+  els.backToTop?.classList.toggle("visible", visible);
   els.backToTop?.setAttribute("aria-hidden", String(!visible));
 }
 

@@ -81,6 +81,8 @@
 | 練跑儀表板（trainer-dash） | 已建立 | 有課表／今日／已完成／休息日／手機單欄 | `--green-dark`、`--green`、`--yellow`、`--surface`、`--tint-green` | `site/trainer.js`、`site/modern.css` | 本機 375／1280px 截圖（範例資料） | 版面現代化 |
 | 週曆摘要列＋詳情面板（week-strip / week-day-panel） | 已建立 | 選中／今天／完成／跳過／待放行／手機日期圓鈕 | `--tone-easy`、`--tone-long`、`--tone-quality`、`--tone-rest` 系列、`--green-dark` | `site/trainer-render.js`、`site/modern.css` | 本機 375／1280px 截圖（範例資料） | 版面現代化 |
 | 訓練週進度（week-summary） | 已建立 | 已載入／載入中／未解鎖／無資料／日期過期 | `--c-surface`、`--c-border`、`--c-primary-hover`、`--c-text-muted` | `site/trainer-render.js`、`site/trainer.css` | 本機手機與桌面，使用測試資料 | 練跑版面 |
+| 報名管理頁外殼 | 已建立 | 桌機／平板／手機底部導覽 | 沿用 `section-heading`、`main-nav`、`--content-max` 與 `:root` 色彩，不另設色票 | `local/registration/registration.html`、`local/registration/registration-system.css` | 版面測試直接與新聞頁比對 | 報名管理整頁重排 |
+| 右側抽屜（registration-drawer） | 已建立 | 新增／編輯／巢狀新增隊員／儲存失敗保留內容／手機全寬 | `--surface`、`--line`、`--green-dark` | `local/registration/registration.html`、`local/registration/registration-system.css` | 版面測試 | 報名管理整頁重排 |
 
 （「來源階段」記錄這個元件是 S4 初建，還是後續某個功能 Epic 補做並回登的。）
 
