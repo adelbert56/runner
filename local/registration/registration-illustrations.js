@@ -4,8 +4,37 @@ const img = (className, name) => `<img class="${className}" src="${new URL(`./il
 
 export const teamRunArt = () => img("sheet-art", "team");
 
-// 待報名在起跑線準備，待繳費帶著費用前進，完成則慶祝。每種兩款，同狀態的人輪流使用。
-export const personStateArt = (stage, turn = 1) => img("person-art", stage ? `${stage}-${((turn - 1) % 2) + 1}` : "race-road");
+const ART_STAGES = ["register", "pay", "done"];
+const ART_PROFILES = ["adult-male", "adult-female", "child-male", "child-female"];
+const ART_GENDERS = { 男: "male", 女: "female" };
+
+// 只收真實存在的 YYYY-MM-DD；2026-02-31 這類日期會被 Date 進位，轉回字串就對不上。
+function isValidDateText(value) {
+  if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const date = new Date(`${value}T00:00:00Z`);
+  return !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === value;
+}
+
+function localDateText(date = new Date()) {
+  return [String(date.getFullYear()).padStart(4, "0"), String(date.getMonth() + 1).padStart(2, "0"), String(date.getDate()).padStart(2, "0")].join("-");
+}
+
+// 依性別與足歲挑人物；資料不足或無效時回傳 null，改用通用插圖。2/29 出生者在平年 3/1 才滿歲。
+export function personArtProfile(person, referenceDate = localDateText()) {
+  const gender = typeof person?.gender === "string" && Object.hasOwn(ART_GENDERS, person.gender) ? ART_GENDERS[person.gender] : null;
+  const birthday = person?.birthday;
+  const today = referenceDate instanceof Date ? localDateText(referenceDate) : referenceDate;
+  if (!gender || !isValidDateText(birthday) || !isValidDateText(today) || birthday > today) return null;
+  const age = Number(today.slice(0, 4)) - Number(birthday.slice(0, 4)) - (today.slice(5) < birthday.slice(5) ? 1 : 0);
+  return `${age < 18 ? "child" : "adult"}-${gender}`;
+}
+
+// 待報名在起跑線準備，待繳費帶著費用前進，完成則慶祝。
+// 有人物特徵就用對應角色；沒有時每種狀態兩款通用圖，同狀態的人輪流使用。
+export const personStateArt = (stage, turn = 1, profile = null) => {
+  if (ART_STAGES.includes(stage) && ART_PROFILES.includes(profile)) return img("person-art", `${profile}-${stage}`);
+  return img("person-art", stage ? `${stage}-${((turn - 1) % 2) + 1}` : "race-road");
+};
 
 // 賽事縮圖：只依賽名與地點的字面挑景，對不到就用一般道路。
 const SCENES = [

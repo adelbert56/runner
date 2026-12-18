@@ -43,6 +43,7 @@ import {
 } from "./registration-actions.js";
 
 import { paymentAmountPresentation } from "./registration-core.js";
+import { personArtProfile } from "./registration-illustrations.js";
 import { renderWorkbench } from "./registration-workbench.js";
 
 export function entryTimeBucket(entry) {
@@ -226,6 +227,7 @@ export function buildNotifyGroups(entries) {
         name: entry.personName || person.name || "未指定",
         phone: person.phone || "",
         defaultShirtSize: person.defaultShirtSize || "",
+        artProfile: personArtProfile(person, todayString()),
         entries: [],
         totalAmount: 0,
         unpaidAmount: 0,

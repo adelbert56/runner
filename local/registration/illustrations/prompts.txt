@@ -20,3 +20,30 @@ Row 1: (a) country road through green fields with a sun; (b) high green mountain
 Row 2: (d) road under pink cherry blossom trees; (e) night road with crescent moon, stars and a glowing street lamp; (f) city road with a simple generic skyline.
 No text, no letters, no numbers, no logos.
 Then copy the generated PNG to ./scenes-raw.png and reply only with the saved path.
+
+== CHARACTERS-REGISTER (2026-12-18) == ref register-1.webp, pay-1.webp -> adult-male-register.webp, adult-female-register.webp, child-male-register.webp, child-female-register.webp
+Generate one 16:9 2x2 contact sheet matching the exact warm hand-painted gouache children's-book riverside style, palette, and blank-bib conventions of register-1.webp and pay-1.webp, separated by crisp pure-white gutters (~28-36 px), square corners, nothing crossing gutters, full-body runners positioned slightly right of center with generous head/foot margins, no text/numbers/logos.
+Theme: About to Register / Starting Line Warm-up.
+- Top-Left -> adult-male-register.webp: adult male runner (~5.5 heads tall), short dark hair, coral-red shirt with blank white bib, dark charcoal shorts, green shoes, doing a cheerful shoulder/arm warm-up stretch at a white start line.
+- Top-Right -> adult-female-register.webp: adult female runner (~5.5 heads tall), ponytail, sunflower-yellow shirt with blank white bib, dark capris, green shoes, kneeling to tie her shoelace at a white start line.
+- Bottom-Left -> child-male-register.webp: young boy runner (age 7-10, ~4 heads tall child proportions), beige/sage cap, sky-blue shirt with blank white bib, navy shorts, crouched ready-to-run at a white start line.
+- Bottom-Right -> child-female-register.webp: young girl runner (age 7-10, ~4 heads tall child proportions), twin pigtails, lavender-purple shirt with blank white bib, dark shorts, doing a playful warm-up side stretch at a white start line.
+Post-processing: cropped from 2x2 grid to 624x325 RGBA, applied exact left (x=0..119) + top (y=0..8) linear alpha fade mask from done-1.webp, exported WebP quality=88.
+
+== CHARACTERS-PAY (2026-12-18) == ref pay-1.webp, register-1.webp -> adult-male-pay.webp, adult-female-pay.webp, child-male-pay.webp, child-female-pay.webp
+Generate one 16:9 2x2 contact sheet matching the exact warm hand-painted gouache children's-book riverside style of pay-1.webp and register-1.webp, separated by crisp pure-white gutters, square corners, full-body runners jogging briskly to the right with blank white bibs and plain unmarked entry-fee items, no text/numbers/logos.
+Theme: Pending Payment / Bringing Entry Fee.
+- Top-Left -> adult-male-pay.webp: adult male runner (~5.5 heads tall), short dark hair, forest-green shirt with blank white bib, dark shorts, jogging right holding a plain cream envelope.
+- Top-Right -> adult-female-pay.webp: adult female runner (~5.5 heads tall), ponytail with blue headband, cornflower-blue shirt with blank white bib, dark capris, jogging right holding a plain blank gold coin.
+- Bottom-Left -> child-male-pay.webp: young boy runner (age 7-10, ~4 heads tall child proportions), short dark hair, sunflower-yellow shirt with blank white bib, navy shorts, jogging right holding a plain cream envelope.
+- Bottom-Right -> child-female-pay.webp: young girl runner (age 7-10, ~4 heads tall child proportions), twin pigtails, coral-pink shirt with blank white bib, dark shorts, jogging right holding a plain blank gold coin.
+Post-processing: cropped from 2x2 grid to 624x325 RGBA, applied exact left (x=0..119) + top (y=0..8) linear alpha fade mask from done-1.webp, exported WebP quality=88.
+
+== CHARACTERS-DONE (2026-12-18) == ref done-1.webp, register-1.webp -> adult-male-done.webp, adult-female-done.webp, child-male-done.webp, child-female-done.webp
+Generate one 16:9 2x2 contact sheet matching the exact warm hand-painted gouache children's-book riverside style of done-1.webp and register-1.webp, separated by crisp pure-white gutters, square corners, full-body runners positioned slightly right of center with generous sky margin above raised hands and road margin below shoes, blank white bibs, no text/numbers/logos.
+Theme: Completed / Crossing the Finish Line Celebrating.
+- Top-Left -> adult-male-done.webp: adult male runner (~5.5 heads tall), cream cap, warm orange shirt with blank white bib, dark shorts, yellow shoes, breaking a coral-red finish ribbon with both arms raised in triumph, fluttering confetti.
+- Top-Right -> adult-female-done.webp: adult female runner (~5.5 heads tall), ponytail, soft purple shirt with blank white bib, dark shorts, breaking a coral-red finish ribbon with both arms raised joyfully, fluttering confetti.
+- Bottom-Left -> child-male-done.webp: young boy runner (age 7-10, ~4 heads tall child proportions), short dark hair, grass-green shirt with blank white bib, navy shorts, leaping through a coral-red finish ribbon with both arms raised, fluttering confetti.
+- Bottom-Right -> child-female-done.webp: young girl runner (age 7-10, ~4 heads tall child proportions), twin pigtails, sunflower-yellow shirt with blank white bib, dark shorts, bursting through a coral-red finish ribbon with both arms raised, fluttering confetti.
+Post-processing: cropped from 2x2 grid to 624x325 RGBA, applied exact left (x=0..119) + top (y=0..8) linear alpha fade mask from done-1.webp, exported WebP quality=88.
