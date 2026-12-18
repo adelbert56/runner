@@ -65,6 +65,7 @@ def normalize(raw: dict) -> dict:
     )
     scraped_at = datetime.now(tz=timezone.utc).isoformat()
     return {
+        **({"_race_date_verified": True} if raw.get("_race_date_verified") is True else {}),
         "race_id": str(uuid.uuid4()),
         "race_name": raw.get("race_name", "").strip(),
         "race_date": raw.get("race_date", ""),

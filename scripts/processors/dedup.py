@@ -427,6 +427,21 @@ def _unique_key(records: dict[str, dict], race: dict) -> str:
     return f"{key}||{suffix}"
 
 
+def _same_sports_note_detail(left: dict, right: dict) -> bool:
+    left_url = _normalize_url(left.get("detail_url", ""))
+    right_url = _normalize_url(right.get("detail_url", ""))
+    if not left_url or left_url != right_url:
+        return False
+    try:
+        url = urlsplit(right_url)
+    except ValueError:
+        return False
+    query = dict(parse_qsl(url.query))
+    return url.hostname in {"running.biji.co", "www.running.biji.co"} and (
+        query.get("act") == "info" and query.get("cid", "").isdigit()
+    )
+
+
 def merge(existing: dict[str, dict], new_races: list[dict]) -> tuple[list[dict], int, int]:
     """
     Merge new races into existing.
@@ -436,7 +451,9 @@ def merge(existing: dict[str, dict], new_races: list[dict]) -> tuple[list[dict],
     updated = 0
     merged = dict(existing)  # copy
 
-    for race in new_races:
+    for incoming in new_races:
+        race = dict(incoming)
+        verified_date = race.pop("_race_date_verified", False)
         key = _find_match_key(merged, race)
         if key is None:
             race["first_seen_at"] = race.get("first_seen_at") or race.get("scraped_at", "")[:10]
@@ -475,6 +492,23 @@ def merge(existing: dict[str, dict], new_races: list[dict]) -> tuple[list[dict],
                     updated += 1
             old["scraped_at"] = race["scraped_at"]
             old["first_seen_at"] = old.get("first_seen_at") or race.get("first_seen_at") or race.get("scraped_at", "")[:10]
+            previous = merged[key]
+            if _same_sports_note_detail(previous, race):
+                # Keep the existing ID (browser favorites) and never let a title-only
+                # fallback overwrite an existing date for the same source event.
+                old["race_id"] = previous.get("race_id") or race.get("race_id", "")
+                old["race_date"] = previous.get("race_date", "")
+                if verified_date and race.get("race_date") and race["race_date"] != old["race_date"]:
+                    opens = race.get("registration_opens_at", "")
+                    deadline = race.get("registration_deadline", "")
+                    if (
+                        previous.get("registration_status") == "已截止"
+                        and opens and deadline
+                        and old["race_date"] < opens <= deadline <= race["race_date"]
+                    ):
+                        old["registration_status"] = race.get("registration_status", "") or "未知"
+                    old["race_date"] = race["race_date"]
+                    updated += 1
             merged[key] = old
 
     result = sorted(merged.values(), key=lambda r: r.get("race_date", ""))

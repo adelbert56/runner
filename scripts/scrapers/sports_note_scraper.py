@@ -6,6 +6,7 @@ import logging
 import json
 import subprocess
 from dataclasses import dataclass, field
+from datetime import date, datetime, timedelta, timezone
 from urllib.parse import quote, urljoin, urlparse
 
 import requests
@@ -49,18 +50,49 @@ class RaceEntry:
     source_url: str = ""
 
 
-def _infer_year_from_name(race_name: str, fallback: str = "2026") -> str:
-    """Use the year in the race title when the source list only shows month/day."""
-    match = re.search(r"(20\d{2})", race_name)
-    return match.group(1) if match else fallback
-
-
-def _parse_date(raw: str, race_name: str = "") -> str:
-    """Convert '05-10 (週 六)' and a race title into 'YYYY-05-10'."""
-    m = re.search(r"(\d{2})-(\d{2})", raw)
-    if not m:
+def _parse_date(raw: str, race_name: str = "", source_year: str = "") -> str:
+    """Parse the list month/day using its source year, then an explicit title year."""
+    month_day = re.search(r"(\d{2})-(\d{2})", raw)
+    title_year = re.search(r"20\d{2}", race_name)
+    year = source_year if re.fullmatch(r"20\d{2}", source_year) else (
+        title_year.group() if title_year else ""
+    )
+    if not month_day or not year:
         return ""
-    return f"{_infer_year_from_name(race_name)}-{m.group(1)}-{m.group(2)}"
+    try:
+        return date(int(year), *(int(part) for part in month_day.groups())).isoformat()
+    except ValueError:
+        return ""
+
+
+def _extract_activity_date(soup: BeautifulSoup | None) -> str:
+    """Read only the labelled event date, never signup or related-event dates."""
+    if not soup:
+        return ""
+    for row in soup.select("ul.stack-data-list > li"):
+        label = row.select_one(".data-title")
+        value = row.select_one(".data-content")
+        if not label or label.get_text(strip=True) != "活動日期" or not value:
+            continue
+        match = re.fullmatch(r"(20\d{2})/(\d{1,2})/(\d{1,2})", value.get_text(strip=True))
+        if match:
+            try:
+                return date(*(int(part) for part in match.groups())).isoformat()
+            except ValueError:
+                pass
+    return ""
+
+
+def _resolve_deadline_label(status: str, opens_at: str, deadline: str) -> str:
+    # '01-10截止' describes a deadline, not an already closed registration.
+    if not re.fullmatch(r"\d{1,2}-\d{1,2}\s*截止", status):
+        return status
+    today = datetime.now(timezone(timedelta(hours=8))).date().isoformat()
+    if deadline and today > deadline:
+        return "已截止"
+    if opens_at and today < opens_at:
+        return "未開始"
+    return "報名中" if opens_at and deadline and opens_at <= today <= deadline else ""
 
 
 def _normalize_scraped_date(raw: str, default_year: str = "2026") -> str:
@@ -513,7 +545,10 @@ def scrape() -> list[dict]:
 
         # ─── Date ─────────────────────────────────────────────────────────
         date_el = item.select_one("div.competition-date-title")
-        race_date = _parse_date(date_el.get_text(strip=True), race_name) if date_el else ""
+        list_date = date_el.get_text(strip=True) if date_el else ""
+        source_year = item.get("data-year", "")
+        verified_list_date = _parse_date(list_date, source_year=source_year)
+        race_date = verified_list_date or _parse_date(list_date, race_name)
 
         # ─── Distances ────────────────────────────────────────────────────
         distances = _extract_distances(item)
@@ -528,6 +563,11 @@ def scrape() -> list[dict]:
         # ─── Registration link ────────────────────────────────────────────
         source_reg_link = _extract_source_registration_link(item, cid)
         detail_soup, detail_error = _fetch_detail_soup(detail_url, session)
+        activity_date = _extract_activity_date(detail_soup)
+        race_date = activity_date or race_date
+        if not race_date:
+            logger.warning("Skipping SportsNote event with no reliable date: %s", race_name)
+            continue
         facebook_links = _extract_facebook_links(detail_soup, detail_url)
         official_reg_link, reg_note = _extract_official_registration_link(
             detail_url,
@@ -558,7 +598,7 @@ def scrape() -> list[dict]:
             race_county=county,
             distances=distances,
             difficulty=infer_difficulty(distances),
-            registration_status=status,
+            registration_status=_resolve_deadline_label(status, opens_at, deadline),
             registration_link=official_reg_link,
             official_event_url=official_event_url,
             registration_note=reg_note,
@@ -570,7 +610,10 @@ def scrape() -> list[dict]:
             detail_url=detail_url,
             source_url=SOURCE_URL,
         )
-        races.append(entry.__dict__)
+        race = entry.__dict__
+        if activity_date or verified_list_date:
+            race["_race_date_verified"] = True
+        races.append(race)
         time.sleep(0.1)  # be gentle
 
     logger.info(f"運動筆記: found {len(races)} central Taiwan races")
