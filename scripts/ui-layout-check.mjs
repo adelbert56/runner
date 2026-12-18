@@ -2159,7 +2159,42 @@ async function assertRegistrationWorkbench(page, viewportName) {
     assert.equal(broken.join("|"), "", `${context}/${view}: content leaves its panel: ${broken.join("|")}`);
     await page.screenshot({ path: resolve(screenshotDir, `${viewportName}-registration-${view}.png`), fullPage: true });
   }
+  // 報名紀錄：先選賽事再處理名單，批次選取不能帶到看不見的賽事。
   await page.locator("#workspace-tab-entries").click();
+  const raceRows = page.locator("[data-entry-race-open]");
+  assert.equal(await raceRows.count(), 2, `${context}: one row per race`);
+  assert.equal(await page.locator(".entry-select").count(), 5, `${context}: only the selected race is open`);
+  await page.locator("#entries-select-all").check();
+  assert.equal(await page.locator("#entries-bulk-toolbar .bulk-toolbar-count").textContent(), "已選 5 筆", `${context}: select all`);
+  await assertNoHorizontalOverflow(page, `${context}/entries-bulk`);
+  const bulk = await page.locator("#entries-bulk-toolbar").evaluate((bar) => {
+    const edge = bar.getBoundingClientRect().right;
+    return [...bar.children].filter((item) => item.offsetHeight > 48 || item.getBoundingClientRect().right > edge).map((item) => item.textContent);
+  });
+  assert.deepEqual(bulk, [], `${context}: bulk actions stay on one line inside the bar`);
+  await page.locator(".entry-select").first().uncheck();
+  assert.equal(await page.locator("#entries-select-all").evaluate((box) => box.indeterminate), true, `${context}: partial selection`);
+  await raceRows.nth(1).click();
+  assert.equal(await page.evaluate(() => document.activeElement.id), "entries-detail-title", `${context}: race focus`);
+  assert.ok((await page.locator("#entries-detail-title").boundingBox()).y < page.viewportSize().height - 100, `${context}: race is in view`);
+  assert.equal(await page.locator(".entry-select").count(), 2);
+  assert.equal(await page.locator("#entries-bulk-toolbar").isVisible(), false, `${context}: hidden entries never stay selected`);
+  const rowMenu = page.locator("#entries-list .person-more-actions").first();
+  await rowMenu.locator("summary").click();
+  await assertNoHorizontalOverflow(page, `${context}/entries-menu`);
+  await rowMenu.locator("[data-show-entry-person-details]").click();
+  assert.equal(await page.locator(".entry-person-details").isVisible(), true, `${context}: person details`);
+  await assertNoHorizontalOverflow(page, `${context}/entries-person`);
+  assert.deepEqual(await page.locator("[data-entries-page-size] option").evaluateAll((options) => options.map((option) => option.value)), ["5", "10", "30", "50", "all"], `${context}: race page sizes`);
+  await page.locator("#entries-more > summary").click();
+  await page.locator("#entries-filter-person").selectOption("demo_p6");
+  assert.equal(await raceRows.count(), 1, `${context}: person filter`);
+  assert.equal(await page.locator("#entries-more-count").textContent(), "（已選 1）");
+  assert.match(await page.locator("#entries-summary").textContent(), /^示範己 · 1 場 · 1 筆報名$/, `${context}: the filter is stated`);
+  await page.locator("#workspace-tab-overview").click();
+  await page.locator("[data-open-group]").first().click();
+  assert.equal(await page.locator("#entries-filter-person").inputValue(), "", `${context}: filter controls follow a jump`);
+  assert.match(await page.locator("#entries-detail-title").textContent(), /山城迎春路跑/, `${context}: the jump opens its race`);
   const [download] = await Promise.all([page.waitForEvent("download"), page.locator("[data-payment-csv]").first().click()]);
   assert.match(download.suggestedFilename(), /^繳費確認-.*\.csv$/, `${context}: payment CSV`);
   await page.locator("[data-edit-entry]").first().click();
