@@ -285,7 +285,7 @@ assertCheck(
 );
 assertCheck(
   registrationSource.includes("participant-summary-card") &&
-    registrationSource.includes("preview-status-filter") &&
+    registrationSource.includes("preview-entry-status") &&
     registrationSource.includes("paymentAmountPresentation") &&
     registrationSource.includes("正在讀取報名與賽事資料") &&
     registrationSource.includes("資料讀取失敗：") &&

@@ -2183,6 +2183,15 @@ async function assertRegistrationWorkbench(page, viewportName) {
   assert.equal(await page.evaluate(() => window.copiedNotice), notice, `${context}: preview equals the copied text`);
   await page.locator("#notify-copy-batch").click();
   await page.waitForFunction((text) => window.copiedNotice.length > text.length && window.copiedNotice.includes(text), notice);
+  const [preview] = await Promise.all([page.context().waitForEvent("page"), page.locator("#notify-open-preview").click()]);
+  await preview.waitForLoadState();
+  await preview.setViewportSize(page.viewportSize());
+  await assertNoHorizontalOverflow(preview, `${context}/notify-preview`);
+  const art = await preview.locator("[data-notice-art]").evaluateAll((images) => Promise.all(images.map((image) => image.decode().then(() => image.naturalWidth, () => 0))));
+  assert.ok(art.length > 1 && art.every(Boolean), `${context}: every notice illustration loads`);
+  const [noticePng] = await Promise.all([preview.waitForEvent("download"), preview.locator("[data-export-image]").click()]);
+  assert.match(noticePng.suggestedFilename(), /\.png$/, `${context}: notice PNG`);
+  await preview.close();
   await page.locator("#notify-more > summary").click();
   await assertNoHorizontalOverflow(page, `${context}/notify-more`);
   await page.locator("#notify-people-list label").first().click();

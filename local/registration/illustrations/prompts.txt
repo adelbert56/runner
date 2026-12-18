@@ -1,0 +1,22 @@
+== BANNER (2026-12-18) == output banner-raw.png
+Use the built-in image_gen tool to generate one landscape 1536x1024 illustration.
+Style: warm hand-painted gouache children's-book illustration, visible brush texture, soft paper grain, rounded friendly characters with simple happy faces, natural proportions (about 5 heads tall). Palette: deep forest green, sage, warm cream, sunflower yellow, coral accents.
+Scene: a cheerful group of six different amateur runners of mixed ages and genders jogging together from left to right on a cream-coloured riverside road in central Taiwan, gentle green hills, a few trees, morning sun, small clouds.
+Composition: it will be cropped to a very wide strip, so ALL runners, full bodies from head to shoes, must fit in the horizontal band between 35 percent and 70 percent of the image height, evenly spread across the width; only plain sky above and plain road below.
+No text, no letters, no numbers, no logos, no watermark; race bibs are blank white.
+Then copy the generated PNG to ./banner-raw.png and reply only with the saved path.
+== PEOPLE (2026-12-18) == ref banner-raw.png, output people-raw.png
+Use the built-in image_gen tool to generate one landscape 1536x1024 image. Attached image (1) is the approved style and character reference: match its gouache texture, palette and character design exactly.
+Draw a contact sheet of exactly six separate illustrations in a strict grid of 2 columns and 3 rows, equal sized wide panels, separated by plain pure white gutters about 24 px wide, square corners, nothing crossing a gutter. Each panel: one runner, full body, centred, comfortably inside the panel with space above the head and below the shoes, simple hills and road background.
+Row 1 (about to start): left, a short-haired man in a coral shirt standing at a white start line waving hello; right, a woman with a ponytail in a yellow shirt kneeling to tie her shoelace at a white start line.
+Row 2 (bringing the entry fee): left, a woman with a ponytail in a blue shirt jogging while holding up one big gold coin; right, an older man with grey hair in a green shirt jogging while holding a cream envelope.
+Row 3 (finished): left, a man in an orange shirt breaking a coral finish ribbon with both arms raised, confetti; right, a woman with short hair in a purple shirt happily holding up a gold medal hanging round her neck, confetti.
+Correct anatomy: two arms, two legs, five fingers. No text, no letters, no numbers, no logos, blank bibs, coin is plain.
+Then copy the generated PNG to ./people-raw.png and reply only with the saved path.
+== SCENES (2026-12-18) == ref banner-raw.png, output scenes-raw.png
+Use the built-in image_gen tool to generate one landscape 1536x1024 image. Attached image (1) is the approved style reference: match its gouache texture and palette exactly.
+Draw a contact sheet of exactly six separate landscape vignettes in a strict grid of 3 columns and 2 rows, equal sized near-square panels, separated by plain pure white gutters about 24 px wide, square corners, nothing crossing a gutter. No people. Each is a simple bold scene readable at 110 px wide, with a running road where natural.
+Row 1: (a) country road through green fields with a sun; (b) high green mountains with a winding trail; (c) lake or river with a small sailing boat and a waterside path.
+Row 2: (d) road under pink cherry blossom trees; (e) night road with crescent moon, stars and a glowing street lamp; (f) city road with a simple generic skyline.
+No text, no letters, no numbers, no logos.
+Then copy the generated PNG to ./scenes-raw.png and reply only with the saved path.
