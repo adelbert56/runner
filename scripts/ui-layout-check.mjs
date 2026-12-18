@@ -2275,7 +2275,12 @@ async function assertTodayTraining(page, viewportName) {
   await card.screenshot({ path: resolve(screenshotDir, `${viewportName}-today-training.png`) });
   const button = card.locator("[data-today-course]");
   assert.equal(await button.getAttribute("data-today-course"), dates.next, `${context}: next course`);
-  assert.ok((await button.boundingBox()).height >= 44, `${context}: touch target`);
+  const target = await button.evaluate((element) => ({
+    layout: element.offsetHeight, box: element.getBoundingClientRect().toJSON(), minHeight: getComputedStyle(element).minHeight,
+    animations: document.getAnimations().length, scrollY: window.scrollY,
+  }));
+  const measured = await button.boundingBox();
+  assert.ok(measured.height >= 44, `${context}: touch target ${JSON.stringify({ measured, ...target })}`);
   await button.click();
   const opened = await page.evaluate(() => ({
     week: currentWeek,
