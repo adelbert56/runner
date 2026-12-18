@@ -2089,6 +2089,62 @@ async function assertMileageScope(page, viewportName) {
   if (!missing.includes('尚缺完整時間')) throw new Error(`${viewportName}/mileage-scope: missing duration was fabricated`);
   console.log(`OK ${viewportName}/mileage scope and completion progress`);
 }
+// 今日摘要：休息日要能跨週開到下一堂；人在別週時，今天仍是真正的今天。
+async function assertTodayTraining(page, viewportName) {
+  await page.addInitScript(() => { window.__RUNNER_UI_FIXTURE__ = true; });
+  await page.goto(`${baseUrl}trainer.html`, { waitUntil: "domcontentloaded" });
+  await page.waitForSelector("#trainer-hero-shell");
+  const dates = await page.evaluate(() => {
+    const today = todayStr();
+    const shift = (offset) => {
+      const date = new Date(`${today}T00:00:00Z`);
+      date.setUTCDate(date.getUTCDate() + offset);
+      return date.toISOString().slice(0, 10);
+    };
+    const day = (offset, extra) => ({
+      dateStr: shift(offset), dow: new Date(`${shift(offset)}T00:00:00Z`).getUTCDay(),
+      type: "rest", km: 0, status: "planned", task: "完全休息", steps: [], ...extra,
+    });
+    const easy = { type: "easy", km: 6, task: "輕鬆跑" };
+    appData = {
+      ...createEmptyData(),
+      profile: { goal: "half", generatedAt: shift(-6), targetDate: shift(60), targetTime: "2:15:00", dayState: [0, 1, 1, 0, 1, 0, 2], weeklyKm: 30, maxHr: 187, injuries: ["none"] },
+      plan: [
+        { weekNum: 1, days: [-6, -5, -4, -3, -2, -1, 0].map((offset) => day(offset, offset === -3 ? { ...easy, status: "done" } : {})) },
+        { weekNum: 2, days: [1, 2, 3, 4, 5, 6, 7].map((offset) => day(offset, offset === 2 ? easy : {})) },
+      ],
+    };
+    coachReviewData = null;
+    currentWeek = 1;
+    renderPlanView();
+    showView("plan");
+    switchPlanTab("week");
+    return { today, next: shift(2) };
+  });
+  const card = page.locator("#today-training");
+  const context = `${viewportName}/today-training`;
+  assert.equal(await card.getAttribute("data-today-state"), "rest", `${context}: rest state`);
+  await assertNoHorizontalOverflow(page, context);
+  await card.screenshot({ path: resolve(screenshotDir, `${viewportName}-today-training.png`) });
+  const button = card.locator("[data-today-course]");
+  assert.equal(await button.getAttribute("data-today-course"), dates.next, `${context}: next course`);
+  assert.ok((await button.boundingBox()).height >= 44, `${context}: touch target`);
+  await button.click();
+  const opened = await page.evaluate(() => ({
+    week: currentWeek,
+    selected: document.querySelector('.week-strip-day[aria-pressed="true"]')?.dataset.weekDay,
+    visible: [...document.querySelectorAll(".week-day-panel:not([hidden])")].map((panel) => panel.dataset.weekDayPanel),
+    focused: document.activeElement?.closest(".week-day-panel")?.dataset.weekDayPanel,
+    today: document.querySelector("#today-training time")?.getAttribute("datetime"),
+  }));
+  assert.deepEqual(opened, { week: 2, selected: dates.next, visible: [dates.next], focused: dates.next, today: dates.today }, `${context}: cross-week navigation`);
+  if (viewportName === "mobile") {
+    await page.setViewportSize({ width: 320, height: 844 });
+    await assertNoHorizontalOverflow(page, "320px/today-training");
+    await page.setViewportSize({ width: 390, height: 844 });
+  }
+  console.log(`OK ${context} summary and cross-week navigation`);
+}
 await mkdir(screenshotDir, { recursive: true });
 
 const server = startServer();
@@ -2109,6 +2165,8 @@ try {
     await page.goto(baseUrl, { waitUntil: "networkidle" });
 
     await assertTrainerReport(page, viewport.name);
+
+    await assertTodayTraining(page, viewport.name);
 
     await assertRegistrationHero(page, viewport.name);
 

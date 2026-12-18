@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>今天怎麼跑 · A 今日摘要</title>
+  <link rel="stylesheet" href="../../../../site/styles.css">
+  <link rel="stylesheet" href="today-preview.css">
+</head>
+<body>
+<main class="mock-page">
+  <header><p class="mock-meta">練跑</p><h1>練跑計畫</h1></header>
+  <section class="card" aria-label="今天怎麼跑">
+    <p class="mock-label">今天怎麼跑 · 週五</p>
+    <h2>休息日</h2>
+    <p>依這週課表休息或做輕鬆活動度，今天不用補跑。</p>
+    <div class="mock-next"><span class="mock-meta">下一堂 · 週六</span><strong>輕鬆跑 4 km</strong></div>
+    <a class="btn btn-primary" href="#next-course">看下一堂課程</a>
+    <p class="mock-meta">Garmin 實跑資料 · 今天已更新</p>
+  </section>
+  <section class="card" aria-label="本週課表">
+    <p class="mock-week-title">本週課表</p>
+    <div class="mock-days" aria-label="本週課表">
+      <span class="mock-day">一<small>休</small></span><span class="mock-day">二<small>休</small></span>
+      <span class="mock-day">三<small>休</small></span><span class="mock-day">四<small>跑</small></span>
+      <span class="mock-day current" aria-current="date"><b>五</b><small>今天</small></span>
+      <span class="mock-day">六<small>跑</small></span><span class="mock-day">日<small>休</small></span>
+    </div>
+  </section>
+  <section id="next-course" class="card mock-details" aria-labelledby="next-heading">
+    <p class="mock-label">週六 · 課程詳情</p>
+    <h2 id="next-heading">輕鬆跑 4 km</h2>
+    <details><summary>查看暖身、主課與收操</summary><p>暖身走跑，主課依輕鬆強度完成，最後放慢速度收操。</p></details>
+  </section>
+</main>
+<script>
+  document.querySelector('[href="#next-course"]').addEventListener('click', () => {
+    document.querySelector('#next-course details').open = true;
+  });
+</script>
+</body>
+</html>

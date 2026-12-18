@@ -2089,6 +2089,14 @@
 }
 .plan-management .plan-workspace-tools .btn { min-height: 44px; text-align: left; }
 .week-workspace { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, .42fr); align-items: start; gap: 16px; }
+.today-training.card { display: grid; gap: 12px; margin: 0 0 16px; padding: 20px; border: 0; border-radius: var(--radius-lg); box-shadow: none; }
+.today-training h2, .today-training p { margin: 0; }
+.today-training h2 { font-size: 24px; line-height: 1.3; }
+.today-training-reason { line-height: 1.6; }
+.today-training-label { color: var(--c-primary-hover); font-size: 14px; font-weight: 700; }
+.today-training-next { display: grid; gap: 4px; padding: 12px; background: var(--c-surface2); border-radius: var(--radius-md); }
+.today-training-next span, .today-training-status { color: var(--c-text-muted); font-size: 13px; }
+.today-training .btn { justify-self: start; min-height: 44px; white-space: normal; }
 .week-workspace > .card { min-width: 0; margin: 0; padding: 20px; border: 0; border-radius: var(--radius-lg); background: var(--c-surface); box-shadow: none; }
 .week-schedule .week-header-top { display: flex; flex-flow: row wrap; align-items: center; gap: 8px; padding: 0 0 12px; border: 0; background: transparent; }
 .week-schedule .week-nav-cluster { width: auto; gap: 8px; }

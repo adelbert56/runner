@@ -71,10 +71,86 @@ function renderWeekWorkspace(profile, plan) {
   const paused = profile?.paused
     ? `<section class="card week-pause-notice"><strong>計畫已暫停${profile.pausedAt ? `（${reviewEscape(profile.pausedAt)}）` : ''}</strong><button class="btn btn-secondary" type="button" onclick="resumePlan()">繼續計畫</button></section>`
     : '';
-  return `${renderSafetyHoldCard()}${paused}
-    <div class="week-workspace">${renderWeekSection(plan)}${renderWeekOverviewCard(profile, plan)}</div>
+  const context = buildContext();
+  const next = profile?.paused ? null : findNextReleasedCourse(context, context.today);
+  return `${renderSafetyHoldCard()}${paused}${renderTodayTraining(context, next)}
+    <div class="week-workspace">${renderWeekSection(plan, context, next?.course)}${renderWeekOverviewCard(profile, plan)}</div>
     ${raceWeek ? `<details class="week-disclosure"><summary>比賽週手冊</summary>${raceWeek}</details>` : ''}
     ${onboarding ? `<details class="week-disclosure"><summary>練跑使用說明</summary>${onboarding}</details>` : ''}`;
+}
+
+function todayCourseTitle(course) {
+  const title = dayHeadline(course) || trainingTypeLabel(course.type, course.focus, course.dateStr);
+  return Number(course.km) > 0 && !/\d\s*km\s*$/i.test(title) ? `${title} ${course.km} km` : title;
+}
+
+function todayGarminStatus() {
+  const date = coachReviewData?.analyticsUpdatedAt;
+  const activityDate = date ? `資料截至 ${date}` : '';
+  if (coachReviewLoadState === 'locked') return 'Garmin 實跑尚未解鎖';
+  if (coachReviewLoadState === 'loading') return '正在讀取 Garmin 實跑';
+  if (coachReviewLoadState === 'unavailable' || coachReviewRefreshFailed) {
+    return `Garmin 實跑暫時無法更新${activityDate ? ` · ${activityDate}` : ''}`;
+  }
+  const age = daysSinceDate(date);
+  return activityDate ? `Garmin 實跑 · ${activityDate}${age > 2 ? `（${age} 天前）` : ''}` : '尚無 Garmin 實跑更新日期';
+}
+
+function renderTodayTraining(context, next) {
+  const { today, plan, profile } = context;
+  const week = plan.find((entry) => entry.days?.some((day) => day.dateStr === today));
+  const day = week?.days.find((entry) => entry.dateStr === today);
+  const resolved = day ? resolveCourse(day, context, week) : null;
+  const course = resolved?.course;
+  let state = 'empty';
+  let title = '今天沒有排定課程';
+  let reason = '';
+  if (profile?.paused) {
+    state = 'paused';
+    title = '訓練計畫已暫停';
+    reason = '可從下方繼續計畫。';
+  } else if (course?.type === 'rest') {
+    state = 'rest';
+    title = '休息日';
+    reason = resolved.source === 'baseline' || resolved.source === 'coach-prescription'
+      ? (course.task || '今天的課表安排休息。') : resolved.rationale;
+  } else if (course) {
+    const courseTitle = todayCourseTitle(course);
+    const credit = context.completion?.makeupCredits?.get(today);
+    if (isTrainingCourseComplete(course, context)) {
+      state = 'completed';
+      title = '今天這堂已完成';
+      reason = credit?.makeupDate ? `${courseTitle} · 已認列 ${credit.makeupDate} 的實跑。` : courseTitle;
+    } else if (course.status === 'missed') {
+      state = 'skipped';
+      title = '今天這堂已跳過';
+      reason = courseTitle;
+    } else if (course.releaseStatus === 'pending') {
+      state = 'pending';
+      title = '今天課程待放行';
+      reason = resolved.rationale;
+    } else {
+      state = 'ready';
+      title = courseTitle;
+      reason = [resolved.rationale, course.hrTarget || course.pace].filter(Boolean).join(' · ');
+    }
+  }
+  const upcoming = next?.course;
+  const futurePreview = upcoming && next.week !== week && !coachWeekMatches(next.week);
+  const target = state === 'ready' ? course : upcoming;
+  const action = state === 'ready' ? '看今天課程' : futurePreview ? '看預覽課程' : '看下一堂課程';
+  const showNext = state !== 'paused';
+  return `<section class="card today-training" id="today-training" data-today-state="${state}" aria-labelledby="today-training-title">
+    <p class="today-training-label">今天怎麼跑 · <time datetime="${reviewEscape(today)}">${reviewEscape(today.slice(5).replace('-', '/'))}</time></p>
+    <h2 id="today-training-title">${reviewEscape(title)}</h2>
+    ${reason ? `<p class="today-training-reason">${reviewEscape(reason)}</p>` : ''}
+    ${upcoming ? `<div class="today-training-next" data-today-next="${reviewEscape(upcoming.dateStr)}">
+      <span>下一堂 · ${reviewEscape(upcoming.dateStr.slice(5).replace('-', '/'))}${futurePreview ? ' · 課表預覽' : ''}</span>
+      <strong>${reviewEscape(todayCourseTitle(upcoming))}</strong>
+    </div>` : showNext ? '<p class="today-training-next">目前沒有可查看的下一堂課程。</p>' : ''}
+    ${target ? `<button class="btn btn-primary" type="button" data-today-course="${reviewEscape(target.dateStr)}" onclick="openTrainingDay(this.dataset.todayCourse)">${action}</button>` : ''}
+    <p class="today-training-status" data-today-garmin role="status">${reviewEscape(todayGarminStatus())}</p>
+  </section>`;
 }
 
 let planToolbarPinController;
@@ -754,6 +830,8 @@ function renderWeekOverviewCard(profile, plan = appData.plan || []) {
 }
 
 function refreshWeekOverviewCard() {
+  const todayStatus = document.querySelector('[data-today-garmin]');
+  if (todayStatus) todayStatus.textContent = todayGarminStatus();
   const summary = document.querySelector('#plan-tab-week .week-summary');
   if (!summary) return;
   const expanded = summary.querySelector('details')?.open;
@@ -2938,7 +3016,7 @@ function effectiveWeekIsDeload(week, coachPhase) {
   return Boolean(week?.isDeload);
 }
 
-function renderWeekSection(plan) {
+function renderWeekSection(plan, context = buildContext(), nextTodayCourse = null) {
   const week = plan[currentWeek - 1];
   if (!week) return '<p>找不到訓練週資料</p>';
   const coachPhase = typeof coachPhaseForWeek === 'function' ? coachPhaseForWeek(week) : null;
@@ -2965,7 +3043,6 @@ function renderWeekSection(plan) {
         : coachPhase
           ? `本週已套用「${coachPhase.phase}」正式課表；完整判讀與執行條件請看下方。`
           : (week.isTaper ? '收斂疲勞，讓雙腿在比賽前保持新鮮。' : isDeload ? '降低訓練負荷，讓身體吸收前一階段成果。' : '穩定完成本週課表，把訓練累積成下一階段的能力。');
-  const context = buildContext();
   // 版面 A（2026-11-17）：上方 7 天摘要列，下方只顯示選中那天的完整課卡。
   // 課卡本身（含所有按鈕與動作）沿用 renderDayCard，只是一次顯示一張。
   const resolvedDays = week.days.map((day) => resolveCourse(day, context, week));
@@ -2978,8 +3055,9 @@ function renderWeekSection(plan) {
   const dayStrip = resolvedDays.map((resolved) => renderWeekStripDay(resolved.course, resolved.course.dateStr === selectedDate)).join('');
   const dayCards = resolvedDays.map((resolved, index) => {
     const date = resolved.course.dateStr;
-    const nextCourse = resolved.course.type === 'rest'
-      ? resolvedDays.slice(index + 1).find((item) => item.course.type !== 'rest')?.course : null;
+    const nextCourse = resolved.course.type !== 'rest' || appData.profile?.paused ? null
+      : date === context.today ? nextTodayCourse
+        : resolvedDays.slice(index + 1).find((item) => item.course.type !== 'rest')?.course;
     return `<div class="week-day-panel" id="week-day-panel-${reviewEscape(date)}" data-week-day-panel="${reviewEscape(date)}"${date === selectedDate ? '' : ' hidden'}>
       ${renderDayDetail(resolved.course, resolved.rationale, resolved.source, nextCourse)}
     </div>`;
@@ -3074,6 +3152,19 @@ function selectWeekDay(date, focusDay = false) {
   });
 }
 
+function openTrainingDay(date) {
+  const weekIndex = (appData.plan || []).findIndex((week) => week.days?.some((day) => day.dateStr === date));
+  if (weekIndex < 0) return;
+  switchPlanTab('week');
+  if (currentWeek !== weekIndex + 1) jumpToPhaseWeek(weekIndex + 1);
+  selectWeekDay(date);
+  const heading = document.getElementById(`week-day-panel-${date}`)?.querySelector('.day-detail-title');
+  if (heading) {
+    heading.tabIndex = -1;
+    heading.focus({ preventScroll: true });
+    heading.scrollIntoView({ block: 'center' });
+  }
+}
 
 function navWeek(delta) {
   currentWeek = Math.max(1, Math.min(appData.plan.length, currentWeek + delta));
@@ -4334,7 +4425,7 @@ function renderDayDetail(day, rationale = '', source = 'baseline', nextCourse = 
         <div class="dd-hero-text">
           <div class="day-detail-meta"><span class="day-detail-type tone-rest">休息日</span><span>${dateLabel}</span></div>
           <h3 class="day-detail-title">${reviewEscape(day.task || '主動恢復 / 完全休息')}</h3>
-          ${nextCourse ? `<button type="button" class="btn btn-secondary week-next-course" data-next-date="${reviewEscape(nextCourse.dateStr)}" onclick="selectWeekDay(this.dataset.nextDate, true)">下一堂 · ${reviewEscape(nextLabel)}</button>` : ''}
+          ${nextCourse ? `<button type="button" class="btn btn-secondary week-next-course" data-next-date="${reviewEscape(nextCourse.dateStr)}" onclick="openTrainingDay(this.dataset.nextDate)">下一堂 · ${reviewEscape(nextLabel)}</button>` : ''}
         </div>
       </header>
       <div class="dd-body">
