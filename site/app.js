@@ -45,6 +45,7 @@ const state = {
   favorites: new Set(),
   registeredRaces: new Set(),
   contentFavorites: new Set(),
+  sharedFavorites: { races: null, shoe: null, news: null },
   favoritesOnly: false,
   shoeFavoritesOnly: false,
   newsFavoritesOnly: false,
@@ -443,14 +444,19 @@ function readSharedFavorites() {
   if (!payload || (payload.version !== 1 && payload.version !== 2)) {
     return;
   }
-  if (Array.isArray(payload.races)) {
-    state.favorites = new Set(payload.races);
+  if (Array.isArray(payload.races) && payload.kind !== "shoe" && payload.kind !== "news") {
+    state.sharedFavorites.races = new Set(payload.races);
     state.favoritesOnly = true;
   }
   if (Array.isArray(payload.content)) {
-    state.contentFavorites = new Set(payload.content);
-    state.shoeFavoritesOnly = payload.kind === "shoe" || payload.kind === "all";
-    state.newsFavoritesOnly = payload.kind === "news" || payload.kind === "all";
+    if (payload.kind === "shoe" || payload.kind === "all") {
+      state.sharedFavorites.shoe = new Set(payload.content);
+      state.shoeFavoritesOnly = true;
+    }
+    if (payload.kind === "news" || payload.kind === "all") {
+      state.sharedFavorites.news = new Set(payload.content);
+      state.newsFavoritesOnly = true;
+    }
   }
 }
 
@@ -1272,26 +1278,6 @@ function migrateRaceFavorites() {
   }
 }
 
-function syncRaceFavorites() {
-  const validKeys = new Set();
-  state.races.forEach((race) => {
-    validKeys.add(getRaceKey(race));
-    validKeys.add(legacyRaceKey(race));
-  });
-
-  let changed = false;
-  [...state.favorites].forEach((key) => {
-    if (!validKeys.has(key)) {
-      state.favorites.delete(key);
-      changed = true;
-    }
-  });
-
-  if (changed) {
-    saveFavorites();
-  }
-}
-
 function sortRaceForBoard(a, b) {
   const aUpcoming = String(a.race_date) >= TODAY;
   const bUpcoming = String(b.race_date) >= TODAY;
@@ -1308,8 +1294,8 @@ function isHistoricalRace(race) {
   return raceDays !== null && raceDays < -30;
 }
 
-function isFavorite(race) {
-  return state.favorites.has(getRaceKey(race)) || state.favorites.has(legacyRaceKey(race));
+function isFavorite(race, favorites = state.favorites) {
+  return favorites.has(getRaceKey(race)) || favorites.has(legacyRaceKey(race));
 }
 
 function isRegisteredRace(race) {
@@ -1318,6 +1304,14 @@ function isRegisteredRace(race) {
 
 function isTrackedRace(race) {
   return isFavorite(race) || isRegisteredRace(race);
+}
+
+function matchesRaceFavoritesFilter(race) {
+  if (!state.favoritesOnly) {
+    return true;
+  }
+  const shared = state.sharedFavorites.races;
+  return shared ? isFavorite(race, shared) : isTrackedRace(race);
 }
 
 function isSourceLink(url) {
@@ -1943,7 +1937,7 @@ function getBoardRaces() {
     const matchesRegistration = state.registration === "all" || registrationBucket(race) === state.registration;
     const matchesDistance = state.distance === "all" || distanceBucket(race) === state.distance || (state.distance === "marathon" && ["marathon", "ultra"].includes(distanceBucket(race)));
     const matchesMonth = state.month === "all" || monthOf(race) === state.month;
-    const matchesFavorite = !state.favoritesOnly || isTrackedRace(race);
+    const matchesFavorite = matchesRaceFavoritesFilter(race);
     const haystack = [
       race.race_name,
       race.race_county,
@@ -2392,7 +2386,7 @@ function renderMonths() {
   const source = state.races.filter((race) => {
     const historical = isHistoricalRace(race);
     const matchesHistoryScope = state.registration === "history" ? historical : !historical;
-    return matchesHistoryScope && (!state.favoritesOnly || isTrackedRace(race));
+    return matchesHistoryScope && matchesRaceFavoritesFilter(race);
   });
   const counts = source.reduce((acc, race) => {
     const month = monthOf(race);
@@ -2567,6 +2561,9 @@ function todoItemHtml(race, days) {
 }
 
 function getTodaySuggestion(currentRaces, historyRaces, todoItems) {
+  if (state.favoritesOnly && state.sharedFavorites.races) {
+    return "點星號可加入或移出自己的收藏。";
+  }
   const prioritySoon = todoItems.find(({ race, days }) => isFavorite(race) && isRegisteredRace(race) && days <= 7);
   if (prioritySoon) {
     return "今天建議：先處理已報名快開跑";
@@ -2598,9 +2595,10 @@ function renderRaces() {
     : boardRaces.filter((race) => isHistoricalRace(race));
   const todoItems = getRaceTodoItems();
   const visibleCount = state.registration === "history" ? historyRaces.length : currentRaces.length;
+  const favoriteLabel = state.sharedFavorites.races ? "分享賽事" : "我的賽事";
 
   els.resultCount.textContent = state.favoritesOnly
-    ? `我的賽事 ${visibleCount} 場`
+    ? `${favoriteLabel} ${visibleCount} 場`
     : state.registration === "history"
       ? `歷史賽事 ${visibleCount} 場`
       : `目前顯示 ${visibleCount} 場`;
@@ -2611,7 +2609,7 @@ function renderRaces() {
 
 
   if (!currentRaces.length && !historyRaces.length) {
-    els.raceList.innerHTML = `<div class="empty-state">${state.favoritesOnly ? "還沒有我的賽事符合條件。" : "沒有符合條件的賽事。"}</div>`;
+    els.raceList.innerHTML = `<div class="empty-state">${state.favoritesOnly ? `沒有符合條件的${favoriteLabel}。` : "沒有符合條件的賽事。"}</div>`;
     return;
   }
 
@@ -4015,7 +4013,8 @@ async function loadAutomationHealth() {
 
 function isContentFavorite(type, card) {
   const key = card.dataset.favoriteKey || contentFavoriteKey(type, card);
-  return state.contentFavorites.has(key) || state.contentFavorites.has(legacyContentFavoriteKey(type, card));
+  const favorites = state.sharedFavorites[type] ?? state.contentFavorites;
+  return favorites.has(key) || favorites.has(legacyContentFavoriteKey(type, card));
 }
 
 function decorateContentFavorites(type, containerSelector, itemSelector) {
@@ -4088,7 +4087,7 @@ function renderContentPagination(type, pagination) {
   }
   target.innerHTML = `
     <button type="button" data-content-page="${escapeHtml(type)}" data-direction="prev" ${pagination.page <= 1 ? "disabled" : ""}>上一頁</button>
-    <span>第 ${escapeHtml(pagination.page)} / ${escapeHtml(pagination.totalPages)} 頁 · 共 ${escapeHtml(pagination.total)} 筆</span>
+    <span>${state.sharedFavorites[type] ? "分享收藏 · " : ""}第 ${escapeHtml(pagination.page)} / ${escapeHtml(pagination.totalPages)} 頁 · 共 ${escapeHtml(pagination.total)} 筆</span>
     <button type="button" data-content-page="${escapeHtml(type)}" data-direction="next" ${pagination.page >= pagination.totalPages ? "disabled" : ""}>下一頁</button>
   `;
 }
@@ -4243,12 +4242,14 @@ function bindEvents() {
   });
 
   els.shoeFavoriteFilter?.addEventListener("click", () => {
+    state.sharedFavorites.shoe = null;
     state.shoeFavoritesOnly = !state.shoeFavoritesOnly;
     state.shoePage = 1;
     updateContentList("shoe");
   });
 
   els.newsFavoriteFilter?.addEventListener("click", () => {
+    state.sharedFavorites.news = null;
     state.newsFavoritesOnly = !state.newsFavoritesOnly;
     state.newsPage = 1;
     updateContentList("news");
@@ -4350,6 +4351,7 @@ function bindEvents() {
   });
 
   els.favoriteFilter.addEventListener("click", () => {
+    state.sharedFavorites.races = null;
     state.favoritesOnly = !state.favoritesOnly;
     state.month = "all";
     render();
@@ -4450,7 +4452,6 @@ async function loadRaces() {
       const races = await response.json();
       state.races = races.sort((a, b) => String(a.race_date).localeCompare(String(b.race_date)));
       migrateRaceFavorites();
-      syncRaceFavorites();
       return;
     } catch (error) {
       lastError = error;

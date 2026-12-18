@@ -1,4 +1,5 @@
 import { spawn } from "node:child_process";
+import assert from "node:assert/strict";
 import { mkdir } from "node:fs/promises";
 import http from "node:http";
 import { resolve } from "node:path";
@@ -1987,6 +1988,77 @@ async function assertRegistrationHero(page, viewportName) {
   console.log(`OK ${viewportName}/registration hero layout`);
 }
 
+async function assertSharedFavorites(page, viewportName) {
+  const raceCards = page.locator("#race-list .race-card");
+  const favoriteCount = page.locator("#result-count");
+  const keys = await page.evaluate(() => ({
+    races: FAVORITES_KEY,
+    content: CONTENT_FAVORITES_KEY,
+    registered: REGISTERED_RACES_KEY,
+  }));
+  const [ownRace, sharedRace] = await page.locator("#race-list [data-favorite]").evaluateAll(
+    (buttons) => buttons.slice(0, 2).map((button) => button.dataset.favorite)
+  );
+  const contentKeys = await page.locator("[data-content-favorite]").evaluateAll(
+    (buttons) => Object.fromEntries(["shoe", "news"].map((type) => [
+      type,
+      buttons.filter((button) => button.dataset.contentType === type).slice(0, 2)
+        .map((button) => button.dataset.contentFavorite),
+    ]))
+  );
+  assert.ok(ownRace && sharedRace && contentKeys.shoe.length === 2 && contentKeys.news.length === 2);
+
+  const missingRace = "r:ui-test-unavailable";
+  const savedRaces = [ownRace, missingRace];
+  const savedContent = [contentKeys.shoe[0], contentKeys.news[0]];
+  const savedRegistered = [ownRace];
+  await page.evaluate(({ keys, savedRaces, savedContent, savedRegistered }) => {
+    localStorage.setItem(keys.races, JSON.stringify(savedRaces));
+    localStorage.setItem(keys.content, JSON.stringify(savedContent));
+    localStorage.setItem(keys.registered, JSON.stringify(savedRegistered));
+  }, { keys, savedRaces, savedContent, savedRegistered });
+
+  const readSaved = (key) => page.evaluate((key) => JSON.parse(localStorage.getItem(key)), key);
+  await page.goto(`${baseUrl}?fav=2~a~${missingRace.slice(2)}~#races`, { waitUntil: "networkidle" });
+  assert.match(await favoriteCount.textContent(), /分享賽事 0 場/);
+  assert.deepEqual(await readSaved(keys.races), savedRaces);
+  assert.deepEqual(await readSaved(keys.content), savedContent);
+
+  const legacy = Buffer.from(JSON.stringify({
+    version: 1, kind: "races", races: [sharedRace],
+  })).toString("base64url");
+  await page.goto(`${baseUrl}?share=${legacy}#races`, { waitUntil: "networkidle" });
+  assert.equal(await raceCards.count(), 1);
+  const sharedStar = page.locator(`[data-favorite="${sharedRace}"]`);
+  assert.equal(await sharedStar.getAttribute("aria-pressed"), "false");
+  await sharedStar.click();
+  assert.deepEqual(await readSaved(keys.races), [...savedRaces, sharedRace]);
+  await sharedStar.click();
+  assert.deepEqual(await readSaved(keys.races), savedRaces);
+
+  for (const [type, code, panel] of [["shoe", "s", "gear"], ["news", "n", "news"]]) {
+    const favorite = contentKeys[type][1];
+    await page.goto(`${baseUrl}?fav=2~${code}~~${favorite.replace(":", "")}.${code}missing#${panel}`, {
+      waitUntil: "networkidle",
+    });
+    const star = page.locator(`[data-content-favorite="${favorite}"]`);
+    assert.equal(await star.isVisible(), true);
+    assert.equal(await star.getAttribute("aria-pressed"), "false");
+    await star.click();
+    assert.deepEqual(await readSaved(keys.content), [...savedContent, favorite]);
+    await star.click();
+    assert.deepEqual(await readSaved(keys.content), savedContent);
+  }
+
+  await page.goto(baseUrl, { waitUntil: "networkidle" });
+  await page.locator("#favorite-filter").click();
+  assert.equal(await raceCards.count(), 1);
+  assert.equal(await page.locator(`[data-favorite="${ownRace}"]`).getAttribute("aria-pressed"), "true");
+  assert.deepEqual(await readSaved(keys.races), savedRaces);
+  assert.deepEqual(await readSaved(keys.registered), savedRegistered);
+  console.log(`OK ${viewportName}/shared race, shoe and news lists preserve personal favorites`);
+}
+
 const { chromium } = await loadPlaywright();
 async function assertMileageScope(page, viewportName) {
   await page.addInitScript(() => { window.__RUNNER_UI_FIXTURE__ = true; });
@@ -2046,6 +2118,8 @@ try {
       for (const panel of panels) {
         await assertPanel(page, panel, viewport.name);
       }
+      await page.goto(baseUrl, { waitUntil: "networkidle" });
+      await assertSharedFavorites(page, viewport.name);
     }
 
     await page.close();
