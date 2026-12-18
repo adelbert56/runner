@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>報名管理工作台預覽</title>
+  <link rel="stylesheet" href="../../../../site/styles.css">
+  <style>
+    body { margin: 0; padding: 0; background: var(--soft); color: var(--ink); font: 16px/1.55 "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif; }
+    h1, h2, h3, p, dl, dd, ol { margin: 0; }
+    h1 { font-size: 30px; line-height: 1.25; }
+    h2 { font-size: 20px; line-height: 1.3; }
+    button, input, select { font: inherit; }
+    button, select { min-height: 44px; }
+    button { cursor: pointer; }
+    button:disabled { cursor: not-allowed; opacity: .55; }
+    :focus-visible { outline: 2px solid var(--green); outline-offset: 4px; }
+    [hidden] { display: none !important; }
+    .mast { padding: 16px 24px; background: var(--surface); }
+    .mast-inner { max-width: 1120px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
+    .mast strong { color: var(--green-dark); letter-spacing: .02em; }
+    .muted { color: var(--muted); font-size: 14px; }
+    main { max-width: 1168px; margin: 0 auto; padding: 24px; display: grid; gap: 24px; }
+    .context { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; }
+    .context p { margin-top: 8px; }
+    .context label { display: grid; gap: 4px; font-weight: 600; }
+    select { width: 100%; min-width: min(100%, 240px); padding: 8px 12px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface); color: var(--ink); }
+    .filters { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+    .filter { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 16px; background: var(--surface); border: 1px solid transparent; border-radius: var(--radius-sm); color: var(--ink); text-align: left; font-size: 14px; font-weight: 600; }
+    .filter strong { font-size: 20px; }
+    .filter[aria-pressed="true"] { border-color: var(--green); color: var(--green-dark); }
+    button:not(:disabled):hover { background-color: var(--panel-strong); }
+    .layout { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); align-items: start; gap: 16px; }
+    .box { min-width: 0; background: var(--surface); border-radius: var(--radius); padding: 24px; }
+    .box h2 + p { margin-top: 8px; }
+    .list-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 16px; }
+    .button { padding: 8px 12px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface); color: var(--green-dark); font-weight: 700; font-size: 14px; }
+    .button.primary { border-color: transparent; color: var(--surface); background: var(--green-dark); }
+    .button.primary:not(:disabled):hover { background: var(--green); }
+    .people { display: grid; list-style: none; padding: 0; gap: 4px; }
+    .person { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; padding: 4px; border-radius: var(--radius-sm); }
+    .person.selected { background: var(--soft); }
+    .person + .person { border-top: 1px solid var(--line); }
+    .person-check { min-width: 44px; min-height: 44px; display: grid; place-items: center; }
+    .person input { margin: 0; width: 16px; height: 16px; accent-color: var(--green); }
+    .person-open { width: 100%; display: flex; align-items: center; justify-content: space-between; text-align: left; gap: 8px; border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--ink); padding: 8px 12px; }
+    .person-open small { display: block; color: var(--muted); font-size: 13px; }
+    .person-open span:last-child { font-size: 13px; color: var(--green-dark); font-weight: 600; text-align: right; }
+    .state { display: inline-block; margin: 8px 0 16px; padding: 4px 8px; border-radius: var(--radius-sm); background: var(--soft); color: var(--green-dark); font-size: 14px; font-weight: 700; }
+    .facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .facts dt { color: var(--muted); font-size: 14px; }
+    .facts dd { font-weight: 700; }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+    #feedback:empty { display: none; }
+    #feedback { color: var(--green-dark); font-size: 14px; margin-top: 12px; }
+    .empty { padding: 16px 4px; }
+    details.box { padding: 16px 24px; }
+    summary { min-height: 44px; align-content: center; cursor: pointer; font-weight: 700; }
+    .tool-notes { display: grid; gap: 8px; margin-top: 16px; }
+    dialog { width: min(100% - 32px, 480px); border: 0; color: var(--ink); padding: 24px; border-radius: var(--radius); }
+    dialog::backdrop { background: color-mix(in srgb, var(--ink) 50%, transparent); }
+    dialog p, dialog ul { margin: 12px 0; }
+    @media (max-width: 680px) {
+      .mast { padding: 12px 16px; }
+      main { padding: 16px; gap: 16px; }
+      h1 { font-size: 24px; }
+      .context { align-items: stretch; flex-direction: column; }
+      .filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .filter, .box { padding: 12px; }
+      .layout { grid-template-columns: minmax(0, 1fr); }
+      .person-open { padding-inline: 4px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="mast"><div class="mast-inner"><strong>跑者廣場</strong><span class="muted">報名管理預覽 · 示意資料</span></div></header>
+  <main>
+    <section class="context" aria-labelledby="title">
+      <div><h1 id="title">賽事報名管理</h1><p class="muted" id="race-dates"></p></div>
+      <label>目前賽事 <select id="race"></select></label>
+    </section>
+    <div id="filters" class="filters" aria-label="篩選待辦"></div>
+    <div class="layout">
+      <section class="box" aria-labelledby="list-title">
+        <div class="list-tools">
+          <h2 id="list-title" tabindex="-1">待辦名單</h2>
+          <button class="button" type="button" id="batch" disabled>預覽批次核對</button>
+        </div>
+        <ol class="people" id="people"></ol>
+        <p class="empty muted" id="empty" hidden>目前沒有這類待辦。</p>
+        <p id="feedback" role="status"></p>
+      </section>
+      <section class="box" id="detail" aria-label="報名詳情"></section>
+    </div>
+    <details class="box">
+      <summary>Excel 與備份</summary>
+      <div class="tool-notes">
+        <p><strong>Excel 匯入與匯出</strong>　匯入時先看新增、更新、異常筆數與各列變更。</p>
+        <p><strong>JSON 備份與還原</strong>　顯示最近備份與資料版本。還原前先核對備份日期和筆數。</p>
+        <p class="muted">預覽的操作只在此頁暫存，重新整理即重置。</p>
+      </div>
+    </details>
+  </main>
+  <dialog id="confirm" aria-labelledby="confirm-title">
+    <h2 id="confirm-title"></h2>
+    <p id="confirm-total"></p>
+    <ul id="confirm-people"></ul>
+    <form method="dialog" class="actions">
+      <button class="button" value="cancel" autofocus>取消</button>
+      <button class="button primary" value="approve">確認已收款</button>
+    </form>
+  </dialog>
+  <script>
+    const races = [
+      { title: '山城迎春路跑', cutoff: '1/10', date: '1/24', people: [
+        { name: '林安琪', distance: '10 km', status: 'payment', fee: 750, payment: '轉帳末五碼 01826' },
+        { name: '陳子軒', distance: '半馬', status: 'payment', fee: 980, payment: '轉帳末五碼 03721' },
+        { name: '吳思瑜', distance: '10 km', status: 'payment', fee: 750, payment: '轉帳末五碼 08234' },
+        { name: '黃品妤', distance: '半馬', status: 'registration', fee: 980 },
+        { name: '李宇翔', distance: '10 km', status: 'missing', fee: 750 }
+      ] },
+      { title: '河岸晨光跑', cutoff: '2/03', date: '2/21', people: [
+        { name: '宋思婷', distance: '5 km', status: 'payment', fee: 500, payment: '轉帳末五碼 05139' },
+        { name: '周家明', distance: '10 km', status: 'registration', fee: 650 }
+      ] }
+    ];
+    const labels = { all: '全部待辦', payment: '待核對繳費', registration: '待確認報名', missing: '待補資料' };
+    const race = document.querySelector('#race');
+    const filters = document.querySelector('#filters');
+    const list = document.querySelector('#people');
+    const detail = document.querySelector('#detail');
+    const batch = document.querySelector('#batch');
+    const dialog = document.querySelector('#confirm');
+    const feedback = document.querySelector('#feedback');
+    const checked = new Set();
+    let filter = 'all';
+    let selected = null;
+    let confirming = [];
+    const money = amount => `NT$ ${amount.toLocaleString('zh-TW')}`;
+    const activeRace = () => races[Number(race.value)];
+    const shown = () => activeRace().people.filter(person => person.status === filter || (filter === 'all' && person.status !== 'paid'));
+
+    race.innerHTML = races.map((item, index) => `<option value="${index}">${item.title}</option>`).join('');
+
+    function renderDetail() {
+      if (!selected) {
+        detail.innerHTML = '<h2>報名詳情</h2><p class="muted">從待辦名單選一位參加者。</p>';
+        return;
+      }
+      const person = selected;
+      const registered = person.status === 'payment' || person.status === 'paid';
+      const next = person.status === 'registration' ? '核對主辦單位報名名單後，再更新報名狀態。' : '先補齊緊急聯絡資料，再確認報名。';
+      detail.innerHTML = `<h2 id="detail-title" tabindex="-1">${person.name} · ${person.distance}</h2>
+        <p class="state">${labels[person.status] || '已收款'}</p>
+        <dl class="facts">
+          <div><dt>報名進度</dt><dd>${registered ? '已報名' : labels[person.status]}</dd></div>
+          <div><dt>繳費進度</dt><dd>${person.status === 'paid' ? '已收款' : '尚未確認收款'}</dd></div>
+          <div><dt>應繳</dt><dd>${money(person.fee)}</dd></div>
+          <div><dt>已確認收款</dt><dd>${money(person.status === 'paid' ? person.fee : 0)}</dd></div>
+          <div><dt>付款線索</dt><dd>${person.payment || '尚無紀錄'}</dd></div>
+          <div><dt>最後更新</dt><dd>${person.status === 'paid' ? '剛剛' : '1/04'}</dd></div>
+        </dl>
+        <div class="actions">${person.status === 'payment' ? '<button type="button" class="button primary" id="review-one">核對這筆繳費</button>' : `<p class="muted">${next}</p>`}
+          <button type="button" class="button" id="back">回待辦</button>
+        </div>`;
+      detail.querySelector('#review-one')?.addEventListener('click', () => preview([person]));
+      detail.querySelector('#back').addEventListener('click', () => document.querySelector('#list-title').focus());
+    }
+
+    function render() {
+      const item = activeRace();
+      const visible = shown();
+      document.querySelector('#race-dates').textContent = `報名截止 ${item.cutoff}　·　賽事 ${item.date}`;
+      filters.innerHTML = Object.entries(labels).map(([key, label]) => {
+        const count = item.people.filter(person => key === 'all' ? person.status !== 'paid' : person.status === key).length;
+        return `<button type="button" class="filter" data-filter="${key}" aria-pressed="${filter === key}"><span>${label}</span><strong>${count}</strong></button>`;
+      }).join('');
+      list.innerHTML = visible.map((person, index) => `<li class="person${person === selected ? ' selected' : ''}">
+        ${person.status === 'payment' ? `<label class="person-check"><input aria-label="勾選 ${person.name}" type="checkbox" data-check="${index}" ${checked.has(person) ? 'checked' : ''}></label>` : '<span class="person-check" aria-hidden="true"></span>'}
+        <button type="button" class="person-open" data-person="${index}" aria-pressed="${person === selected}"><span><strong>${person.name}</strong><small>${person.distance} · ${money(person.fee)}</small></span><span>${labels[person.status]}</span></button>
+      </li>`).join('');
+      batch.disabled = checked.size === 0;
+      batch.textContent = checked.size ? `預覽批次核對（${checked.size} 筆）` : '預覽批次核對';
+      document.querySelector('#empty').hidden = visible.length > 0;
+      renderDetail();
+    }
+
+    function preview(people) {
+      if (!people.length) return;
+      confirming = people;
+      document.querySelector('#confirm-title').textContent = people.length === 1 ? '確認這筆繳費' : '確認批次繳費';
+      document.querySelector('#confirm-total').textContent = `${people.length} 筆將標成已收款，合計 ${money(people.reduce((sum, person) => sum + person.fee, 0))}。`;
+      document.querySelector('#confirm-people').innerHTML = people.map(person => `<li>${person.name} · ${person.distance} · ${money(person.fee)}</li>`).join('');
+      dialog.returnValue = '';
+      dialog.showModal();
+    }
+
+    race.addEventListener('change', () => {
+      selected = null;
+      checked.clear();
+      filter = 'all';
+      feedback.textContent = '';
+      render();
+    });
+    filters.addEventListener('click', event => {
+      const button = event.target.closest('[data-filter]');
+      if (!button) return;
+      filter = button.dataset.filter;
+      checked.clear();
+      if (!shown().includes(selected)) selected = null;
+      render();
+      filters.querySelector('[aria-pressed="true"]').focus();
+    });
+    list.addEventListener('click', event => {
+      const button = event.target.closest('[data-person]');
+      if (!button) return;
+      selected = shown()[Number(button.dataset.person)];
+      render();
+      const title = document.querySelector('#detail-title');
+      title.focus({ preventScroll: true });
+      if (matchMedia('(max-width: 680px)').matches) detail.scrollIntoView({ block: 'start' });
+    });
+    list.addEventListener('change', event => {
+      const input = event.target.closest('[data-check]');
+      if (!input) return;
+      const person = shown()[Number(input.dataset.check)];
+      if (input.checked) checked.add(person);
+      else checked.delete(person);
+      render();
+      list.querySelector(`[data-check="${input.dataset.check}"]`).focus();
+    });
+    batch.addEventListener('click', () => preview([...checked]));
+    dialog.addEventListener('close', () => {
+      if (dialog.returnValue !== 'approve') return;
+      confirming.forEach(person => {
+        person.status = 'paid';
+        checked.delete(person);
+      });
+      feedback.textContent = `已確認 ${confirming.length} 筆收款。`;
+      selected = shown()[0] || null;
+      render();
+      document.querySelector('#list-title').focus();
+    });
+    selected = activeRace().people[0];
+    render();
+  </script>
+</body>
+</html>

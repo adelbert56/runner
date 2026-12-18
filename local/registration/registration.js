@@ -67,6 +67,7 @@ export const state = {
   loadState: "idle",
   loadError: "",
   pendingEntryReturn: false,
+  pendingWorkbenchReturn: false,
 };
 
 export const els = {
@@ -142,8 +143,6 @@ export const els = {
   notifyResults: document.querySelector("#notify-results"),
   workspaceViewTabs: document.querySelector("#workspace-view-tabs"),
   workspaceViews: [...document.querySelectorAll("[data-workspace-panel]")],
-  overviewWorkQueue: document.querySelector("#overview-work-queue"),
-  overviewQueueSummary: document.querySelector("#overview-queue-summary"),
   overviewSelectedRace: document.querySelector("#overview-selected-race"),
   overviewActiveGroups: document.querySelector("#overview-active-groups"),
   overviewToggleActiveGroups: document.querySelector("#overview-toggle-active-groups"),

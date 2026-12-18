@@ -19,6 +19,7 @@ import {
 import { isSelectableRace } from "./registration-copy.js";
 import { renderAll } from "./registration-render.js";
 import { showStatus } from "./registration-actions.js";
+import { DEMO_MODE, demoRegistrationData } from "./registration-demo.js";
 
 export function savedSelectedRaceId() {
   try {
@@ -176,11 +177,18 @@ export async function loadRaces() {
 }
 
 export async function loadPrivateData() {
-  const response = await fetch("/api/registration-data", { cache: "no-cache" });
-  if (!response.ok) {
-    throw new Error("本機報名資料讀取失敗");
+  let data;
+  if (DEMO_MODE) {
+    document.querySelector("#registration-demo-banner").hidden = false;
+    document.querySelector(".registration-data-tools").hidden = true;
+    data = demoRegistrationData();
+  } else {
+    const response = await fetch("/api/registration-data", { cache: "no-cache" });
+    if (!response.ok) {
+      throw new Error("本機報名資料讀取失敗");
+    }
+    data = await response.json();
   }
-  const data = await response.json();
   state.people = normalizeArray(data.people).sort((a, b) => String(a.name || "").localeCompare(String(b.name || "")));
   state.entries = normalizeArray(data.entries).map((entry) => ({
     ...entry,
@@ -190,6 +198,7 @@ export async function loadPrivateData() {
 }
 
 export async function savePrivateData() {
+  if (DEMO_MODE) return;
   const response = await fetch("/api/registration-data", {
     method: "PUT",
     headers: { "content-type": "application/json" },
