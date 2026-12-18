@@ -1763,6 +1763,11 @@ export function wireEvents() {
       renderPeopleList();
       return;
     }
+    if (pageButton.dataset.pageKind === "notify") {
+      state.notifyPage = targetPage ?? state.notifyPage + direction;
+      renderNotifyWorkspace();
+      return;
+    }
     state.entriesPage = targetPage ?? state.entriesPage + direction;
     renderEntriesList();
   });
@@ -1826,6 +1831,7 @@ export function wireEvents() {
     state.notifySelectedRaceKeys = new Set();
     state.notifySelectedPersonIds = new Set();
     state.notifySelectedKey = "";
+    els.notifyMore.open = false;
     els.notifyScope.value = "active";
     els.notifySearch.value = "";
     els.notifyProgress.value = "all";

@@ -5,6 +5,8 @@ import {
   clampNumber,
   escapeHtml,
   PEOPLE_PAGE_SIZE,
+  NOTIFY_PAGE_SIZE,
+  PAGE_SIZE_OPTIONS,
   ENTRY_GROUP_PAGE_SIZE,
   normalizeDistanceValue,
   normalizeArray,
@@ -95,13 +97,13 @@ export function renderPagination(target, kind, pagination) {
       ? `<span class="page-ellipsis">…</span>`
       : `<button type="button" class="page-number${n === pagination.page ? " is-current" : ""}" data-page-kind="${escapeHtml(kind)}" data-page-set="${n}"${n === pagination.page ? ' aria-current="page"' : ""}>${n}</button>`))
     .join("");
-  const pageSizeControl = kind === "people"
-    ? `<label class="pagination-page-size">每頁顯示<select data-people-page-size aria-label="每頁顯示筆數"><option value="10"${state.peoplePageSize === 10 ? " selected" : ""}>10 筆</option><option value="20"${state.peoplePageSize === 20 ? " selected" : ""}>20 筆</option><option value="30"${state.peoplePageSize === 30 ? " selected" : ""}>30 筆</option><option value="40"${state.peoplePageSize === 40 ? " selected" : ""}>40 筆</option><option value="50"${state.peoplePageSize === 50 ? " selected" : ""}>50 筆</option><option value="all"${state.peoplePageSize === "all" ? " selected" : ""}>全部</option></select></label>`
-    : kind === "entries"
-      ? `<label class="pagination-page-size">每頁顯示<select data-entries-page-size aria-label="每頁顯示賽事筆數"><option value="5"${state.entriesPageSize === 5 ? " selected" : ""}>5 筆</option><option value="10"${state.entriesPageSize === 10 ? " selected" : ""}>10 筆</option><option value="15"${state.entriesPageSize === 15 ? " selected" : ""}>15 筆</option><option value="20"${state.entriesPageSize === 20 ? " selected" : ""}>20 筆</option><option value="all"${state.entriesPageSize === "all" ? " selected" : ""}>全部</option></select></label>`
-      : "";
+  const unit = kind === "notify" ? "人" : "筆";
+  const pageSize = { people: state.peoplePageSize, entries: state.entriesPageSize, notify: state.notifyPageSize }[kind];
+  const pageSizeControl = `<label class="pagination-page-size">每頁顯示<select data-${kind}-page-size aria-label="每頁顯示數量">${PAGE_SIZE_OPTIONS[kind].map((size) => (
+    `<option value="${size}"${size === pageSize ? " selected" : ""}>${size === "all" ? "全部" : `${size} ${unit}`}</option>`
+  )).join("")}</select></label>`;
   target.innerHTML = `
-    <span class="pagination-status">顯示 ${escapeHtml(pagination.start)}–${escapeHtml(pagination.end)}，共 ${escapeHtml(pagination.total)} 筆</span>
+    <span class="pagination-status">顯示 ${escapeHtml(pagination.start)}–${escapeHtml(pagination.end)}，共 ${escapeHtml(pagination.total)} ${unit}</span>
     <span class="pagination-controls">${pageSizeControl}
       <button type="button" class="page-button page-button-icon" data-page-kind="${escapeHtml(kind)}" data-page-set="1" aria-label="第一頁" ${pagination.page <= 1 ? "disabled" : ""}>«</button>
       <button type="button" class="page-button page-button-icon" data-page-kind="${escapeHtml(kind)}" data-page-direction="-1" aria-label="上一頁" ${pagination.page <= 1 ? "disabled" : ""}>‹</button>
@@ -339,6 +341,8 @@ function notifyRowStatus(group) {
   return group.pendingCount ? `待處理 ${group.pendingCount} 筆` : "已完成";
 }
 
+let notifyFilterSignature = "";
+
 export function renderNotifyWorkspace() {
   const showEmpty = (message) => {
     els.notifyResults.innerHTML = "";
@@ -346,6 +350,7 @@ export function renderNotifyWorkspace() {
     els.notifyEmpty.hidden = false;
     els.notifyEmpty.textContent = message;
     els.notifyDetail.hidden = true;
+    els.notifyPagination.innerHTML = "";
     els.notifyCopyBatch.disabled = true;
     els.notifyOpenPreview.disabled = true;
     return [];
@@ -364,14 +369,29 @@ export function renderNotifyWorkspace() {
   els.notifyCopyBatch.disabled = false;
   els.notifyOpenPreview.disabled = false;
 
-  const selected = groups.find((group) => group.key === state.notifySelectedKey) || groups[0];
+  // 換條件就回第一頁；「複製全部」與「全部開分頁」仍涵蓋所有頁。
+  const signature = JSON.stringify([state.notifyScope, state.notifyProgress, state.notifyQuery, [...state.notifySelectedRaceKeys], [...state.notifySelectedPersonIds]]);
+  if (signature !== notifyFilterSignature) state.notifyPage = 1;
+  notifyFilterSignature = signature;
+  const pageSize = state.notifyPageSize === "all" ? groups.length : state.notifyPageSize;
+  const pagination = paginateItems(groups, state.notifyPage, pageSize);
+  state.notifyPage = pagination.page;
+  const selected = pagination.items.find((group) => group.key === state.notifySelectedKey) || pagination.items[0];
   state.notifySelectedKey = selected.key;
-  els.notifyResults.innerHTML = groups.map((group) => `<li class="workbench-person notify-person${group === selected ? " is-selected" : ""}">
+  els.notifyResults.innerHTML = pagination.items.map((group) => `<li class="workbench-person notify-person${group === selected ? " is-selected" : ""}">
     <button type="button" class="workbench-open" data-notify-open="${escapeHtml(group.key)}" aria-pressed="${group === selected}">
       <span><strong>${escapeHtml(group.name)}</strong><small>${escapeHtml(`${group.entries.length} 場 · ${notifyRangeLabel(group)}`)}</small></span>
       <span class="${group.pendingCount ? "is-open" : ""}">${escapeHtml(notifyRowStatus(group))}</span>
     </button>
   </li>`).join("");
+  renderPagination(els.notifyPagination, "notify", pagination);
+  els.notifyPagination.querySelector("[data-notify-page-size]").addEventListener("change", (event) => {
+    state.notifyPageSize = event.target.value === "all" ? "all" : Number(event.target.value) || NOTIFY_PAGE_SIZE;
+    state.notifyPage = 1;
+    savePageSizePreferences();
+    renderNotifyWorkspace();
+    els.notifyPagination.querySelector("[data-notify-page-size]").focus();
+  });
   els.notifyDetail.hidden = false;
   els.notifyDetail.innerHTML = `
     <div class="workbench-list-head">

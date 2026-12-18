@@ -242,6 +242,8 @@ td.entry-table-actions { white-space: nowrap; text-align: right; }
   .notify-fields > :is(label:nth-of-type(3), .notify-more) { grid-column: 1 / -1; }
   .notify-more-panel { right: auto; left: 0; width: 100%; }
   .notify-layout { grid-template-columns: minmax(0, 1fr); }
+  .registration-page .pagination-controls { flex-wrap: wrap; }
+  .registration-page .pagination-page-size { flex: 1 0 100%; }
   .registration-page .registration-drawer .form-actions { display: flex; flex-direction: row; gap: 8px; }
   .registration-page .registration-drawer .form-actions .primary-action { flex: 1; width: auto; }
   .registration-page .registration-drawer .form-actions .ghost-action { flex: none; width: auto; }

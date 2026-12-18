@@ -7,6 +7,8 @@ import {
   NOTIFY_PRESETS_STORAGE_KEY,
   PAGE_SIZE_PREFS_STORAGE_KEY,
   PEOPLE_PAGE_SIZE,
+  NOTIFY_PAGE_SIZE,
+  PAGE_SIZE_OPTIONS,
   ENTRY_GROUP_PAGE_SIZE,
   normalizeArray,
   normalizeDistanceValue,
@@ -40,6 +42,7 @@ export function savePageSizePreferences() {
     localStorage.setItem(PAGE_SIZE_PREFS_STORAGE_KEY, JSON.stringify({
       people: state.peoplePageSize,
       entries: state.entriesPageSize,
+      notify: state.notifyPageSize,
     }));
   } catch {
     // Pagination still works if browser storage is unavailable.
@@ -49,8 +52,9 @@ export function savePageSizePreferences() {
 export function restorePageSizePreferences() {
   try {
     const parsed = JSON.parse(localStorage.getItem(PAGE_SIZE_PREFS_STORAGE_KEY) || "{}");
-    state.peoplePageSize = [10, 20, 30, 40, 50, "all"].includes(parsed.people) ? parsed.people : PEOPLE_PAGE_SIZE;
-    state.entriesPageSize = [5, 10, 15, 20, "all"].includes(parsed.entries) ? parsed.entries : ENTRY_GROUP_PAGE_SIZE;
+    state.peoplePageSize = PAGE_SIZE_OPTIONS.people.includes(parsed.people) ? parsed.people : PEOPLE_PAGE_SIZE;
+    state.entriesPageSize = PAGE_SIZE_OPTIONS.entries.includes(parsed.entries) ? parsed.entries : ENTRY_GROUP_PAGE_SIZE;
+    state.notifyPageSize = PAGE_SIZE_OPTIONS.notify.includes(parsed.notify) ? parsed.notify : NOTIFY_PAGE_SIZE;
   } catch {
     // Ignore unavailable or malformed browser preferences.
   }

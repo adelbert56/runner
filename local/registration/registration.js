@@ -18,6 +18,14 @@ export const VIEW_WORKSPACE_HASHES = { overview: "#pending-queue", people: "#tea
 
 export const PEOPLE_PAGE_SIZE = 10;
 
+export const NOTIFY_PAGE_SIZE = 10;
+
+export const PAGE_SIZE_OPTIONS = {
+  people: [10, 20, 30, 40, 50, "all"],
+  entries: [5, 10, 15, 20, "all"],
+  notify: [5, 10, 30, 50, "all"],
+};
+
 export const ENTRY_GROUP_PAGE_SIZE = 5;
 
 export const state = {
@@ -53,6 +61,8 @@ export const state = {
   notifySelectedRaceKeys: new Set(),
   notifySelectedPersonIds: new Set(),
   notifySelectedKey: "",
+  notifyPage: 1,
+  notifyPageSize: NOTIFY_PAGE_SIZE,
   notifyPresets: [],
   batchImport: null,
   loadState: "idle",
@@ -117,6 +127,7 @@ export const els = {
   notifyPresetSave: document.querySelector("#notify-preset-save"),
   notifyPresetDelete: document.querySelector("#notify-preset-delete"),
   notifyStatusMessage: document.querySelector("#notify-status-message"),
+  notifyPagination: document.querySelector("#notify-pagination"),
   notifySummary: document.querySelector("#notify-summary"),
   notifyEmpty: document.querySelector("#notify-empty"),
   notifyDetail: document.querySelector("#notify-detail"),

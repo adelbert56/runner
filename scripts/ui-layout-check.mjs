@@ -2041,7 +2041,7 @@ async function assertRegistrationWorkbench(page, viewportName) {
   await assertNoHorizontalOverflow(page, context);
   await assertTextFitsControls(page, context);
   const small = await page.locator("#registration-workbench").evaluate((root) => [...root.querySelectorAll("button, select, .workbench-check")]
-    .filter((element) => element.getClientRects().length && element.getBoundingClientRect().height < 44).map((element) => element.textContent.trim()));
+    .filter((element) => element.getClientRects().length && element.offsetHeight < 44).map((element) => element.textContent.trim()));
   assert.deepEqual(small, [], `${context}: touch targets`);
   await page.screenshot({ path: resolve(screenshotDir, `${viewportName}-registration-workbench.png`) });
 
@@ -2190,9 +2190,27 @@ async function assertRegistrationWorkbench(page, viewportName) {
   assert.equal(await page.locator("#notify-more-count").textContent(), "（已選 1）", `${context}: active filters are counted`);
   assert.equal(await page.locator("[data-notify-open]").count(), 1);
   await page.locator("#notify-reset").click();
+  assert.equal(await page.locator("#notify-more").evaluate((element) => element.open), false, `${context}: reset closes the menu`);
   await page.locator("#notify-scope").selectOption("history");
   assert.equal(await page.locator("#notify-detail").isVisible(), false, `${context}: empty scope hides the message`);
   assert.equal(await page.locator("#notify-copy-batch").isDisabled(), true, `${context}: nothing to copy`);
+  await page.locator("#notify-scope").selectOption("active");
+  const size = page.locator("[data-notify-page-size]");
+  assert.deepEqual(await size.locator("option").evaluateAll((options) => options.map((option) => option.value)), ["5", "10", "30", "50", "all"], `${context}: page size options`);
+  await size.selectOption("5");
+  assert.equal(await page.locator("[data-notify-open]").count(), 5, `${context}: five people per page`);
+  await assertNoHorizontalOverflow(page, `${context}/notify-pages`);
+  await page.locator('#notify-pagination [data-page-set="2"]').first().click();
+  assert.equal(await page.locator("[data-notify-open]").count(), 1, `${context}: the rest is on page two`);
+  assert.equal(await page.locator("[data-notify-open]").getAttribute("aria-pressed"), "true", `${context}: the message follows the page`);
+  await page.locator("#notify-copy-batch").click();
+  await page.waitForFunction(() => window.copiedNotice.split("您好，以下是您的報名狀態").length === 7);
+  await page.locator("#notify-progress").selectOption("pending");
+  assert.equal(await page.locator("[data-notify-open]").count(), 5, `${context}: a new filter starts at page one`);
+  await page.reload({ waitUntil: "networkidle" });
+  assert.equal(await size.inputValue(), "5", `${context}: page size is remembered`);
+  await size.selectOption("all");
+  assert.equal(await page.locator("[data-notify-open]").count(), 6, `${context}: all people`);
   await page.locator("#workspace-tab-overview").click();
   await page.locator("[data-workbench-notify]").click();
   assert.equal(await page.locator("[data-notify-open]").count(), 1, `${context}: a pending task opens its own notice`);
@@ -2344,8 +2362,8 @@ async function assertTodayTraining(page, viewportName) {
     layout: element.offsetHeight, box: element.getBoundingClientRect().toJSON(), minHeight: getComputedStyle(element).minHeight,
     animations: document.getAnimations().length, scrollY: window.scrollY,
   }));
-  const measured = await button.boundingBox();
-  assert.ok(measured.height >= 44, `${context}: touch target ${JSON.stringify({ measured, ...target })}`);
+  // 進場動畫途中外框會量到 43.99997，所以用不受 transform 影響的版面高度。
+  assert.ok(target.layout >= 44, `${context}: touch target ${JSON.stringify(target)}`);
   await button.click();
   const opened = await page.evaluate(() => ({
     week: currentWeek,
