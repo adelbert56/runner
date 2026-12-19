@@ -2227,16 +2227,16 @@
     "scraped_at": "2026-12-17T10:54:05.093225+00:00",
     "weather_forecast": {
       "forecast_for": "2026-12-19",
-      "updated_at": "2026-12-17T23:44:18.352Z",
+      "updated_at": "2026-12-19T00:01:29.208Z",
       "source": "Open-Meteo",
       "scope": "county",
       "location_label": "彰化縣",
-      "summary": "彰化縣縣市預報，降雨，17-25°C，降雨機率 84%，最大風速 23 km/h",
+      "summary": "彰化縣縣市預報，降雨，17-25°C，降雨機率 90%，最大風速 18 km/h",
       "weather_code": 81,
-      "temperature_min_c": 16.6,
-      "temperature_max_c": 24.5,
-      "precipitation_probability_max": 84,
-      "wind_speed_max_kmh": 23.1
+      "temperature_min_c": 17.4,
+      "temperature_max_c": 24.7,
+      "precipitation_probability_max": 90,
+      "wind_speed_max_kmh": 17.9
     }
   },
   {
@@ -2278,16 +2278,16 @@
     "start_times": "全馬組（42.195K） 起跑 06:30、半程馬拉松（21K） 起跑 06:30、10K組 起跑 06:40、健康5K 起跑 06:50",
     "weather_forecast": {
       "forecast_for": "2026-12-19",
-      "updated_at": "2026-12-17T23:44:18.386Z",
+      "updated_at": "2026-12-19T00:01:29.253Z",
       "source": "Open-Meteo",
       "scope": "county",
       "location_label": "臺中市",
-      "summary": "臺中市縣市預報，降雨，17-25°C，降雨機率 98%，最大風速 27 km/h",
-      "weather_code": 82,
-      "temperature_min_c": 16.6,
-      "temperature_max_c": 24.5,
-      "precipitation_probability_max": 98,
-      "wind_speed_max_kmh": 27.2
+      "summary": "臺中市縣市預報，降雨，18-25°C，降雨機率 100%，最大風速 16 km/h",
+      "weather_code": 81,
+      "temperature_min_c": 18.1,
+      "temperature_max_c": 25.4,
+      "precipitation_probability_max": 100,
+      "wind_speed_max_kmh": 15.7
     }
   },
   {
@@ -2327,16 +2327,16 @@
     "scraped_at": "2026-12-17T10:54:05.093239+00:00",
     "weather_forecast": {
       "forecast_for": "2026-12-19",
-      "updated_at": "2026-12-17T23:44:18.419Z",
+      "updated_at": "2026-12-19T00:01:29.298Z",
       "source": "Open-Meteo",
       "scope": "county",
       "location_label": "苗栗縣",
-      "summary": "苗栗縣縣市預報，雷雨，16-22°C，降雨機率 100%，最大風速 32 km/h",
-      "weather_code": 95,
-      "temperature_min_c": 15.9,
-      "temperature_max_c": 22.4,
+      "summary": "苗栗縣縣市預報，降雨，17-24°C，降雨機率 100%，最大風速 27 km/h",
+      "weather_code": 81,
+      "temperature_min_c": 17.2,
+      "temperature_max_c": 23.5,
       "precipitation_probability_max": 100,
-      "wind_speed_max_kmh": 31.5
+      "wind_speed_max_kmh": 27.1
     }
   },
   {
@@ -2377,7 +2377,20 @@
     "source": "跑者廣場全國賽會",
     "source_url": "https://running.biji.co/index.php?q=competition",
     "first_seen_at": "2026-08-18",
-    "scraped_at": "2026-12-17T10:54:05.093257+00:00"
+    "scraped_at": "2026-12-17T10:54:05.093257+00:00",
+    "weather_forecast": {
+      "forecast_for": "2026-12-26",
+      "updated_at": "2026-12-19T00:01:29.342Z",
+      "source": "Open-Meteo",
+      "scope": "county",
+      "location_label": "臺中市",
+      "summary": "臺中市縣市預報，毛毛雨，12-18°C，降雨機率 5%，最大風速 24 km/h",
+      "weather_code": 51,
+      "temperature_min_c": 12.4,
+      "temperature_max_c": 18.1,
+      "precipitation_probability_max": 5,
+      "wind_speed_max_kmh": 23.5
+    }
   },
   {
     "race_id": "0929827f-0b09-441f-bb20-f42815b1bcb4",
