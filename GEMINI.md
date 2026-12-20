@@ -77,13 +77,8 @@ Pass 2: Did I leave adjacent required work for later? Is output concise and oper
 ## Companion Documents
 
 Read these when relevant:
-- `TASK_ROUTING.md` — task sizing and execution mode
-- `VERIFY.md` — verification matrix
-- `PROMPT_MACROS.md` — high-signal task openers + Context Header template
-- `REFLECTION_AND_GATES.md` — close-out standard
-- `AGENT_EVOLUTION_LOOP.md` — continuous improvement loop
-- `RUNBOOK_agent_loop.md` — when agent loops on same error
-- `RUNBOOK_context_explosion.md` — when context/tokens explode
-- `RUNBOOK_delegation_mismatch.md` — when subagent output mismatches
-- `SKILLS_INTEGRATION.md` — workflow stage → tool/skill mapping
-- `METRICS_BASELINE.md` — quantitative improvement tracking
+- `_ai/TASK_ROUTING.md` — task sizing and execution mode
+- `_ai/VERIFY.md` — verification matrix
+- `_ai/PROMPT_MACROS.md` — high-signal task openers + Context Header template
+- `_ai/REFLECTION_AND_GATES.md` — close-out standard
+- `_ai/AGENT_EVOLUTION_LOOP.md` — continuous improvement loop
