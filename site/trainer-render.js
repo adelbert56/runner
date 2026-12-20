@@ -3023,7 +3023,7 @@ function renderWeekSection(plan, context = buildContext(), nextTodayCourse = nul
   const isDeload = effectiveWeekIsDeload(week, coachPhase);
   const deloadBadge = isDeload ? '<span class="week-flag-badge is-deload">減量週</span>' : '';
   const taperBadge = week.isTaper ? '<span class="week-flag-badge is-taper">賽前減量</span>' : '';
-  const routineBadge = week.routine ? `<span class="week-flag-badge is-routine">例行維持 ${Number(week.routineCycleWeek) || routineCycleWeek(week.weekNum)}/4</span>` : '';
+  const routineBadge = week.routine ? `<span class="week-flag-badge is-routine">例行維持 ${reviewEscape(String(safeRoutineCycleWeek(week)))}/4</span>` : '';
   const phaseRuleText = getPhaseRuleText(week, appData.profile, plan.length);
   const isHistoricalWeek = isHistoricalCourseWeek(week);
   const isCurrentWeek = currentWeek === todayWeekNum() && !isHistoricalWeek;
@@ -3515,7 +3515,7 @@ function getPhaseRuleText(week, profile, totalWeeks) {
     maintain: '已進入維持期，以穩定出席和不過度疲勞為優先。'
   };
   if (week.routine) {
-    const cycleWeek = Number(week.routineCycleWeek) || routineCycleWeek(week.weekNum);
+    const cycleWeek = safeRoutineCycleWeek(week);
     const focus = cycleWeek === 4 ? '本週自動減量到約 78%，硬課拿掉，讓身體吸收前三週。' : cycleWeek === 1 ? '以輕鬆跑與長跑做有氧打底，不排品質課。' : '輕鬆跑為主，保留一堂輕量節奏跑維持速度感。';
     return `免賽日例行維持（滾動 4 週循環 · 第 ${cycleWeek}/4 週）：${focus} 週報有排定的週次以週報為準。`;
   }

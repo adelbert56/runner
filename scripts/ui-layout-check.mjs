@@ -2480,6 +2480,87 @@ async function assertRoutinePlan(page, viewportName) {
   if (problems.length) throw new Error(`${viewportName}/routine-plan: ${problems.join("; ")}`);
   console.log(`OK ${viewportName}/routine 4-week plan, coach priority, legacy profile and mode switching`);
 }
+// 紅隊第 1 輪回歸：保護降載只降不升、全休／低量復跑不破上限、切模式保留視窗外鎖定課程、週次跳脫。
+async function assertRoutineSafetyRegressions(page, viewportName) {
+  await page.addInitScript(() => { window.__RUNNER_UI_FIXTURE__ = true; });
+  await page.goto(`${baseUrl}trainer.html`, { waitUntil: "domcontentloaded" });
+  await page.waitForSelector("#trainer-hero-shell");
+  const result = await page.evaluate(() => {
+    const today = todayStr();
+    const monday = (offsetWeeks) => { const d = mondayOfWeek(`${today}T00:00:00`); d.setDate(d.getDate() + offsetWeeks * 7); return localDateStr(d); };
+    const base = { goal: "half", planMode: "routine", targetDate: "", targetTime: "", dayState: [2, 1, 0, 1, 0, 1, 0], weeklyKm: 30, routineWeeklyKm: 30, maxLongRunMins: 90, easyPace: "7:00", easyPaceSec: 420, racePaceSec: 357, tempoPaceSec: 368, intervalPaceSec: 348, injuries: ["none"], planVersion: PLAN_SCHEMA_VERSION, generatedAt: `${monday(-6)}T08:00:00` };
+    coachReviewData = { analyticsRuns: [] };
+    appData = { ...createEmptyData(), profile: { ...base } };
+    appData.plan = buildPlan(appData.profile);
+    const futureIndex = appData.plan.findIndex((week) => week.days[0].dateStr === monday(2));
+
+    // P1-1：週評估已把未來週降到 19.5 km，重新開啟不可被調回。
+    const protectedWeek = appData.plan[futureIndex];
+    protectedWeek.targetKm = 19.5;
+    protectedWeek.isDeload = true;
+    protectedWeek.planningNote = "週評估：疲勞偏高，先降載";
+    protectedWeek.checkinAdjustment = { factor: 0.7, source: "checkin" };
+    appData.plan[futureIndex - 1].targetKm = 27.9;
+    const p11Changed = extendRoutinePlanHorizon(appData);
+    const p11Week = appData.plan[futureIndex];
+    const p11 = { changed: p11Changed, km: p11Week.targetKm, deload: p11Week.isDeload, note: p11Week.planningNote, marker: p11Week.checkinAdjustment?.source, nextKm: appData.plan[futureIndex + 1]?.targetKm };
+
+    // P1-2：前一週全休 0 km，下一週不可直接排回 27.9 km；2 km 復跑週後不可超過 2.2 km。
+    appData.profile = { ...base };
+    appData.plan = buildPlan(appData.profile);
+    appData.plan[futureIndex - 1].targetKm = 0;
+    appData.plan[futureIndex].targetKm = 27.9;
+    extendRoutinePlanHorizon(appData);
+    const afterRestKm = appData.plan[futureIndex].targetKm;
+    appData.plan = buildPlan(appData.profile);
+    appData.plan[futureIndex - 1].targetKm = 2;
+    appData.plan[futureIndex].targetKm = 27.9;
+    extendRoutinePlanHorizon(appData);
+    const afterLowKm = appData.plan[futureIndex].targetKm;
+    const afterLowNextKm = appData.plan[futureIndex + 1]?.targetKm;
+
+    // P1-3：賽事課表在例行視窗之外有教練鎖定與賽事整合課程，切成例行模式不可丟失。
+    const raceProfile = { ...base, planMode: "race", targetDate: addDaysToDateStr(today, 90), targetTime: "2:05:00", generatedAt: `${monday(0)}T08:00:00` };
+    appData = { ...createEmptyData(), profile: raceProfile, plan: buildPlan(raceProfile) };
+    const lockedCoachDate = addDaysToDateStr(monday(8), 2);
+    const lockedRaceDate = addDaysToDateStr(monday(10), 6);
+    appData.plan.flatMap((week) => week.days).forEach((day) => {
+      if (day.dateStr === lockedCoachDate) Object.assign(day, { type: "easy", km: 6, task: "教練鎖定課", coachPlan: { source: "manual-coach-review", locked: true } });
+      if (day.dateStr === lockedRaceDate) Object.assign(day, { type: "race", km: 10, task: "已報名賽事", raceReplacement: "race", raceReplacementBase: { type: "long", km: 12 } });
+    });
+    renderSetupView();
+    setPlanMode("routine");
+    generateAndShowPlan();
+    [...document.querySelectorAll("button")].find((btn) => btn.textContent.includes("套用並重排未來課表"))?.click();
+    const daysAfterSwitch = appData.plan.flatMap((week) => week.days || []);
+    const coachKept = daysAfterSwitch.find((day) => day.dateStr === lockedCoachDate);
+    const raceKept = daysAfterSwitch.find((day) => day.dateStr === lockedRaceDate);
+    const contiguous = daysAfterSwitch.every((day, index, days) => index === 0 || addDaysToDateStr(days[index - 1].dateStr, 1) === day.dateStr);
+    const p13 = { mode: appData.profile.planMode, coach: coachKept?.coachPlan?.source, coachTask: coachKept?.task, race: raceKept?.raceReplacement, raceBase: raceKept?.raceReplacementBase?.type, contiguous, finite: appData.plan.every((week) => Number.isFinite(Number(week.targetKm))) };
+
+    // P1-4：localStorage 被竄改的 routineCycleWeek 不可進 innerHTML。
+    window.__routineXss = 0;
+    appData = { ...createEmptyData(), profile: { ...base } };
+    appData.plan = buildPlan(appData.profile);
+    appData.plan.forEach((week) => { week.routineCycleWeek = '<img src=x onerror="window.__routineXss=1">'; });
+    renderPlanView();
+    const hero = document.getElementById("trainer-hero-shell");
+    const badges = [...document.querySelectorAll(".week-flag-badge.is-routine")].map((node) => node.textContent);
+    const p14 = { heroImg: hero.querySelectorAll("img").length, heroText: hero.innerText, badgeImg: document.querySelectorAll(".week-flag-badge.is-routine img").length, badges };
+    return { p11, afterRestKm, afterLowKm, afterLowNextKm, p13, p14 };
+  });
+  await page.waitForTimeout(50);
+  const xss = await page.evaluate(() => window.__routineXss);
+  const problems = [];
+  const expect = (ok, label) => { if (!ok) problems.push(`${label} ${JSON.stringify(result)}`); };
+  expect((result.p11.nextKm === undefined || result.p11.nextKm <= 19.5 * 1.1 + 1e-9) && result.p11.km === 19.5 && result.p11.deload && result.p11.note.includes("週評估") && result.p11.marker === "checkin", "P1-1 a protected deload week is never raised back");
+  expect(result.afterRestKm <= 15 && result.afterRestKm > 0, "P1-2 a week after a full rest week restarts conservatively");
+  expect(result.afterLowKm <= 2.2 && result.afterLowKm > 0 && (result.afterLowNextKm === undefined || result.afterLowNextKm <= result.afterLowKm * 1.1 + 1e-9), "P1-2 a 2 km comeback week never jumps past +10%");
+  expect(result.p13.mode === "routine" && result.p13.coach === "manual-coach-review" && result.p13.coachTask === "教練鎖定課" && result.p13.race === "race" && result.p13.raceBase === "long" && result.p13.contiguous && result.p13.finite, "P1-3 locked courses outside the new routine window are kept");
+  expect(xss === 0 && result.p14.heroImg === 0 && result.p14.badgeImg === 0 && /第 [1-4]\/4 週/.test(result.p14.heroText) && result.p14.badges.every((text) => /例行維持 [1-4]\/4/.test(text)), "P1-4 a tampered cycle week is validated and escaped");
+  if (problems.length) throw new Error(`${viewportName}/routine-safety: ${problems.join("; ")}`);
+  console.log(`OK ${viewportName}/routine safety regressions (protected deload, rest restart, locked courses, escaped cycle week)`);
+}
 // 今日摘要：休息日要能跨週開到下一堂；人在別週時，今天仍是真正的今天。
 async function assertTodayTraining(page, viewportName) {
   await page.addInitScript(() => { window.__RUNNER_UI_FIXTURE__ = true; });
@@ -2565,6 +2646,8 @@ try {
     await assertTodayTraining(page, viewport.name);
 
     await assertRoutinePlan(page, viewport.name);
+
+    await assertRoutineSafetyRegressions(page, viewport.name);
 
     await assertRegistrationHero(page, viewport.name);
 

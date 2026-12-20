@@ -952,9 +952,11 @@ vm.runInContext([
   extractConst(trainerPlanJs, "ROUTINE_MAX_WEEKLY_GROWTH"),
   extractFunction(trainerPlanJs, "isRoutinePlanMode"),
   extractFunction(trainerPlanJs, "routineCycleWeek"),
+  extractFunction(trainerPlanJs, "safeRoutineCycleWeek"),
+  extractFunction(trainerPlanJs, "routinePreviousWeekKm"),
   extractFunction(trainerPlanJs, "routineWeekTargetKm"),
   extractFunction(trainerPlanJs, "routineWeekCount"),
-  "this.exports = { applyPlanModeToProfile, routineReferencePaceSec, raceFieldsForForm, trainingProfileValidationErrors, isRoutinePlanMode, routineCycleWeek, routineWeekTargetKm, routineWeekCount };",
+  "this.exports = { applyPlanModeToProfile, routineReferencePaceSec, raceFieldsForForm, trainingProfileValidationErrors, isRoutinePlanMode, routineCycleWeek, safeRoutineCycleWeek, routinePreviousWeekKm, routineWeekTargetKm, routineWeekCount };",
 ].join("\n\n"), routineSandbox);
 const routine = routineSandbox.exports;
 const routineBase = { goal: "half", dayState: [2, 1, 0, 1, 0, 1, 0], weeklyKm: 30, easyPace: "7:00", injuries: ["none"] };
@@ -969,7 +971,7 @@ assertEqual(routine.trainingProfileValidationErrors({ ...routineBase, targetDate
 assertEqual([1, 2, 3, 4, 5, 8, 9, 13].map(routine.routineCycleWeek).join(","), "1,2,3,4,1,4,1,1", "routine cycle week rolls 1-4 forever");
 assertEqual([0, -3, NaN, undefined, "x"].map(routine.routineCycleWeek).join(","), "1,1,1,1,1", "invalid week numbers fall back to cycle week 1");
 const steadyProfile = { ...routineBase, weeklyKm: 40, routineWeeklyKm: 40 };
-let previous = 0;
+let previous = null;
 const kms = [];
 for (let week = 1; week <= 16; week++) {
   const km = routine.routineWeekTargetKm(steadyProfile, routine.routineCycleWeek(week), previous);
@@ -980,10 +982,10 @@ assertEqual(kms.every((km) => Number.isFinite(km) && km > 0), true, "routine wee
 assertEqual(kms.every((km, i) => i === 0 || routine.routineCycleWeek(i + 1) === 4 || km <= kms[i - 1] * 1.1 + 0.05), true, "routine build weeks never grow more than 10%");
 const deloads = kms.filter((_, i) => routine.routineCycleWeek(i + 1) === 4).map((km, i) => km / kms[(i + 1) * 4 - 2]);
 assertEqual(deloads.every((ratio) => ratio >= 0.75 && ratio <= 0.8), true, "routine week 4 drops to 75-80% of week 3");
-assertEqual(routine.routineWeekTargetKm({ ...routineBase, weeklyKm: 0, routineWeeklyKm: 0 }, 3, 0), 8, "a new runner without mileage uses the safe 8 km floor");
-assertEqual(routine.routineWeekTargetKm({ ...routineBase, weeklyKm: 20, routineWeeklyKm: 40 }, 3, 0), 20, "first routine week never jumps above current mileage");
+assertEqual(routine.routineWeekTargetKm({ ...routineBase, weeklyKm: 0, routineWeeklyKm: 0 }, 3, null), 8, "a new runner without mileage uses the safe 8 km floor");
+assertEqual(routine.routineWeekTargetKm({ ...routineBase, weeklyKm: 20, routineWeeklyKm: 40 }, 3, undefined), 20, "first routine week never jumps above current mileage");
 assertEqual(routine.routineWeekTargetKm({ ...routineBase, routineWeeklyKm: 40 }, 2, 12), 13.2, "routine week after a low coach week is capped at +10%");
-assertEqual(routine.routineWeekTargetKm({ ...routineBase, weeklyKm: "abc", routineWeeklyKm: null }, 2, NaN), 7.4, "garbage mileage input still yields a finite floor-based target");
+assertEqual(routine.routineWeekTargetKm({ ...routineBase, weeklyKm: "abc", routineWeeklyKm: null }, 2, NaN), 4, "garbage previous mileage restarts conservatively with a finite target");
 assertEqual(routine.routineWeekCount("2026-12-21T08:00:00", "2026-12-21"), 4, "a new routine plan covers this week plus three weeks");
 assertEqual(routine.routineWeekCount("2026-12-01T08:00:00", "2027-01-05"), 9, "routine week count rolls across the year boundary");
 assertEqual(routine.routineWeekCount("not-a-date", "2026-12-21"), 4, "invalid generatedAt falls back to one 4-week cycle");
@@ -1024,7 +1026,46 @@ const explicitRace = builder.refreshReviewFromGarmin({ ...expiredReview, planMod
 assertEqual(explicitRace.nextWeek.targetKm, "依正式課表安排", "explicit planMode race never switches to routine output");
 const goalRace = builder.refreshReviewFromGarmin({ ...expiredReview, goal: { date: "2027-04-01" } }, [], "2026-12-29", autopilotFixture);
 assertEqual(goalRace.nextWeek.routine === undefined, true, "a future goal date in the review counts as an upcoming race");
-assertEqual(builder.reviewUsesRoutinePlan({ planMode: "routine", raceDirectives: [{ date: "2027-03-14" }] }, "2026-12-29"), true, "explicit routine mode wins over race directives");
+assertEqual(builder.reviewUsesRoutinePlan({ planMode: "routine", raceDirectives: [{ date: "2027-03-14" }] }, "2026-12-29"), false, "P2-1 an upcoming race is never overridden by a stale routine planMode");
+assertEqual(builder.reviewUsesRoutinePlan({ planMode: "routine" }, "2026-12-29"), true, "explicit routine mode applies when no race is upcoming");
+assertEqual(["", "not-a-date", undefined, "2026-13-45"].map((asOf) => builder.reviewUsesRoutinePlan({}, asOf)).join(","), "false,false,false,false", "P2-1 an invalid asOf date never produces routine output");
+const staleRoutine = builder.refreshReviewFromGarmin({ ...expiredReview, planMode: "routine" }, [], "2026-12-29", autopilotFixture, "", { raceDirectives: [{ date: "2027-03-14", scheduled: true }] });
+assertEqual(`${staleRoutine.planMode === undefined}|${staleRoutine.nextWeek.targetKm}|${staleRoutine.nextWeek.routine === undefined}`, "true|依正式課表安排|true", "P2-1 a stale routine planMode is dropped while a future race exists");
+const invalidUpdatedAt = builder.refreshReviewFromGarmin(expiredReview, [], "garbage", autopilotFixture, "", {});
+assertEqual(/^\d{4}-\d{2}-\d{2}$/.test(invalidUpdatedAt.updatedAt) && /^\d{4}-\d{2}-\d{2}$/.test(invalidUpdatedAt.nextWeek.weekStart), true, "P2-1 an invalid updatedAt falls back to a valid date instead of Invalid Date");
+
+// P1-2：全休 0 km 週與低量復跑都以安全上限優先。
+const p12Profile = { ...routineBase, weeklyKm: 30, routineWeeklyKm: 30 };
+assertEqual(routine.routineWeekTargetKm(p12Profile, 3, 0) <= 15, true, "P1-2 a week after a full rest week restarts at no more than half the target");
+assertEqual(routine.routineWeekTargetKm(p12Profile, 1, null) <= 30 && routine.routineWeekTargetKm(p12Profile, 1, null) > 15, true, "P1-2 a true first week still starts from current mileage");
+assertEqual(routine.routineWeekTargetKm(p12Profile, 2, 2), 2.2, "P1-2 a 2 km comeback week grows at most 10% (2 -> 2.2, not 4)");
+assertEqual(routine.routineWeekTargetKm(p12Profile, 3, 2.1) <= 2.31, true, "P1-2 low comeback growth is rounded down, never above +10%");
+assertEqual(routine.routineWeekTargetKm(p12Profile, 4, 2), 1.6, "P1-2 a deload after a low week stays at 80% of it");
+let chainKm = 0;
+let chainOk = true;
+for (let week = 2; week <= 12; week++) {
+  const next = routine.routineWeekTargetKm(p12Profile, routine.routineCycleWeek(week), chainKm);
+  if (chainKm > 0 && next > chainKm * 1.1 + 1e-9) chainOk = false;
+  if (!Number.isFinite(next) || next <= 0) chainOk = false;
+  chainKm = next;
+}
+assertEqual(chainOk, true, "P1-2 a full-rest restart chain never exceeds +10% and never yields NaN");
+assertEqual(`${routine.routinePreviousWeekKm(null)}|${routine.routinePreviousWeekKm({ targetKm: 0 })}|${routine.routinePreviousWeekKm({ days: [{ type: "easy", km: 3 }, { type: "rest", km: 9 }] })}`, "null|0|3", "P1-2 previous-week km distinguishes no week, a full rest week and day-summed weeks");
+
+// P1-4：週次只接受整數 1–4，其餘回退到週次推算值。
+assertEqual(['<img src=x onerror=alert(1)>', 0, 5, 2.5, -1, null].map((value) => routine.safeRoutineCycleWeek({ routineCycleWeek: value, weekNum: 6 })).join(","), "2,2,2,2,2,2", "P1-4 invalid stored cycle weeks fall back to the computed 1-4 value");
+assertEqual(routine.safeRoutineCycleWeek({ routineCycleWeek: 3, weekNum: 6 }), 3, "P1-4 a valid stored cycle week is kept");
+
+// P3：負數或非數字的目標週跑量明確拒絕，不靜默歸零。
+const negativeRoutine = routine.applyPlanModeToProfile({ ...routineBase }, { planMode: "routine", routineWeeklyKm: "-5" });
+assertEqual(negativeRoutine.routineWeeklyKm, -5, "P3 a negative routine weekly km is kept for validation instead of zeroed");
+assertEqual(routine.trainingProfileValidationErrors(negativeRoutine).some((error) => error.includes("不可為負數")), true, "P3 a negative routine weekly km is rejected with an explicit message");
+const textRoutine = routine.applyPlanModeToProfile({ ...routineBase }, { planMode: "routine", routineWeeklyKm: "abc" });
+assertEqual(routine.trainingProfileValidationErrors(textRoutine).length, 1, "P3 a non-numeric routine weekly km is rejected");
+const blankRoutine = routine.applyPlanModeToProfile({ ...routineBase }, { planMode: "routine", routineWeeklyKm: "" });
+assertEqual(`${blankRoutine.routineWeeklyKm}|${routine.trainingProfileValidationErrors(blankRoutine).length}`, "0|0", "P3 a blank routine weekly km means use current mileage");
+const negativeHiddenInRace = routine.applyPlanModeToProfile({ ...routineBase, targetDate: "2027-03-14", targetTime: "2:05:00" }, { planMode: "race", routineWeeklyKm: "-5" });
+assertEqual(`${negativeHiddenInRace.routineWeeklyKm}|${routine.trainingProfileValidationErrors(negativeHiddenInRace).length}`, "0|0", "P3 the hidden routine field never blocks race mode");
 assertEqual(builder.hasUpcomingRace({ raceDirectives: [{ date: "bad" }, null] }, "2026-12-29"), false, "malformed race directives are ignored");
 
 checks.forEach((check) => {

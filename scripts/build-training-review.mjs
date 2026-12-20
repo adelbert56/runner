@@ -438,12 +438,14 @@ function hasUpcomingRace(context, asOf) {
   return dates.some((date) => date >= asOf);
 }
 
-// 免賽日例行維持：明確設定 planMode=routine，或沒有標示 race 且已無未來賽事。
-// planMode=race 一律維持舊行為。
+// 免賽日例行維持：只有在沒有任何未過期賽事時才成立。還有未來賽事（教練賽事指令
+// 或目標賽日）時，即使舊資料殘留 planMode=routine 也不能把賽事行為壓掉；
+// planMode=race 一律維持舊行為。asOf 不是有效日期時保守視為非例行。
 function reviewUsesRoutinePlan(context, asOf) {
-  if (context?.planMode === "routine") return true;
+  if (typeof asOf !== "string" || !ISO_DATE.test(asOf) || Number.isNaN(new Date(`${asOf}T00:00:00Z`).getTime())) return false;
   if (context?.planMode === "race") return false;
-  return !hasUpcomingRace(context, asOf);
+  if (hasUpcomingRace(context, asOf)) return false;
+  return true;
 }
 
 function refreshReviewFromGarmin(review, analyticsRuns, updatedAt, autopilot, missingStepsNote = '', context) {
@@ -470,7 +472,7 @@ function refreshReviewFromGarmin(review, analyticsRuns, updatedAt, autopilot, mi
   };
   const routineContinuation = !hasCurrentManualMenu && reviewUsesRoutinePlan(routineContext, asOf);
   const nextRange = shortRange(nextStart, isoDateOffset(nextStart, 6));
-  return {
+  const refreshed = {
     ...review,
     ...(routineContinuation ? { planMode: "routine" } : {}),
     updatedAt: asOf,
@@ -500,6 +502,9 @@ function refreshReviewFromGarmin(review, analyticsRuns, updatedAt, autopilot, mi
       ...(routineContinuation ? { routine: { mode: "rolling-4-week", since: nextStart } } : {}),
     },
   };
+  // 還有未過期賽事時，舊輸出殘留的 planMode=routine 不可沿用。
+  if (refreshed.planMode === "routine" && hasUpcomingRace(routineContext, asOf)) delete refreshed.planMode;
+  return refreshed;
 }
 
 async function resolvePassphrase() {

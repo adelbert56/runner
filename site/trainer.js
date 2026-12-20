@@ -1538,7 +1538,7 @@ function renderHeroPanel() {
     const phase = coachPhaseForWeek(week)?.phase || week.phaseLabel;
     const daysToRace = daysUntilTargetDate(profile.targetDate);
     const countdown = isRoutinePlanMode(profile)
-      ? `免賽日例行維持（滾動 4 週循環 · 第 ${week.routineCycleWeek || routineCycleWeek(week.weekNum)}/4 週）`
+      ? `免賽日例行維持（滾動 4 週循環 · 第 ${reviewEscape(String(safeRoutineCycleWeek(week)))}/4 週）`
       : daysToRace === null ? '' : daysToRace > 0 ? `距離比賽 ${daysToRace} 天` : daysToRace === 0 ? '今天比賽' : '已完賽';
     shell.innerHTML = `
       <p class="trainer-hero-kicker">第 ${currentWeek} / ${appData.plan.length} 週${phase ? ` · ${reviewEscape(phase)}` : ''}</p>
@@ -2277,8 +2277,11 @@ function isValidClockInput(value, allowedLengths = [2, 3]) {
 function applyPlanModeToProfile(profile, options) {
   if (!profile) return profile;
   const planMode = options?.planMode;
-  const routineKm = Number.parseFloat(options?.routineWeeklyKm);
-  profile.routineWeeklyKm = Number.isFinite(routineKm) && routineKm > 0 ? routineKm : 0;
+  // 留白＝沿用目前週跑量（0）；其餘輸入原樣保留給驗證判斷，負數或非數字不靜默歸零。
+  const rawRoutineKm = String(options?.routineWeeklyKm ?? '').trim();
+  const routineKm = Number(rawRoutineKm);
+  profile.routineWeeklyKm = rawRoutineKm === '' ? 0 : Number.isFinite(routineKm) ? routineKm : NaN;
+  if (planMode !== 'routine' && !(profile.routineWeeklyKm >= 0)) profile.routineWeeklyKm = 0;
   const raceDraft = {
     targetDate: profile.targetDate || '',
     targetTime: profile.targetTime || '',
@@ -2327,7 +2330,7 @@ function trainingProfileValidationErrors(profile) {
   if (!goalDistance) errors.push('請選擇訓練模式。');
   if (!routine && Number.isNaN(targetDate.getTime())) errors.push('目標比賽日期格式不正確。');
   if (!routine && !isValidClockInput(profile.targetTime, [2, 3])) errors.push('目標完賽時間請使用 H:MM 或 H:MM:SS，例如 2:10 或 2:10:00。');
-  if (routine && profile.routineWeeklyKm && (!Number.isFinite(Number(profile.routineWeeklyKm)) || Number(profile.routineWeeklyKm) < 0 || Number(profile.routineWeeklyKm) > 200)) errors.push('目標週跑量需介於 0 至 200 km。');
+  if (routine && profile.routineWeeklyKm !== undefined && profile.routineWeeklyKm !== null && profile.routineWeeklyKm !== '' && (!Number.isFinite(Number(profile.routineWeeklyKm)) || Number(profile.routineWeeklyKm) < 0 || Number(profile.routineWeeklyKm) > 200)) errors.push('目標週跑量需介於 0 至 200 km，不可為負數；留白表示沿用目前每週跑量。');
   if (!isValidClockInput(profile.easyPace, [2])) errors.push('輕鬆跑配速請使用 M:SS，例如 7:30。');
   if (!Number.isFinite(weeklyKm) || weeklyKm < 0 || weeklyKm > 200) errors.push('目前每週跑量需介於 0 至 200 km。');
   if (trainDays < 1 || longDays !== 1) errors.push('請至少選擇一個訓練日，且指定一個長跑日。');
