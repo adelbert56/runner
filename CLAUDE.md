@@ -14,14 +14,14 @@
 ## 架構速覽
 
 ```
-runner/賽事/賽事資料庫.json   ← Python scrapers 產出（scrapers/ 目錄）
+runner/賽事/賽事資料庫.json   ← Python scrapers 產出（scripts/scrapers/ 目錄）
         ↓
 scripts/sync-race-data.mjs    → site/data/races.json
 scripts/build-announcements.mjs → site/data/announcements.json
 scripts/build-message-cloud.mjs → site/data/message-cloud.json  (留言板 + 文字雲)
 scripts/build-automation-health.mjs → site/data/automation-health.json
-scripts/build-operational-dashboard.mjs → site/data/operational-dashboard.json
-scripts/update-race-weather.mjs → site/data/weather.json
+scripts/build-operational-dashboard.mjs → runner/系統配置/營運儀表板.json
+scripts/update-race-weather.mjs → runner/賽事/賽事資料庫.json + site/data/races.json
 scripts/refresh-runner-quips.mjs → site/data/runner-quips.json
         ↓
 site/index.html + site/app.js + site/styles.css  ← 靜態前端
@@ -110,7 +110,7 @@ site/index.html 不存在 → build-operational-dashboard.mjs 用 "" fallback
 - [x] 練跑計畫資料整合：D1 發布檔 laps 瘦身、D2 心率區間單一真相（`hrZones` 優先教練明訂區間）、D3 `runner/訓練/教練目標.json`（機器可讀 zones+periodization，build 覆蓋週報值）皆已做並驗證；D4 Garmin 4 檔合併經評估**否決**（是跨行程 handshake 非碎片化，合併會競態）。細節見 plan 檔。心率區間／週期日後改 `教練目標.json`。
 - [x] Issue #35「Refresh race data failure」root cause 已修，Issue 已於 2026-05-30 關閉
 - [ ] `workflow-run-monitor.yml` 已涵蓋主要 workflow 失敗通報，但未做更細的分類或升級策略
-- [x] Python scrapers (`scrapers/`) 已確認在 `data-refresh.yml`（Run race scrapers / Enrich official platform details 步驟）跑
+- [x] Python scrapers (`scripts/scrapers/`) 已確認在 `data-refresh.yml`（Run race scrapers / Enrich official platform details 步驟）跑
 
 ---
 
