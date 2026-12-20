@@ -1537,7 +1537,9 @@ function renderHeroPanel() {
   if (profile && week) {
     const phase = coachPhaseForWeek(week)?.phase || week.phaseLabel;
     const daysToRace = daysUntilTargetDate(profile.targetDate);
-    const countdown = daysToRace === null ? '' : daysToRace > 0 ? `距離比賽 ${daysToRace} 天` : daysToRace === 0 ? '今天比賽' : '已完賽';
+    const countdown = isRoutinePlanMode(profile)
+      ? `免賽日例行維持（滾動 4 週循環 · 第 ${week.routineCycleWeek || routineCycleWeek(week.weekNum)}/4 週）`
+      : daysToRace === null ? '' : daysToRace > 0 ? `距離比賽 ${daysToRace} 天` : daysToRace === 0 ? '今天比賽' : '已完賽';
     shell.innerHTML = `
       <p class="trainer-hero-kicker">第 ${currentWeek} / ${appData.plan.length} 週${phase ? ` · ${reviewEscape(phase)}` : ''}</p>
       <h1 class="trainer-hero-title" id="trainer-hero-title">練跑計畫</h1>
@@ -1959,6 +1961,16 @@ function renderSetupView() {
     ${hasExistingPlan ? `<div style="background:#f3efe5;border-radius:10px;padding:12px 14px;font-size:14px;color:var(--c-text-muted);margin-bottom:20px">你目前已經有一份訓練計畫。改完設定後按「更新訓練手冊」，若只是想回去看原計畫，可直接按「返回目前計畫」。</div>` : ''}
     ${nextCycleNote}
 
+    <!-- 0. Plan Mode -->
+    <div class="form-group">
+      <div class="form-label">課表模式</div>
+      <div class="pill-group" id="plan-mode-picker" role="radiogroup" aria-label="選擇課表模式">
+        <button type="button" class="pill" role="radio" data-plan-mode="race" onclick="setPlanMode('race')">🏁 有目標賽事</button>
+        <button type="button" class="pill" role="radio" data-plan-mode="routine" onclick="setPlanMode('routine')">🔁 免賽日例行維持</button>
+      </div>
+      <div class="field-help" id="plan-mode-help"></div>
+    </div>
+
     <!-- 1. Goal -->
     <div class="form-group">
       <div class="form-label">訓練模式</div>
@@ -1977,6 +1989,7 @@ function renderSetupView() {
     </div>
 
     <!-- 2. Target Date -->
+    <div id="race-mode-fields">
     <div class="form-group">
       <label class="form-label" for="f-date">目標比賽日期</label>
       <input class="form-input" type="date" id="f-date">
@@ -1987,6 +2000,14 @@ function renderSetupView() {
     <div class="form-group">
       <label class="form-label" for="f-target-time">目標完賽時間 (H:MM:SS)</label>
       <input class="form-input" type="text" id="f-target-time" placeholder="例：2:05:00">
+    </div>
+    </div>
+
+    <!-- 2b. Routine Target -->
+    <div class="form-group" id="routine-mode-fields" hidden>
+      <label class="form-label" for="f-routine-km">目標週跑量 (km，選填)</label>
+      <input class="form-input" type="number" id="f-routine-km" min="0" max="200" placeholder="留白沿用目前每週跑量">
+      <div class="field-help">每週訓練天數照下方訓練日設定。第 1–3 週約為目標週量的 85%／93%／100%，第 4 週自動減量到約 78%，之後循環；每週增量不超過 10%。週報已排定的週次一律以週報為準。</div>
     </div>
 
     <!-- 4. Training Days -->
@@ -2108,6 +2129,7 @@ function renderSetupView() {
   initDayPicker();
   initInjuryPills();
   initLiveCalc();
+  syncPlanModeFields();
   document.getElementById('btn-generate').addEventListener('click', generateAndShowPlan);
   document.getElementById('btn-generate').textContent = hasExistingPlan ? '🔄 更新訓練手冊' : '🚀 生成訓練手冊';
 
@@ -2120,6 +2142,7 @@ function renderSetupView() {
 // ============================================================
 let formState = {
   goal: null,
+  planMode: 'race',
   raceDistanceKm: 10,
   dayState: [0, 0, 0, 0, 0, 0, 0],
   injuries: ['none']
@@ -2249,8 +2272,50 @@ function isValidClockInput(value, allowedLengths = [2, 3]) {
   return true;
 }
 
+// 課表模式：沒有 planMode 的舊設定一律視為「有目標賽事」。切到免賽日例行維持時，
+// 賽日與目標時間搬進 raceDraft 保存（不刪除），切回有賽事模式時原樣帶回表單。
+function applyPlanModeToProfile(profile, options) {
+  if (!profile) return profile;
+  const planMode = options?.planMode;
+  const routineKm = Number.parseFloat(options?.routineWeeklyKm);
+  profile.routineWeeklyKm = Number.isFinite(routineKm) && routineKm > 0 ? routineKm : 0;
+  const raceDraft = {
+    targetDate: profile.targetDate || '',
+    targetTime: profile.targetTime || '',
+    raceDistanceKm: profile.raceDistanceKm || null
+  };
+  if (planMode === 'routine') {
+    profile.planMode = 'routine';
+    profile.goal = profile.goal || 'half';
+    if (raceDraft.targetDate || raceDraft.targetTime) profile.raceDraft = raceDraft;
+    profile.targetDate = '';
+    profile.targetTime = '';
+  } else {
+    profile.planMode = 'race';
+    if (raceDraft.targetDate || raceDraft.targetTime) profile.raceDraft = raceDraft;
+  }
+  return profile;
+}
+
+// 例行模式沒有目標完賽時間；節奏配速改由輕鬆跑配速推得（約快 15%），
+// 之後仍會被最近比賽成績或檢測紀錄校正。
+function routineReferencePaceSec(easyPaceSec) {
+  const easy = Number(easyPaceSec) || 0;
+  return easy > 0 ? Math.round(easy * 0.85) : 0;
+}
+
+// 表單要顯示的賽日／目標時間：例行模式時從 raceDraft 還原。
+function raceFieldsForForm(profile) {
+  const draft = profile?.raceDraft && typeof profile.raceDraft === 'object' ? profile.raceDraft : {};
+  return {
+    targetDate: profile?.targetDate || draft.targetDate || '',
+    targetTime: profile?.targetTime || draft.targetTime || ''
+  };
+}
+
 function trainingProfileValidationErrors(profile) {
   const errors = [];
+  const routine = profile?.planMode === 'routine';
   const trainDays = (profile.dayState || []).filter((state) => state >= 1).length;
   const longDays = (profile.dayState || []).filter((state) => state === 2).length;
   const targetDate = new Date(`${profile.targetDate || ''}T00:00:00`);
@@ -2260,13 +2325,14 @@ function trainingProfileValidationErrors(profile) {
   const racePaceSec = goalDistance ? targetTimeToSec(profile.targetTime, goalDistance) / goalDistance : 0;
 
   if (!goalDistance) errors.push('請選擇訓練模式。');
-  if (Number.isNaN(targetDate.getTime())) errors.push('目標比賽日期格式不正確。');
-  if (!isValidClockInput(profile.targetTime, [2, 3])) errors.push('目標完賽時間請使用 H:MM 或 H:MM:SS，例如 2:10 或 2:10:00。');
+  if (!routine && Number.isNaN(targetDate.getTime())) errors.push('目標比賽日期格式不正確。');
+  if (!routine && !isValidClockInput(profile.targetTime, [2, 3])) errors.push('目標完賽時間請使用 H:MM 或 H:MM:SS，例如 2:10 或 2:10:00。');
+  if (routine && profile.routineWeeklyKm && (!Number.isFinite(Number(profile.routineWeeklyKm)) || Number(profile.routineWeeklyKm) < 0 || Number(profile.routineWeeklyKm) > 200)) errors.push('目標週跑量需介於 0 至 200 km。');
   if (!isValidClockInput(profile.easyPace, [2])) errors.push('輕鬆跑配速請使用 M:SS，例如 7:30。');
   if (!Number.isFinite(weeklyKm) || weeklyKm < 0 || weeklyKm > 200) errors.push('目前每週跑量需介於 0 至 200 km。');
   if (trainDays < 1 || longDays !== 1) errors.push('請至少選擇一個訓練日，且指定一個長跑日。');
   if (!Number.isFinite(easyPaceSec) || easyPaceSec < 120 || easyPaceSec > 1800) errors.push('輕鬆跑配速需介於 2:00 至 30:00／km。');
-  if (!Number.isFinite(racePaceSec) || racePaceSec < 90 || racePaceSec > 3600) errors.push('目標時間換算出的配速不合理，請再次確認目標距離與時間。');
+  if (!routine && (!Number.isFinite(racePaceSec) || racePaceSec < 90 || racePaceSec > 3600)) errors.push('目標時間換算出的配速不合理，請再次確認目標距離與時間。');
   if (profile.maxHr && (profile.maxHr < 140 || profile.maxHr > 220)) errors.push('最大心率請填 140 到 220 bpm，或留白讓我用保守預設。');
   return errors;
 }
@@ -2552,6 +2618,34 @@ function setGoalRaceDistance(km) {
   updateLiveCalc();
 }
 
+const PLAN_MODE_HELP = {
+  race: '依目標賽日倒數切週期，賽前自動減量。',
+  routine: '目前為免賽日例行維持模式（滾動 4 週循環）：不需要賽日與目標時間，課表會每週自動往後滾動，不會因菜單過期變成空白。'
+};
+
+// 切換模式只顯示／隱藏欄位，不清空任何輸入；切回有賽事模式時原本的賽日與時間仍在。
+function setPlanMode(mode) {
+  formState.planMode = mode === 'routine' ? 'routine' : 'race';
+  syncPlanModeFields();
+  updateLiveCalc();
+  updateGenButton();
+}
+
+function syncPlanModeFields() {
+  const routine = formState.planMode === 'routine';
+  document.querySelectorAll('#plan-mode-picker .pill').forEach((btn) => {
+    const selected = btn.dataset.planMode === formState.planMode;
+    btn.classList.toggle('selected', selected);
+    btn.setAttribute('aria-checked', selected ? 'true' : 'false');
+  });
+  const raceFields = document.getElementById('race-mode-fields');
+  if (raceFields) raceFields.hidden = routine;
+  const routineFields = document.getElementById('routine-mode-fields');
+  if (routineFields) routineFields.hidden = !routine;
+  const help = document.getElementById('plan-mode-help');
+  if (help) help.textContent = PLAN_MODE_HELP[formState.planMode] || '';
+}
+
 function syncDayButtons() {
   document.querySelectorAll('.day-btn').forEach(btn => {
     const dow = parseInt(btn.dataset.dow, 10);
@@ -2638,7 +2732,10 @@ function updateLiveCalc() {
   const warnEl = document.getElementById('date-warn');
   if (!weeksEl || !warnEl) return;
 
-  if (!dateVal) {
+  if (formState.planMode === 'routine') {
+    setCalcCell('calc-weeks', '滾動 4 週', 'good');
+    warnEl.style.display = 'none';
+  } else if (!dateVal) {
     setCalcCell('calc-weeks', '—');
     warnEl.style.display = 'none';
   } else {
@@ -2663,9 +2760,16 @@ function updateLiveCalc() {
   }
 
   const dist = goal ? goalDistanceKm({ goal, raceDistanceKm: formState.raceDistanceKm }) : 10;
-  const timeSec = targetTimeToSec(timeVal, dist);
+  const routineMode = formState.planMode === 'routine';
+  const timeSec = routineMode ? 0 : targetTimeToSec(timeVal, dist);
   let racePaceSec = 0;
-  if (timeSec > 0 && dist > 0) {
+  if (routineMode && routineReferencePaceSec(timeToSec(easyVal)) > 0) {
+    racePaceSec = routineReferencePaceSec(timeToSec(easyVal));
+    const qualityPaces = deriveQualityPaces(racePaceSec);
+    setCalcCell('calc-race-pace', '例行模式不設目標', '');
+    setCalcCell('calc-tempo', `${secToPace(qualityPaces.tempoPaceSec)}/km`, 'good');
+    setCalcCell('calc-interval', '例行模式不排', '');
+  } else if (timeSec > 0 && dist > 0) {
     racePaceSec = timeSec / dist;
     // 兩段式輸入被判讀為 H:MM 時，直接在配速格回饋系統的理解，使用者才不會誤會
     const reinterpreted = timeSec !== timeToSec(timeVal);
@@ -2718,7 +2822,7 @@ function updateLiveCalc() {
 }
 
 function initLiveCalc() {
-  ['f-date', 'f-target-time', 'f-easy-pace', 'f-weekly-km', 'f-height', 'f-weight', 'f-max-hr'].forEach(id => {
+  ['f-date', 'f-target-time', 'f-easy-pace', 'f-weekly-km', 'f-routine-km', 'f-height', 'f-weight', 'f-max-hr'].forEach(id => {
     document.getElementById(id)?.addEventListener('input', () => {
       updateLiveCalc();
       updateGenButton();
@@ -2736,14 +2840,16 @@ function updateGenButton() {
   const hasTrain = formState.dayState.some(s => s >= 1);
   const btn = document.getElementById('btn-generate');
   if (btn) {
-    btn.disabled = !(formState.goal && dateVal && kmVal !== '' && easyVal && timeVal && hasTrain && hasLong);
+    const raceReady = formState.planMode === 'routine' || (formState.goal && dateVal && timeVal);
+    btn.disabled = !(raceReady && kmVal !== '' && easyVal && hasTrain && hasLong);
   }
 }
 
 function prefillSetupForm(profile) {
   formState = {
     goal: profile.goal || null,
-    raceDistanceKm: profile.raceDistanceKm || 10,
+    planMode: profile.planMode === 'routine' ? 'routine' : 'race',
+    raceDistanceKm: profile.raceDistanceKm || profile.raceDraft?.raceDistanceKm || 10,
     dayState: Array.isArray(profile.dayState) && profile.dayState.length === 7 ? [...profile.dayState] : [0, 0, 0, 0, 0, 0, 0],
     injuries: Array.isArray(profile.injuries) && profile.injuries.length ? [...profile.injuries] : ['none']
   };
@@ -2757,8 +2863,12 @@ function prefillSetupForm(profile) {
       picker.querySelectorAll('.pill').forEach((btn) => btn.classList.toggle('selected', Number(btn.dataset.raceDistance) === formState.raceDistanceKm));
     }
   }
-  if (profile.targetDate) document.getElementById('f-date').value = profile.targetDate;
-  if (profile.targetTime) document.getElementById('f-target-time').value = profile.targetTime;
+  const raceFields = raceFieldsForForm(profile);
+  if (raceFields.targetDate) document.getElementById('f-date').value = raceFields.targetDate;
+  if (raceFields.targetTime) document.getElementById('f-target-time').value = raceFields.targetTime;
+  const routineKmInput = document.getElementById('f-routine-km');
+  if (routineKmInput && Number(profile.routineWeeklyKm) > 0) routineKmInput.value = profile.routineWeeklyKm;
+  syncPlanModeFields();
   if (profile.maxLongRunMins) document.getElementById('f-long-max').value = String(profile.maxLongRunMins);
   if (profile.weeklyKm !== undefined) document.getElementById('f-weekly-km').value = profile.weeklyKm;
   if (profile.easyPace) document.getElementById('f-easy-pace').value = profile.easyPace;
@@ -2956,6 +3066,8 @@ function init() {
     appData.profile.planVersion = PLAN_SCHEMA_VERSION;
     saveData(appData);
   }
+  // 免賽日例行維持：每次開啟都把課表滾動到「本週＋未來 3 週」。
+  if (extendRoutinePlanHorizon(appData)) saveData(appData);
   const ui = loadUiState();
   if (appData.profile && appData.plan && appData.plan.length > 0) {
     // renderPlanView() 已經用今天的日期算出真正的 currentWeek；不要在開機時
@@ -3104,6 +3216,9 @@ loadRegistrationRaceCheckpoints();
     syncRegisteredSundayRaces();
     const wasShowingCurrentWeek = currentWeek === todayWeekNum();
     const formalCoachWeekMaterialized = materializeCoachReviewWeek();
+    // 週報週寫入後，下一個例行週依週報實際跑量重新夾 10% 增量。
+    const routineHorizonUpdated = extendRoutinePlanHorizon(appData);
+    if (routineHorizonUpdated) saveData(appData);
     const historicalCoachPlansRestored = restoreHistoricalCoachPlansFromReview();
     syncGarminRunsToPlan(data);
     const coachScheduleAligned = alignCoachScheduleDays();
@@ -3116,7 +3231,7 @@ loadRegistrationRaceCheckpoints();
     // 還原必須排在校準之後：先還原再校準的話，已提前排定的教練週會被同一輪
     // 的自動校準覆蓋，跑者隔天看到的又是非教練版課表。
     const restoredEarlyCoachSchedule = restorePendingEarlyCoachSchedule();
-    if ((formalCoachWeekMaterialized || historicalCoachPlansRestored || coachScheduleAligned || coachCourseNamesAligned || coachDeloadStructureAligned || recoveryTargetsAligned || longRunTargetsAligned || adaptation.dailyAdvisory || restoredEarlyCoachSchedule) && document.getElementById('plan-tab-week')) jumpToPhaseWeek(wasShowingCurrentWeek ? todayWeekNum() : currentWeek);
+    if ((formalCoachWeekMaterialized || routineHorizonUpdated || historicalCoachPlansRestored || coachScheduleAligned || coachCourseNamesAligned || coachDeloadStructureAligned || recoveryTargetsAligned || longRunTargetsAligned || adaptation.dailyAdvisory || restoredEarlyCoachSchedule) && document.getElementById('plan-tab-week')) jumpToPhaseWeek(wasShowingCurrentWeek ? todayWeekNum() : currentWeek);
     refreshCoachReviewPanels();
   }
 

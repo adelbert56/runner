@@ -958,6 +958,11 @@ function buildWeekDays(profile, trainDows, longDow, otherDows, targetKm, isDeloa
     otherTypes = otherTypes.map(session => session.type === 'interval'
       ? { ...session, type: 'tempo', focus: 'steady', label: '節奏跑（傷況保護版）' }
       : session);
+  } else if (readiness.routine) {
+    // 免賽日例行維持只保留輕量節奏刺激，不排間歇。
+    otherTypes = otherTypes.map(session => session.type === 'interval'
+      ? { ...session, type: 'tempo', focus: 'steady', label: '輕量節奏跑' }
+      : session);
   }
 
   let otherIdx = 0;
@@ -996,7 +1001,149 @@ function buildWeekDays(profile, trainDows, longDow, otherDows, targetKm, isDeloa
   return applyCourseSpacingGuard(days, profile, isDeload, isTaper, hasInjury, today, weekNum, phaseName);
 }
 
+// ============================================================
+// 免賽日例行維持：滾動 4 週循環
+// ============================================================
+// 沒有目標賽事時，課表不再以賽日倒數切 phase，而是以「生成日所在週」為錨點
+// 無限滾動：每 4 週一循環，第 1–3 週有氧維持（85%／93%／100% 目標週量），
+// 第 4 週減量（約 78%）。週次與日期沿用 buildWeekDays 的同一套錨點，所以
+// 週報（教練）菜單照樣用 weekStart 覆蓋同日期的那一週。
+const PLAN_MODE_RACE = 'race';
+const PLAN_MODE_ROUTINE = 'routine';
+const ROUTINE_CYCLE_WEEKS = 4;
+// 今天所在週之後再預排 3 週，讓「本週＋未來 3 週」永遠有課。
+const ROUTINE_LOOKAHEAD_WEEKS = 3;
+const ROUTINE_MAX_WEEKS = 520;
+const ROUTINE_CYCLE_FACTORS = Object.freeze({ 1: 0.85, 2: 0.93, 3: 1, 4: 0.78 });
+const ROUTINE_MAX_WEEKLY_GROWTH = 1.1;
+
+function isRoutinePlanMode(profile) {
+  return profile?.planMode === PLAN_MODE_ROUTINE;
+}
+
+function routineCycleWeek(weekNum) {
+  const n = Math.floor(Number(weekNum));
+  if (!Number.isFinite(n) || n < 1) return 1;
+  return ((n - 1) % ROUTINE_CYCLE_WEEKS) + 1;
+}
+
+// 每週目標跑量：目標週量 × 循環係數，非減量週不超過前一週 ×1.1，
+// 減量週同時不超過前一週 ×0.8。沒有前一週時以目前週跑量起步，不在第一週加量。
+function routineWeekTargetKm(profile, cycleWeek, previousTargetKm = 0, startKm = 0) {
+  const rule = typeof goalRules === 'function' ? goalRules(profile) : (GOAL_RULES[profile?.goal] || GOAL_RULES.half);
+  const currentKm = Math.max(0, Number(profile?.weeklyKm) || 0);
+  const desiredKm = Number(profile?.routineWeeklyKm) > 0 ? Number(profile.routineWeeklyKm) : currentKm;
+  const floorKm = profile?.goal === 'rehab' ? 4 : 8;
+  const targetKm = Math.min(Math.max(desiredKm, floorKm), Number(rule?.maxWeeklyKm) || 200);
+  const factor = ROUTINE_CYCLE_FACTORS[routineCycleWeek(cycleWeek)] || 1;
+  const previous = Number(previousTargetKm);
+  let km = targetKm * factor;
+  if (Number.isFinite(previous) && previous > 0) {
+    km = factor < 0.8
+      ? Math.min(km, previous * 0.8)
+      : Math.min(km, previous * ROUTINE_MAX_WEEKLY_GROWTH);
+  } else {
+    const startCap = Math.max(currentKm, floorKm);
+    km = Math.min(km, Number(startKm) > 0 ? Math.min(startCap, Number(startKm)) : startCap);
+  }
+  if (!Number.isFinite(km) || km <= 0) km = floorKm;
+  return Math.round(Math.max(km, profile?.goal === 'rehab' ? 3 : 4) * 10) / 10;
+}
+
+function routineWeekCount(generatedAt, today = todayStr()) {
+  const start = mondayOfWeek(generatedAt || Date.now());
+  const now = mondayOfWeek(`${today}T00:00:00`);
+  if (Number.isNaN(start.getTime()) || Number.isNaN(now.getTime())) return ROUTINE_CYCLE_WEEKS;
+  const elapsed = Math.max(0, Math.round((now - start) / (7 * 86400000)));
+  return Math.min(elapsed + 1 + ROUTINE_LOOKAHEAD_WEEKS, ROUTINE_MAX_WEEKS);
+}
+
+function routineTrainingDays(profile) {
+  const dayState = Array.isArray(profile?.dayState) && profile.dayState.length === 7 ? profile.dayState : [0, 0, 0, 0, 0, 0, 0];
+  const longDow = dayState.indexOf(2);
+  const trainDows = dayState.map((s, i) => (s >= 1 ? i : -1)).filter(i => i >= 0).sort((a, b) => a - b);
+  return { longDow, trainDows, otherDows: trainDows.filter(d => d !== longDow) };
+}
+
+function buildRoutineWeek(profile, weekNum, previousTargetKm, readiness = {}) {
+  const cycleWeek = routineCycleWeek(weekNum);
+  const isDeload = cycleWeek === ROUTINE_CYCLE_WEEKS;
+  const targetKm = routineWeekTargetKm(profile, cycleWeek, previousTargetKm, readiness.startKm);
+  const { longDow, trainDows, otherDows } = routineTrainingDays(profile);
+  const hasInjury = !(profile.injuries || ['none']).includes('none');
+  const startDate = new Date(profile.generatedAt || Date.now());
+  // 第 1 週以有氧打底（不排品質課），第 2–3 週保留一堂輕量節奏。
+  const phaseName = cycleWeek === 1 ? 'base' : 'maintain';
+  return {
+    weekNum,
+    phase: phaseName,
+    phaseLabel: isDeload ? '例行減量週' : cycleWeek === 1 ? '例行有氧打底' : '例行維持',
+    isDeload,
+    isTaper: false,
+    targetKm,
+    routine: true,
+    routineCycleWeek: cycleWeek,
+    planningNote: weekNum === 1 && readiness.reason ? readiness.reason : '',
+    days: buildWeekDays(profile, trainDows, longDow, otherDows, targetKm, isDeload, false, hasInjury, weekNum, startDate, phaseName, { ...readiness, routine: true })
+  };
+}
+
+function buildRoutinePlan(profile, today = todayStr()) {
+  const totalWeeks = routineWeekCount(profile.generatedAt, today);
+  const readiness = coachPlanningReadiness(profile);
+  const plan = [];
+  let previousTargetKm = 0;
+  for (let weekNum = 1; weekNum <= totalWeeks; weekNum++) {
+    const week = buildRoutineWeek(profile, weekNum, previousTargetKm, weekNum === 1 ? readiness : { ...readiness, reason: '' });
+    plan.push(week);
+    previousTargetKm = week.targetKm;
+  }
+  return plan;
+}
+
+function routineWeekIsUntouched(week, today) {
+  const days = week?.days || [];
+  if (!days.length || days.some((day) => !day?.dateStr || day.dateStr <= today)) return false;
+  if (days.some((day) => day.coachPlan || day.status === 'done' || day.status === 'missed' || day.isMakeup || day.raceReplacement || day.raceReplacementBase || day.safetyOverride)) return false;
+  if (typeof canMutatePlanWeek === 'function') {
+    try { if (!canMutatePlanWeek(week, 'align')) return false; } catch { return false; }
+  }
+  return true;
+}
+
+// 例行模式的滾動：補齊到「今天所在週＋3 週」，並把尚未開始、未被週報或賽事
+// 鎖定的例行週，依前一週實際目標重新夾 10% 增量（例如週報排了低量復跑週，
+// 下一個例行週不能從原本的維持量直接跳回去）。只動未來且未鎖定的週。
+function extendRoutinePlanHorizon(data, today = todayStr()) {
+  if (!data || !isRoutinePlanMode(data.profile) || !Array.isArray(data.plan) || !data.profile.generatedAt) return false;
+  const profile = data.profile;
+  const plan = data.plan;
+  const wanted = routineWeekCount(profile.generatedAt, today);
+  const readiness = { ...coachPlanningReadiness(profile), reason: '' };
+  let changed = false;
+  for (let index = 1; index < plan.length; index++) {
+    const week = plan[index];
+    if (!week?.routine || !routineWeekIsUntouched(week, today)) continue;
+    const previousKm = Number(plan[index - 1]?.targetKm) || 0;
+    const cappedKm = routineWeekTargetKm(profile, week.routineCycleWeek || week.weekNum, previousKm, readiness.startKm);
+    if (Math.abs(cappedKm - (Number(week.targetKm) || 0)) < 0.5) continue;
+    plan[index] = buildRoutineWeek(profile, week.weekNum, previousKm, readiness);
+    changed = true;
+  }
+  while (plan.length < wanted) {
+    const weekNum = plan.length + 1;
+    const lastDate = plan.at(-1)?.days?.at(-1)?.dateStr || '';
+    const week = buildRoutineWeek(profile, weekNum, Number(plan.at(-1)?.targetKm) || 0, readiness);
+    // 舊資料的週次與日期若對不上，寧可不補也不要產生重疊或跳週的課表。
+    if (lastDate && addDaysToDateStr(lastDate, 1) !== week.days[0]?.dateStr) break;
+    plan.push(week);
+    changed = true;
+  }
+  return changed;
+}
+
 function buildPlan(profile) {
+  if (isRoutinePlanMode(profile)) return buildRoutinePlan(profile);
   const totalWeeks = calcWeeks(profile.targetDate, profile.generatedAt);
   const phases = buildPhases(profile.goal, totalWeeks);
   const rule = goalRules(profile);
@@ -1492,7 +1639,7 @@ function autoRecalibratePlan() {
     week.targetKm = newTarget;
     // 保留賽事整合、完成狀態與恢復保護；哪些天不能被校準覆蓋一律由 gate 決定。
     const preserved = week.days.filter((day) => !canMutatePlanDay(day, 'calibration', today));
-    const newDays = buildWeekDays(profile, trainDows, longDow, otherDows, newTarget, week.isDeload, week.isTaper, hasInjury, week.weekNum, startDate, week.phase);
+    const newDays = buildWeekDays(profile, trainDows, longDow, otherDows, newTarget, week.isDeload, week.isTaper, hasInjury, week.weekNum, startDate, week.phase, week.routine ? { routine: true } : {});
     newDays.forEach((day) => {
       const old = preserved.find((item) => item.dateStr === day.dateStr);
       if (old) Object.assign(day, old);
@@ -1778,8 +1925,14 @@ function renderGoalCycleCard() {
     <p style="margin:0 0 6px;color:var(--c-text-muted)">${reviewEscape(proposal.summary)}</p>
     ${causesHtml}
     <p style="margin:8px 0 0">${reviewEscape(proposal.suggestion)}</p>
-    <div class="training-status-actions" style="margin-top:12px"><button class="btn btn-primary" onclick="editSetup()">重新規劃下一輪課表</button></div>
+    <div class="training-status-actions" style="margin-top:12px"><button class="btn btn-primary" onclick="editSetup()">重新規劃下一輪課表</button><button class="btn btn-secondary" onclick="startRoutineModeSetup()">改用免賽日例行維持</button></div>
   </div>`;
+}
+
+// 賽後沒有下一場比賽時的捷徑：開設定頁並預選例行維持模式，其餘欄位沿用。
+function startRoutineModeSetup() {
+  editSetup();
+  setPlanMode('routine');
 }
 
 // 設定更新走「調整」而非「砍掉重建」：沿用原計畫起點（週次與進度延續）、
@@ -1829,6 +1982,10 @@ function generateAndShowPlan() {
     historyContext: appData.nextCycleCoachContext || appData.profile?.historyContext || null,
     generatedAt: new Date().toISOString()
   };
+  applyPlanModeToProfile(profile, {
+    planMode: formState.planMode,
+    routineWeeklyKm: document.getElementById('f-routine-km')?.value
+  });
   const validationErrors = trainingProfileValidationErrors(profile);
   if (validationErrors.length) {
     showModal('先確認訓練設定', `<p style="margin:0 0 10px;line-height:1.65">為避免不完整或不合理的資料直接進入課表，請先修正以下項目：</p><ul style="margin:0;padding-left:20px;line-height:1.8">${validationErrors.map((error) => `<li>${reviewEscape(error)}</li>`).join('')}</ul>`, [
@@ -1837,17 +1994,18 @@ function generateAndShowPlan() {
     return;
   }
   const dist = goalDistanceKm(profile);
-  const timeSec = targetTimeToSec(profile.targetTime, dist);
-  profile.racePaceSec = timeSec / dist;
-  Object.assign(profile, deriveQualityPaces(profile.racePaceSec));
   profile.easyPaceSec = timeToSec(profile.easyPace);
+  profile.racePaceSec = isRoutinePlanMode(profile)
+    ? routineReferencePaceSec(profile.easyPaceSec)
+    : targetTimeToSec(profile.targetTime, dist) / dist;
+  Object.assign(profile, deriveQualityPaces(profile.racePaceSec));
   profile.fitnessLevel = fitnessLevel(profile);
   profile.planVersion = PLAN_SCHEMA_VERSION;
   adjustPaceByRecentResult(profile);
 
   if (hasExistingPlan) {
     const futureCourses = appData.plan.flatMap((week) => week.days || []).filter((day) => day.dateStr >= todayStr() && day.type !== 'rest' && day.status !== 'done' && day.status !== 'missed').length;
-    showModal('預覽訓練設定更新', `<p style="margin:0 0 10px;line-height:1.7">這次會依新設定重排 <b>${futureCourses} 堂尚未執行的課程</b>；過去課表、完成／跳過紀錄、補跑與已整合的賽事都會保留。</p><p style="margin:0;color:var(--c-text-muted);line-height:1.65">新目標：${reviewEscape(cycleGoalName(profile.goal))} · 目標日 ${reviewEscape(profile.targetDate || '未設定')}。確認後可在教練建議的「課表變更紀錄」查看前後差異。</p>`, [
+    showModal('預覽訓練設定更新', `<p style="margin:0 0 10px;line-height:1.7">這次會依新設定重排 <b>${futureCourses} 堂尚未執行的課程</b>；過去課表、完成／跳過紀錄、補跑與已整合的賽事都會保留。</p><p style="margin:0;color:var(--c-text-muted);line-height:1.65">新目標：${reviewEscape(cycleGoalName(profile.goal))} · ${isRoutinePlanMode(profile) ? '免賽日例行維持（滾動 4 週循環）' : `目標日 ${reviewEscape(profile.targetDate || '未設定')}`}。確認後可在教練建議的「課表變更紀錄」查看前後差異。</p>`, [
       { label: '套用並重排未來課表', primary: true, action: () => applyGeneratedPlan(profile, true) },
       { label: '返回設定', action: closeModal }
     ]);
