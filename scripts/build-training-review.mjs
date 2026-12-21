@@ -502,8 +502,10 @@ function refreshReviewFromGarmin(review, analyticsRuns, updatedAt, autopilot, mi
       ...(routineContinuation ? { routine: { mode: "rolling-4-week", since: nextStart } } : {}),
     },
   };
-  // 還有未過期賽事時，舊輸出殘留的 planMode=routine 不可沿用。
+  // 還有未過期賽事時，舊輸出殘留的 planMode=routine 不可沿用；不是例行銜接週時，
+  // 舊的 nextWeek.routine 標記也要清掉。
   if (refreshed.planMode === "routine" && hasUpcomingRace(routineContext, asOf)) delete refreshed.planMode;
+  if (!routineContinuation) delete refreshed.nextWeek.routine;
   return refreshed;
 }
 
@@ -678,6 +680,17 @@ function buildRecoverySignals(rows, days = 28) {
     .filter((row) => Object.entries(row).some(([key, value]) => key !== "date" && value !== null));
 }
 
+// 發布前最後把關：明確為賽事模式或仍有未來賽事時，不留任何例行模式殘留。
+function clearStaleRoutineMarkers(review) {
+  if (!review || typeof review !== "object") return review;
+  const asOf = ISO_DATE.test(review.updatedAt || "") ? review.updatedAt : new Date().toISOString().slice(0, 10);
+  if (review.planMode === "race" || hasUpcomingRace(review, asOf)) {
+    if (review.planMode === "routine") delete review.planMode;
+    if (review.nextWeek && typeof review.nextWeek === "object") delete review.nextWeek.routine;
+  }
+  return review;
+}
+
 async function readCoachGoal() {
   try {
     const coachGoal = JSON.parse(await readFile(COACH_GOAL_SOURCE, "utf8"));
@@ -746,9 +759,13 @@ async function buildPublishedReview(plaintext) {
       if (coachGoal.currentMetrics && typeof coachGoal.currentMetrics === "object") review.currentMetrics = coachGoal.currentMetrics;
       if (coachGoal.coachRules && typeof coachGoal.coachRules === "object") review.coachRules = coachGoal.coachRules;
       if (Array.isArray(coachGoal.raceDirectives)) review.raceDirectives = coachGoal.raceDirectives;
-      if (["race", "routine"].includes(coachGoal.planMode)) review.planMode = coachGoal.planMode;
+      // 教練目標的 planMode=routine 不可在已有未來賽事時回填，否則會蓋過賽事判斷。
+      const reviewAsOf = ISO_DATE.test(review.updatedAt || "") ? review.updatedAt : new Date().toISOString().slice(0, 10);
+      if (coachGoal.planMode === "race") review.planMode = "race";
+      else if (coachGoal.planMode === "routine" && !hasUpcomingRace(review, reviewAsOf)) review.planMode = "routine";
     }
   } catch { /* 沒有 教練目標.json 就沿用週報值 */ }
+  clearStaleRoutineMarkers(review);
   return JSON.stringify(review);
 }
 

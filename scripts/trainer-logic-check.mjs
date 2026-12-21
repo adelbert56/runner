@@ -1068,6 +1068,72 @@ const negativeHiddenInRace = routine.applyPlanModeToProfile({ ...routineBase, ta
 assertEqual(`${negativeHiddenInRace.routineWeeklyKm}|${routine.trainingProfileValidationErrors(negativeHiddenInRace).length}`, "0|0", "P3 the hidden routine field never blocks race mode");
 assertEqual(builder.hasUpcomingRace({ raceDirectives: [{ date: "bad" }, null] }, "2026-12-29"), false, "malformed race directives are ignored");
 
+// 第 2 輪：低量週每日里程合計 <= 週上限（2 km→2.2、減量 1.6、全休後 15），單堂下限不可撐破上限。
+const capSandbox = {
+  todayStr: () => "2026-12-21",
+  buildDayCard: (dow, dateStr, type, km, profile, isDeload, isTaper, hasInjury, today, weekNum, phaseName, focus, label) => ({ dow, dateStr, type, km, focus, label, workoutStructure: [{ kind: "main", end: { type: "distance", value: Math.round(km * 1000) } }] }),
+  buildRestDayCard: (dow, dateStr) => ({ dow, dateStr, type: "rest", km: 0 }),
+};
+vm.createContext(capSandbox);
+vm.runInContext([
+  extractConst(trainerPlanJs, "ROUTINE_MIN_SESSION_KM"),
+  extractFunction(trainerPlanJs, "routineRunDaysKm"),
+  extractFunction(trainerPlanJs, "capRoutineWeekVolume"),
+  "this.exports = { capRoutineWeekVolume, routineRunDaysKm };",
+].join("\n\n"), capSandbox);
+const capTools = capSandbox.exports;
+// 半馬每週 4 跑，套用單堂下限後的實排（審查實測：2.2→3.1、1.6→2.3、15→19.5）。
+const fourRunWeek = (kms) => {
+  const dows = [1, 2, 3, 4, 5, 6, 0];
+  let run = 0;
+  return dows.map((dow, index) => {
+    const isRun = [0, 1, 3, 5].includes(index);
+    const km = isRun ? kms[run++] : 0;
+    return { dow, dateStr: `2026-12-${String(21 + index).padStart(2, "0")}`, type: isRun ? (index === 5 ? "long" : index === 3 ? "tempo" : "easy") : "rest", km, focus: "aerobic", label: "" };
+  });
+};
+const capCases = [
+  { name: "2 km comeback -> 2.2", cap: 2.2, kms: [0.8, 0.8, 0.8, 0.7] },
+  { name: "deload 1.6", cap: 1.6, kms: [0.6, 0.6, 0.6, 0.5] },
+  { name: "after full rest -> 15", cap: 15, kms: [5, 5, 5, 4.5] },
+];
+capCases.forEach(({ name, cap, kms }) => {
+  const before = fourRunWeek(kms);
+  assertEqual(capTools.routineRunDaysKm(before) > cap, true, `round 2 fixture ${name} reproduces the over-cap daily total`);
+  const capped = capTools.capRoutineWeekVolume(before, cap, {}, { weekNum: 2 });
+  const runDays = capped.filter((day) => day.type !== "rest");
+  const garminKm = runDays.reduce((sum, day) => sum + day.workoutStructure.reduce((acc, step) => acc + (step.end?.type === "distance" ? step.end.value : 0), 0) / 1000, 0);
+  assertEqual(capTools.routineRunDaysKm(capped) <= cap + 1e-9 && capTools.routineRunDaysKm(capped) > 0, true, `round 2 ${name}: daily km total stays within the weekly cap`);
+  assertEqual(garminKm <= cap + 1e-9, true, `round 2 ${name}: Garmin step distances stay within the weekly cap`);
+  assertEqual(runDays.every((day) => Number.isFinite(day.km) && day.km > 0) && capped.length === 7, true, `round 2 ${name}: every kept run has a finite positive distance and the week keeps 7 days`);
+});
+const tinyWeek = capTools.capRoutineWeekVolume(fourRunWeek([0.6, 0.6, 0.6, 0.5]), 1.6, {}, { weekNum: 4 });
+assertEqual(tinyWeek.filter((day) => day.type !== "rest").length, 1, "round 2 a 1.6 km week keeps a single run instead of four tiny ones");
+assertEqual(tinyWeek.filter((day) => day.type !== "rest").every((day) => day.type === "easy" && day.label === "低量復跑"), true, "round 2 low-volume kept runs become easy aerobic runs");
+const restartWeek = capTools.capRoutineWeekVolume(fourRunWeek([5, 5, 5, 4.5]), 15, {}, { weekNum: 2 });
+assertEqual(restartWeek.filter((day) => day.type !== "rest").length, 4, "round 2 a 15 km restart week keeps all four runs, scaled down");
+const untouched = fourRunWeek([3, 3, 3, 3]);
+assertEqual(capTools.capRoutineWeekVolume(untouched, 30, {}, {}) === untouched, true, "round 2 a week already within the cap is returned unchanged");
+
+const markerReview = { nextWeek: { weekStart: "2026-12-21", menu: [{ day: "一", plan: "復跑 4 km", totalKm: 4 }], routine: { mode: "rolling-4-week", since: "2026-12-14" } }, planMode: "routine" };
+const manualKeepsNoMarker = builder.refreshReviewFromGarmin(markerReview, [], "2026-12-23", autopilotFixture, "", {});
+assertEqual(manualKeepsNoMarker.nextWeek.routine === undefined, true, "round 2 a current manual menu clears a stale nextWeek.routine marker");
+const raceClearsMarker = builder.refreshReviewFromGarmin(markerReview, [], "2026-12-29", autopilotFixture, "", { raceDirectives: [{ date: "2027-03-14" }] });
+assertEqual(`${raceClearsMarker.nextWeek.routine === undefined}|${raceClearsMarker.planMode === undefined}`, "true|true", "round 2 an upcoming race clears stale routine markers");
+const clearSandbox = {};
+vm.createContext(clearSandbox);
+vm.runInContext([
+  extractConst(trainingReviewBuilder, "ISO_DATE"),
+  extractFunction(trainingReviewBuilder, "hasUpcomingRace"),
+  extractFunction(trainingReviewBuilder, "clearStaleRoutineMarkers"),
+  "this.exports = { clearStaleRoutineMarkers };",
+].join("\n\n"), clearSandbox);
+const backfilled = clearSandbox.exports.clearStaleRoutineMarkers({ updatedAt: "2026-12-29", planMode: "routine", raceDirectives: [{ date: "2027-03-14" }], nextWeek: { routine: { mode: "rolling-4-week" } } });
+assertEqual(`${backfilled.planMode === undefined}|${backfilled.nextWeek.routine === undefined}`, "true|true", "round 2 a coach-goal routine backfill never survives an upcoming race");
+const keptRoutine = clearSandbox.exports.clearStaleRoutineMarkers({ updatedAt: "2026-12-29", planMode: "routine", raceDirectives: [{ date: "2026-12-13" }], nextWeek: { routine: { mode: "rolling-4-week" } } });
+assertEqual(`${keptRoutine.planMode}|${keptRoutine.nextWeek.routine?.mode}`, "routine|rolling-4-week", "round 2 routine markers stay when no race is upcoming");
+assertEqual(/coachGoal\.planMode === "routine" && !hasUpcomingRace\(review, reviewAsOf\)/.test(trainingReviewBuilder), true, "round 2 coach goal planMode=routine is only backfilled without an upcoming race");
+
 checks.forEach((check) => {
   console.log(`${check.ok ? "OK" : "FAIL"} ${check.message}`);
 });

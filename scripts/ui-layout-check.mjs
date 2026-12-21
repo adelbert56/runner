@@ -2561,6 +2561,72 @@ async function assertRoutineSafetyRegressions(page, viewportName) {
   if (problems.length) throw new Error(`${viewportName}/routine-safety: ${problems.join("; ")}`);
   console.log(`OK ${viewportName}/routine safety regressions (protected deload, rest restart, locked courses, escaped cycle week)`);
 }
+// 第 2 輪：低量週的每日里程與 Garmin 距離合計都不能超過週安全上限；無效錨點正規化後續排。
+async function assertRoutineDailyVolumeCap(page, viewportName) {
+  await page.addInitScript(() => { window.__RUNNER_UI_FIXTURE__ = true; });
+  await page.goto(`${baseUrl}trainer.html`, { waitUntil: "domcontentloaded" });
+  await page.waitForSelector("#trainer-hero-shell");
+  const result = await page.evaluate(() => {
+    const today = todayStr();
+    const monday = (offsetWeeks) => { const d = mondayOfWeek(`${today}T00:00:00`); d.setDate(d.getDate() + offsetWeeks * 7); return localDateStr(d); };
+    // 半馬、每週 4 跑（含長跑）、無傷；與審查的合成案例相同。
+    const profile = { goal: "half", planMode: "routine", targetDate: "", targetTime: "", dayState: [2, 1, 0, 1, 0, 1, 0], weeklyKm: 30, routineWeeklyKm: 30, maxLongRunMins: 90, easyPace: "7:00", easyPaceSec: 420, racePaceSec: 357, tempoPaceSec: 368, intervalPaceSec: 348, injuries: ["none"], planVersion: PLAN_SCHEMA_VERSION, generatedAt: `${monday(-6)}T08:00:00` };
+    coachReviewData = { analyticsRuns: [] };
+    appData = { ...createEmptyData(), profile };
+    const stepMeters = (steps) => (steps || []).reduce((sum, step) => sum
+      + (step?.end?.type === "distance" ? Number(step.end.value) || 0 : 0)
+      + (step?.kind === "repeat" ? Math.max(1, Number(step.repetitions) || 1) * stepMeters(step.children) : 0), 0);
+    const summarize = (week) => {
+      const runs = week.days.filter((day) => day.type !== "rest");
+      return {
+        targetKm: week.targetKm,
+        dailyKm: Math.round(runs.reduce((sum, day) => sum + (Number(day.km) || 0), 0) * 100) / 100,
+        garminKm: Math.round(runs.reduce((sum, day) => sum + stepMeters(day.workoutStructure), 0) / 10) / 100,
+        runs: runs.length,
+        perDayGarminOk: runs.every((day) => stepMeters(day.workoutStructure) / 1000 <= Number(day.km) + 0.05),
+        finite: week.days.length === 7 && runs.every((day) => Number.isFinite(Number(day.km)) && Number(day.km) > 0),
+      };
+    };
+    // 週次 6 = 循環第 2 週、週次 8 = 循環第 4 週（減量）。
+    const comeback = summarize(buildRoutineWeek(profile, 6, 2, {}));
+    const deload = summarize(buildRoutineWeek(profile, 8, 2, {}));
+    const afterRest = summarize(buildRoutineWeek(profile, 7, 0, {}));
+    // 校準與重建走同一個 buildWeekDays 路徑，也要受上限保護。
+    const { longDow, trainDows, otherDows } = routineTrainingDays(profile);
+    const rebuilt = summarize({ targetKm: 2.2, days: buildWeekDays(profile, trainDows, longDow, otherDows, 2.2, false, false, false, 6, new Date(profile.generatedAt), "maintain", { routine: true }) });
+
+    // 無效 generatedAt：以既有課表第一週的週一正規化並回寫，然後照常續排。
+    const plan = buildPlan(profile);
+    const broken = { profile: { ...profile, generatedAt: "not-a-date" }, plan: plan.slice(0, 2) };
+    const anchorChanged = extendRoutinePlanHorizon(broken);
+    const anchorDays = broken.plan.flatMap((week) => week.days);
+    const anchor = {
+      changed: anchorChanged,
+      generatedAt: broken.profile.generatedAt,
+      expectedMonday: plan[0].days[0].dateStr,
+      weeks: broken.plan.length,
+      expectedWeeks: plan.length,
+      contiguous: anchorDays.every((day, index) => index === 0 || addDaysToDateStr(anchorDays[index - 1].dateStr, 1) === day.dateStr),
+    };
+    const emptyBroken = { profile: { ...profile, generatedAt: "" }, plan: [] };
+    extendRoutinePlanHorizon(emptyBroken);
+    const emptyAnchor = { generatedAt: emptyBroken.profile.generatedAt, weeks: emptyBroken.plan.length, first: emptyBroken.plan[0]?.days?.[0]?.dateStr, expected: monday(0) };
+    return { comeback, deload, afterRest, rebuilt, anchor, emptyAnchor };
+  });
+  const problems = [];
+  const expect = (ok, label) => { if (!ok) problems.push(`${label} ${JSON.stringify(result)}`); };
+  for (const [name, week, cap] of [["2 km -> 2.2", result.comeback, 2.2], ["deload 1.6", result.deload, 1.6], ["full rest -> 15", result.afterRest, 15], ["rebuild 2.2", result.rebuilt, 2.2]]) {
+    expect(week.targetKm <= cap + 1e-9, `${name}: weekly target within cap`);
+    expect(week.dailyKm <= week.targetKm + 1e-9 && week.dailyKm > 0, `${name}: daily km total <= weekly target`);
+    expect(week.garminKm <= week.targetKm + 1e-9 && week.perDayGarminOk, `${name}: Garmin step distance <= weekly target`);
+    expect(week.finite, `${name}: finite positive day distances`);
+  }
+  expect(result.deload.runs === 1, "deload 1.6: a single run instead of four tiny runs");
+  expect(result.anchor.changed && result.anchor.generatedAt === `${result.anchor.expectedMonday}T00:00:00` && result.anchor.weeks === result.anchor.expectedWeeks && result.anchor.contiguous, "invalid generatedAt is normalized to the plan Monday and the horizon keeps rolling");
+  expect(result.emptyAnchor.generatedAt === `${result.emptyAnchor.expected}T00:00:00` && result.emptyAnchor.weeks === 4 && result.emptyAnchor.first === result.emptyAnchor.expected, "an empty plan with an invalid anchor starts from this Monday");
+  if (problems.length) throw new Error(`${viewportName}/routine-daily-cap: ${problems.join("; ")}`);
+  console.log(`OK ${viewportName}/routine daily km and Garmin distance stay within the weekly cap; invalid anchor keeps rolling`);
+}
 // 今日摘要：休息日要能跨週開到下一堂；人在別週時，今天仍是真正的今天。
 async function assertTodayTraining(page, viewportName) {
   await page.addInitScript(() => { window.__RUNNER_UI_FIXTURE__ = true; });
@@ -2648,6 +2714,8 @@ try {
     await assertRoutinePlan(page, viewport.name);
 
     await assertRoutineSafetyRegressions(page, viewport.name);
+
+    await assertRoutineDailyVolumeCap(page, viewport.name);
 
     await assertRegistrationHero(page, viewport.name);
 
