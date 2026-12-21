@@ -40,7 +40,8 @@ if [[ $curl_exit -ne 0 ]]; then
   exit 1
 fi
 
-pg_code="$(sed -n 's/.*"code"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' "$body_file" | head -n 1)"
+# Read the top-level PostgREST error code with a real JSON parser (empty if not a JSON object).
+pg_code="$(node -e 'try { const b = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")); process.stdout.write(b && !Array.isArray(b) && typeof b.code === "string" ? b.code : ""); } catch {}' "$body_file")"
 
 if [[ "$http_code" =~ ^2 ]]; then
   summary "Supabase keep-alive OK: GET /rest/v1/$table on $host returned HTTP $http_code."
