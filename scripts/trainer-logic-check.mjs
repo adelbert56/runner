@@ -1071,15 +1071,23 @@ assertEqual(builder.hasUpcomingRace({ raceDirectives: [{ date: "bad" }, null] },
 // 第 2 輪：低量週每日里程合計 <= 週上限（2 km→2.2、減量 1.6、全休後 15），單堂下限不可撐破上限。
 const capSandbox = {
   todayStr: () => "2026-12-21",
-  buildDayCard: (dow, dateStr, type, km, profile, isDeload, isTaper, hasInjury, today, weekNum, phaseName, focus, label) => ({ dow, dateStr, type, km, focus, label, workoutStructure: [{ kind: "main", end: { type: "distance", value: Math.round(km * 1000) } }] }),
+  // 節奏課模擬舊版 2 段四捨五入：Garmin 步驟比當日距離多 100 m；輕鬆跑精確等於當日距離。
+  buildDayCard: (dow, dateStr, type, km, profile, isDeload, isTaper, hasInjury, today, weekNum, phaseName, focus, label) => ({ dow, dateStr, type, km, focus, label, workoutStructure: type === "tempo"
+    ? [{ kind: "repeat", repetitions: 2, end: { type: "reps", value: 2 }, children: [{ kind: "interval", end: { type: "distance", value: Math.round(km * 500) + 50 } }, { kind: "recovery", end: { type: "time", value: 180 } }] }]
+    : [{ kind: "main", end: { type: "distance", value: Math.round(km * 1000) } }] }),
   buildRestDayCard: (dow, dateStr) => ({ dow, dateStr, type: "rest", km: 0 }),
 };
 vm.createContext(capSandbox);
 vm.runInContext([
   extractConst(trainerPlanJs, "ROUTINE_MIN_SESSION_KM"),
   extractFunction(trainerPlanJs, "routineRunDaysKm"),
+  extractFunction(trainerPlanJs, "garminStepMeters"),
+  extractFunction(trainerPlanJs, "routineGarminMeters"),
+  extractFunction(trainerPlanJs, "routineWeekWithinCap"),
+  extractFunction(trainerPlanJs, "enforceRoutineGarminCap"),
+  extractFunction(trainerPlanJs, "allocateRoutineWeekVolume"),
   extractFunction(trainerPlanJs, "capRoutineWeekVolume"),
-  "this.exports = { capRoutineWeekVolume, routineRunDaysKm };",
+  "this.exports = { capRoutineWeekVolume, routineRunDaysKm, routineGarminMeters, routineWeekWithinCap };",
 ].join("\n\n"), capSandbox);
 const capTools = capSandbox.exports;
 // 半馬每週 4 跑，套用單堂下限後的實排（審查實測：2.2→3.1、1.6→2.3、15→19.5）。
@@ -1114,6 +1122,17 @@ const restartWeek = capTools.capRoutineWeekVolume(fourRunWeek([5, 5, 5, 4.5]), 1
 assertEqual(restartWeek.filter((day) => day.type !== "rest").length, 4, "round 2 a 15 km restart week keeps all four runs, scaled down");
 const untouched = fourRunWeek([3, 3, 3, 3]);
 assertEqual(capTools.capRoutineWeekVolume(untouched, 30, {}, {}) === untouched, true, "round 2 a week already within the cap is returned unchanged");
+
+// 第 3 輪：每日合計已剛好等於週上限，但節奏分段的 Garmin 步驟多出 100 m，仍要收斂到上限內。
+const garminOverWeek = [
+  { dow: 1, dateStr: "2026-12-21", type: "easy", km: 20, focus: "aerobic", label: "", workoutStructure: [{ kind: "main", end: { type: "distance", value: 20000 } }] },
+  { dow: 2, dateStr: "2026-12-22", type: "tempo", km: 9.5, focus: "cruise", label: "巡航節奏主課", workoutStructure: [{ kind: "repeat", repetitions: 2, end: { type: "reps", value: 2 }, children: [{ kind: "interval", end: { type: "distance", value: 4800 } }, { kind: "recovery", end: { type: "time", value: 180 } }] }] },
+  { dow: 6, dateStr: "2026-12-26", type: "long", km: 33.5, focus: "", label: "", workoutStructure: [{ kind: "main", end: { type: "distance", value: 33500 } }] },
+];
+assertEqual(`${capTools.routineRunDaysKm(garminOverWeek)}|${capTools.routineGarminMeters(garminOverWeek)}`, "63|63100", "round 3 fixture reproduces 63.0 km daily total with 63.1 km Garmin steps");
+const garminCapped = capTools.capRoutineWeekVolume(garminOverWeek, 63, {}, { weekNum: 7 });
+assertEqual(capTools.routineGarminMeters(garminCapped) <= 63000 && capTools.routineRunDaysKm(garminCapped) <= 63, true, "round 3 Garmin step meters are enforced within the 63.0 km weekly cap");
+assertEqual(capTools.routineRunDaysKm(garminCapped) >= 62.9, true, "round 3 Garmin enforcement trims only what is needed");
 
 const markerReview = { nextWeek: { weekStart: "2026-12-21", menu: [{ day: "一", plan: "復跑 4 km", totalKm: 4 }], routine: { mode: "rolling-4-week", since: "2026-12-14" } }, planMode: "routine" };
 const manualKeepsNoMarker = builder.refreshReviewFromGarmin(markerReview, [], "2026-12-23", autopilotFixture, "", {});

@@ -2611,7 +2611,27 @@ async function assertRoutineDailyVolumeCap(page, viewportName) {
     const emptyBroken = { profile: { ...profile, generatedAt: "" }, plan: [] };
     extendRoutinePlanHorizon(emptyBroken);
     const emptyAnchor = { generatedAt: emptyBroken.profile.generatedAt, weeks: emptyBroken.plan.length, first: emptyBroken.plan[0]?.days?.[0]?.dateStr, expected: monday(0) };
-    return { comeback, deload, afterRest, rebuilt, anchor, emptyAnchor };
+    // 第 3 輪 (1)：全馬第 7 週、前週 57.3、每週 6 跑：週目標 63.0，巡航 9.5 km 不可拆成 2×4.8。
+    const fullProfile = { ...profile, goal: "full", weeklyKm: 70, routineWeeklyKm: 70, dayState: [2, 1, 1, 1, 1, 1, 0], easyPaceSec: 420, maxLongRunMins: 90 };
+    const fullWeekRaw = buildRoutineWeek(fullProfile, 7, 57.3, {});
+    const fullWeek = summarize(fullWeekRaw);
+    const cruiseSplit = buildWorkoutContent("tempo", 9.5, fullProfile, "maintain", 7, false, false, "cruise", "巡航節奏主課").steps.find((step) => step.title === "主課")?.dose;
+
+    // 第 3 輪 (2)：舊版存檔的未動例行週，targetKm 2.2 但每日課卡實排超量；重開後收斂。
+    appData = { ...createEmptyData(), profile: { ...profile } };
+    appData.plan = buildPlan(appData.profile);
+    const staleIndex = appData.plan.findIndex((week) => week.days[0].dateStr === monday(2));
+    const { longDow: sLong, trainDows: sTrain, otherDows: sOther } = routineTrainingDays(profile);
+    appData.plan[staleIndex - 1].targetKm = 2;
+    appData.plan[staleIndex].targetKm = 2.2;
+    appData.plan[staleIndex].isDeload = false;
+    appData.plan[staleIndex].planningNote = "舊版存檔";
+    appData.plan[staleIndex].days = buildWeekDays(profile, sTrain, sLong, sOther, 2.2, false, false, false, appData.plan[staleIndex].weekNum, new Date(profile.generatedAt), "maintain", {});
+    const staleBefore = summarize(appData.plan[staleIndex]);
+    const staleChanged = extendRoutinePlanHorizon(appData);
+    const staleAfter = summarize(appData.plan[staleIndex]);
+    const staleWeek = { changed: staleChanged, before: staleBefore, after: staleAfter, note: appData.plan[staleIndex].planningNote, targetKm: appData.plan[staleIndex].targetKm };
+    return { comeback, deload, afterRest, rebuilt, anchor, emptyAnchor, fullWeek, cruiseSplit, staleWeek };
   });
   const problems = [];
   const expect = (ok, label) => { if (!ok) problems.push(`${label} ${JSON.stringify(result)}`); };
@@ -2622,6 +2642,9 @@ async function assertRoutineDailyVolumeCap(page, viewportName) {
     expect(week.finite, `${name}: finite positive day distances`);
   }
   expect(result.deload.runs === 1, "deload 1.6: a single run instead of four tiny runs");
+  expect(Math.abs(result.fullWeek.targetKm - 63) < 1e-9 && result.fullWeek.dailyKm <= 63 + 1e-9 && result.fullWeek.garminKm <= 63 + 1e-9 && result.fullWeek.perDayGarminOk, "round 3 full marathon week 7: Garmin step total stays within 63.0 km");
+  expect(result.cruiseSplit === "2×4.7 km", "round 3 a 9.5 km cruise session splits into 2×4.7 km, not 2×4.8 km");
+  expect(result.staleWeek.before.dailyKm > 2.2 && result.staleWeek.changed && result.staleWeek.after.dailyKm <= 2.2 + 1e-9 && result.staleWeek.after.garminKm <= 2.2 + 1e-9 && result.staleWeek.targetKm === 2.2 && result.staleWeek.note === "舊版存檔", "round 3 an untouched saved week with targetKm 2.2 but over-scheduled days is re-capped on reopen");
   expect(result.anchor.changed && result.anchor.generatedAt === `${result.anchor.expectedMonday}T00:00:00` && result.anchor.weeks === result.anchor.expectedWeeks && result.anchor.contiguous, "invalid generatedAt is normalized to the plan Monday and the horizon keeps rolling");
   expect(result.emptyAnchor.generatedAt === `${result.emptyAnchor.expected}T00:00:00` && result.emptyAnchor.weeks === 4 && result.emptyAnchor.first === result.emptyAnchor.expected, "an empty plan with an invalid anchor starts from this Monday");
   if (problems.length) throw new Error(`${viewportName}/routine-daily-cap: ${problems.join("; ")}`);

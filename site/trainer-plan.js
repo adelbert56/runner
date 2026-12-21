@@ -364,7 +364,9 @@ function buildWorkoutContent(type, km, profile, phaseName, weekNum, isDeload, is
     // km 就是這堂要完成的跑步距離。熱身／收操採時間與動作提示，不預扣
     // 公里數；跑者可在原地啟動或靜態收操，不能因此縮短主課與本週跑量。
     const qualityMainKm = km;
-    const blockKm = Math.max(1, Math.round((qualityMainKm / 2) * 10) / 10);
+    // 分段長度以公尺精度無條件捨去到 100 m，確保 2 段合計不超過這堂課的距離
+    // （9.5 km 以前會四捨五入成 2×4.8＝9.6 km，Garmin 步驟就超出週上限）。
+    const blockKm = Math.max(0.1, Math.floor((Math.max(0, Number(qualityMainKm) || 0) * 1000) / 2 / 100) * 100 / 1000);
     const variants = [
       {
         task: `${label || '節奏跑'} ${km} km`,
@@ -1014,7 +1016,72 @@ function routineRunDaysKm(days) {
   return Math.round((days || []).reduce((sum, day) => sum + (day?.type === 'rest' ? 0 : Math.max(0, Number(day?.km) || 0)), 0) * 10) / 10;
 }
 
+// Garmin 結構化步驟的距離（公尺）：距離步驟加上重複組 × 組數，時間步驟不計。
+function garminStepMeters(steps) {
+  return (Array.isArray(steps) ? steps : []).reduce((sum, step) => {
+    if (!step || typeof step !== 'object') return sum;
+    const own = step.end?.type === 'distance' ? Math.max(0, Number(step.end.value) || 0) : 0;
+    const repeats = step.kind === 'repeat' ? Math.max(1, Number(step.repetitions) || 1) : 1;
+    return sum + own + garminStepMeters(step.children) * repeats;
+  }, 0);
+}
+
+function routineGarminMeters(days) {
+  return (days || []).reduce((sum, day) => sum + (day?.type === 'rest' ? 0 : garminStepMeters(day?.workoutStructure)), 0);
+}
+
+function routineWeekWithinCap(days, capKm) {
+  const cap = Math.max(0, Number(capKm) || 0);
+  return routineRunDaysKm(days) <= cap + 1e-9 && routineGarminMeters(days) <= Math.round(cap * 1000);
+}
+
+// 每日里程合計與 Garmin 步驟總距離（公尺）都必須 <= 週上限。先依日里程分配，
+// 再逐日核對 Garmin 距離：步驟超出當日距離的課改成同距離的輕鬆跑，仍超量就從
+// 最長的課每次扣 0.1 km，直到兩個合計都落在上限內。
 function capRoutineWeekVolume(days, capKm, profile, context) {
+  const ctx = context || {};
+  const cap = Math.max(0, Number(capKm) || 0);
+  if (routineWeekWithinCap(days, cap)) return days;
+  const allocated = allocateRoutineWeekVolume(days, cap, profile, ctx);
+  return enforceRoutineGarminCap(allocated, cap, profile, ctx);
+}
+
+function enforceRoutineGarminCap(days, cap, profile, ctx) {
+  const capMeters = Math.round(cap * 1000);
+  const today = ctx.today || todayStr();
+  const rebuild = (day, type, km, focus, label) => {
+    if (!(km > 0)) {
+      const rest = buildRestDayCard(day.dow, day.dateStr, profile, today, ctx.weekNum);
+      rest.routineVolumeCap = true;
+      return rest;
+    }
+    const card = buildDayCard(day.dow, day.dateStr, type, km, profile, Boolean(ctx.isDeload), false, Boolean(ctx.hasInjury), today, ctx.weekNum, ctx.phaseName, focus, label);
+    if (day.recoveryProtection) card.recoveryProtection = day.recoveryProtection;
+    card.routineVolumeCap = true;
+    return card;
+  };
+  let result = days;
+  for (let attempt = 0; attempt < 200 && !routineWeekWithinCap(result, cap); attempt++) {
+    const runs = result.map((day, index) => ({ day, index })).filter(({ day }) => day.type !== 'rest');
+    if (!runs.length) break;
+    const overshoot = runs
+      .map(({ day, index }) => ({ day, index, extra: garminStepMeters(day.workoutStructure) - Math.round((Number(day.km) || 0) * 1000) }))
+      .filter((item) => item.extra > 0 && item.day.type !== 'easy')
+      .sort((a, b) => b.extra - a.extra)[0];
+    result = [...result];
+    if (overshoot) {
+      result[overshoot.index] = rebuild(overshoot.day, 'easy', Number(overshoot.day.km) || 0, 'aerobic', overshoot.day.label || '穩定有氧');
+      continue;
+    }
+    const longest = runs.sort((a, b) => (Number(b.day.km) || 0) - (Number(a.day.km) || 0))[0];
+    const km = Math.floor(((Number(longest.day.km) || 0) - 0.1) * 10 + 1e-9) / 10;
+    result[longest.index] = rebuild(longest.day, longest.day.type, km, longest.day.focus, longest.day.label);
+    if (routineGarminMeters(result) <= capMeters && routineRunDaysKm(result) <= cap + 1e-9) break;
+  }
+  return result;
+}
+
+function allocateRoutineWeekVolume(days, capKm, profile, context) {
   const ctx = context || {};
   const cap = Math.max(0, Number(capKm) || 0);
   const runIndexes = days.map((day, index) => (day?.type !== 'rest' ? index : -1)).filter((index) => index >= 0);
@@ -1217,7 +1284,19 @@ function extendRoutinePlanHorizon(data, today = todayStr()) {
     const previousKm = routinePreviousWeekKm(plan[index - 1]);
     const currentKm = Number(week.targetKm);
     const cappedKm = routineWeekTargetKm(profile, safeRoutineCycleWeek(week), previousKm, readiness.startKm);
-    if (!Number.isFinite(currentKm) || currentKm <= cappedKm + 0.05) continue;
+    if (!Number.isFinite(currentKm)) continue;
+    if (currentKm <= cappedKm + 0.05) {
+      // 週目標沒超，但舊版存檔的每日課卡或 Garmin 步驟可能已超過自己的週目標：
+      // 只把課卡收斂到週目標（只降不升），週目標、降載旗標與其他週標記都不動。
+      if (routineWeekWithinCap(week.days, currentKm)) continue;
+      const hasInjury = !(profile.injuries || ['none']).includes('none');
+      plan[index] = {
+        ...week,
+        days: capRoutineWeekVolume(week.days, currentKm, profile, { isDeload: Boolean(week.isDeload), hasInjury, today, weekNum: week.weekNum, phaseName: week.phase })
+      };
+      changed = true;
+      continue;
+    }
     const rebuilt = buildRoutineWeek(profile, week.weekNum, previousKm, readiness);
     plan[index] = {
       ...week,
