@@ -19,6 +19,7 @@
     ok: { title: '跨裝置資料已同步', actions: [['立即同步', 'TrainerSync.retry()'], ['設定', 'openTrainingSyncModal()']] },
     syncing: { title: '同步中…', actions: [] },
     offline: { title: '目前離線', badge: true, actions: [] },
+    unreachable: { title: '雲端同步主機暫時無法連線', badge: true, actions: [['重試', 'TrainerSync.retry()', true], ['設定', 'openTrainingSyncModal()']] },
     error: { title: '同步失敗', badge: true, actions: [['重試', 'TrainerSync.retry()', true], ['設定', 'openTrainingSyncModal()']] },
     locked: { title: '需要輸入同步密碼', badge: true, actions: [['輸入同步密碼', 'openTrainingSyncModal()', true]] },
     conflict: { title: '兩台裝置的資料不同', badge: true, actions: [['選擇要保留哪一份', 'TrainerSync.retry()', true]] },
@@ -84,9 +85,11 @@
     return `${date.getMonth() + 1}/${date.getDate()} ${time}`;
   }
 
-  function isOffline(error) {
-    if (typeof navigator !== 'undefined' && navigator.onLine === false) return true;
-    return error instanceof TypeError; // fetch 連不上網路時丟 TypeError
+  // 本機沒網路（offline）與有網路但連不上同步主機（unreachable，例如 Supabase 暫停）分開說明。
+  function networkFailureKind(error) {
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) return 'offline';
+    if (error instanceof TypeError) return 'unreachable'; // fetch 連不上主機時丟 TypeError
+    return Number(error?.status) === 540 ? 'unreachable' : ''; // 540：Supabase 專案已暫停
   }
 
   function syncFailureReason(error) {
@@ -101,8 +104,12 @@
   function reportSyncFailure(error) {
     const last = readMeta()?.updatedAt;
     const lastText = last ? `上次成功：${formatSyncTime(last)}` : '';
-    if (isOffline(error)) {
+    const networkKind = networkFailureKind(error);
+    if (networkKind === 'offline') {
       return setStatus(['修改會先存在這台裝置，連上網路後自動同步。', lastText].filter(Boolean).join(' '), 'offline');
+    }
+    if (networkKind === 'unreachable') {
+      return setStatus(['修改會先存在這台裝置，可稍後點重試或重新整理同步。', lastText].filter(Boolean).join(' '), 'unreachable');
     }
     setStatus([`${syncFailureReason(error)}。資料仍在這台裝置，不會遺失。`, lastText].filter(Boolean).join(' '), 'error');
   }

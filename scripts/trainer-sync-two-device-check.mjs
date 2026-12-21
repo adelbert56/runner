@@ -235,6 +235,7 @@ console.log('PASS sync passphrase is stored separately and forgotten login passw
   let stored = null;
   const fetch = async (_url, options = {}) => {
     if (mode === 'network') throw new TypeError('Failed to fetch');
+    if (mode === 'paused') return { ok: false, status: 540, text: async () => 'project paused' };
     if (mode === 'server') return { ok: false, status: 503, text: async () => 'unavailable' };
     if (mode === 'expired') return { ok: false, status: 401, text: async () => 'jwt expired' };
     active++; maxActive = Math.max(maxActive, active);
@@ -258,10 +259,27 @@ console.log('PASS sync passphrase is stored separately and forgotten login passw
   assert.match(sync.renderControl(), /data-training-sync-indicator/);
   await window.__t.unlock();
 
+  // Browser online but the sync host is unreachable (e.g. Supabase paused): not the same as being offline.
+  await sync.reconcile();
+  assert.equal(ui.kind, 'unreachable');
+  assert.equal(ui.title, '雲端同步主機暫時無法連線');
+  assert.match(ui.text, /先存在這台裝置.*稍後點重試或重新整理同步/);
+  assert.match(ui.actions, /重試/);
+  assert.equal(ui.badgeHidden, false, 'unreachable host shows the attention dot');
+
+  mode = 'paused';
+  await sync.reconcile();
+  assert.equal(ui.kind, 'unreachable', 'Supabase paused project (HTTP 540) is the same unreachable host state');
+  assert.equal(ui.title, '雲端同步主機暫時無法連線');
+
+  navigator.onLine = false;
+  mode = 'network';
   await sync.reconcile();
   assert.equal(ui.kind, 'offline');
+  assert.equal(ui.title, '目前離線');
   assert.match(ui.text, /連上網路後自動同步/);
   assert.equal(ui.badgeHidden, false, 'offline shows the attention dot');
+  navigator.onLine = true;
 
   mode = 'server';
   await sync.reconcile();
