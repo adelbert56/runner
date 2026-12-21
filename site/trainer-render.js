@@ -3023,6 +3023,7 @@ function renderWeekSection(plan, context = buildContext(), nextTodayCourse = nul
   const isDeload = effectiveWeekIsDeload(week, coachPhase);
   const deloadBadge = isDeload ? '<span class="week-flag-badge is-deload">減量週</span>' : '';
   const taperBadge = week.isTaper ? '<span class="week-flag-badge is-taper">賽前減量</span>' : '';
+  const routineBadge = week.routine ? `<span class="week-flag-badge is-routine">例行維持 ${reviewEscape(String(safeRoutineCycleWeek(week)))}/4</span>` : '';
   const phaseRuleText = getPhaseRuleText(week, appData.profile, plan.length);
   const isHistoricalWeek = isHistoricalCourseWeek(week);
   const isCurrentWeek = currentWeek === todayWeekNum() && !isHistoricalWeek;
@@ -3070,7 +3071,7 @@ function renderWeekSection(plan, context = buildContext(), nextTodayCourse = nul
       <button class="week-nav-btn" onclick="navWeek(-1)" ${currentWeek <= 1 ? 'disabled' : ''} aria-label="上一週">◀</button>
       <div class="week-header-title">
         <h2 class="week-header-label" id="week-schedule-title">${isCurrentWeek ? '本週課表' : `第 ${currentWeek} 週課表`}</h2>
-        <div class="week-header-context">${reviewEscape(dateRange)}${deloadBadge}${taperBadge}${historyBadge}${previewBadge}</div>
+        <div class="week-header-context">${reviewEscape(dateRange)}${deloadBadge}${taperBadge}${routineBadge}${historyBadge}${previewBadge}</div>
       </div>
       <button class="week-nav-btn" onclick="navWeek(1)" ${currentWeek >= plan.length ? 'disabled' : ''} aria-label="下一週">▶</button>
     </div>
@@ -3501,7 +3502,7 @@ function getPhaseRuleText(week, profile, totalWeeks) {
     // 不能沿用課表產生器自己內部推算的 week.isTaper／isDeload——那組旗標不知道
     // 外部教練週期表，會把「基礎強化出口檢測週」誤標成恢復週。
     const taperNote = /減量.*比賽|賽前/.test(coachPhase.phase || '') ? ' 本週已進入賽前收量。' : coachPhaseIsDeload(coachPhase) ? ' 本週為恢復週，總量下修。' : '';
-    return `🧭 教練週期：目前屬「${coachPhase.phase}」${weeklyKm ? `（週跑量 ${weeklyKm} km）` : ''}。${coachPhase.focus || ''}${taperNote}${hot ? ' 夏季高溫：課表以心率為準，配速放慢屬正常。' : ''} 距離目標日還有 ${totalWeeks - week.weekNum + 1} 週。`;
+    return `🧭 教練週期：目前屬「${coachPhase.phase}」${weeklyKm ? `（週跑量 ${weeklyKm} km）` : ''}。${coachPhase.focus || ''}${taperNote}${hot ? ' 夏季高溫：課表以心率為準，配速放慢屬正常。' : ''}${isRoutinePlanMode(profile) ? '' : ` 距離目標日還有 ${totalWeeks - week.weekNum + 1} 週。`}`;
   }
   const phaseGuides = {
     base: '先用輕鬆跑與長跑把有氧底盤墊起來，品質課只會少量出現。',
@@ -3513,6 +3514,11 @@ function getPhaseRuleText(week, profile, totalWeeks) {
     solid: '把已恢復的跑量與動作品質穩定下來，避免再次拉傷。',
     maintain: '已進入維持期，以穩定出席和不過度疲勞為優先。'
   };
+  if (week.routine) {
+    const cycleWeek = safeRoutineCycleWeek(week);
+    const focus = cycleWeek === 4 ? '本週自動減量到約 78%，硬課拿掉，讓身體吸收前三週。' : cycleWeek === 1 ? '以輕鬆跑與長跑做有氧打底，不排品質課。' : '輕鬆跑為主，保留一堂輕量節奏跑維持速度感。';
+    return `免賽日例行維持（滾動 4 週循環 · 第 ${cycleWeek}/4 週）：${focus} 週報有排定的週次以週報為準。`;
+  }
   if (week.isTaper) {
     return `賽前減量期：${rule.taperWeeks} 週內自動收量，讓比賽前體能回收。`;
   }

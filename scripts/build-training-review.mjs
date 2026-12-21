@@ -424,7 +424,31 @@ function shortRange(start, end) {
   return `${start.slice(5)} ~ ${end.slice(5)}`;
 }
 
-function refreshReviewFromGarmin(review, analyticsRuns, updatedAt, autopilot, missingStepsNote = '') {
+const ROUTINE_CONTINUATION_NOTE = "目前沒有即將到來的賽事，週報菜單已到期；課表頁自動銜接免賽日滾動 4 週例行課表（第 1–3 週有氧維持、第 4 週減量）。";
+const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
+
+// 有沒有還沒到的比賽：教練賽事指令或目標賽日任一個在 asOf 當天或之後就算。
+function hasUpcomingRace(context, asOf) {
+  const directives = Array.isArray(context?.raceDirectives) ? context.raceDirectives : [];
+  const goal = context?.goal && typeof context.goal === "object" ? context.goal : {};
+  const dates = [
+    ...directives.map((item) => item?.date),
+    goal.date, goal.raceDate, goal.targetDate,
+  ].filter((date) => typeof date === "string" && ISO_DATE.test(date));
+  return dates.some((date) => date >= asOf);
+}
+
+// 免賽日例行維持：只有在沒有任何未過期賽事時才成立。還有未來賽事（教練賽事指令
+// 或目標賽日）時，即使舊資料殘留 planMode=routine 也不能把賽事行為壓掉；
+// planMode=race 一律維持舊行為。asOf 不是有效日期時保守視為非例行。
+function reviewUsesRoutinePlan(context, asOf) {
+  if (typeof asOf !== "string" || !ISO_DATE.test(asOf) || Number.isNaN(new Date(`${asOf}T00:00:00Z`).getTime())) return false;
+  if (context?.planMode === "race") return false;
+  if (hasUpcomingRace(context, asOf)) return false;
+  return true;
+}
+
+function refreshReviewFromGarmin(review, analyticsRuns, updatedAt, autopilot, missingStepsNote = '', context) {
   const asOf = /^\d{4}-\d{2}-\d{2}$/.test(updatedAt || '')
     ? updatedAt
     : new Date().toISOString().slice(0, 10);
@@ -439,8 +463,18 @@ function refreshReviewFromGarmin(review, analyticsRuns, updatedAt, autopilot, mi
   // 照做的那份，以及提早寫好的下週那份）。只有真的過期（上一週以前）才清空，
   // 讓前端讀跑者本機的正式課表，而不是把已完成的舊週課表當成教練建議。
   const hasCurrentManualMenu = Boolean(previousMenuStart) && previousMenuStart >= currentStart;
-  return {
+  // 菜單過期且沒有未來賽事：不輸出空白的「依正式課表安排」，而是明確告訴前端與跑者
+  // 本週起銜接滾動 4 週例行課表。有未來賽事時維持原本行為。
+  const routineContext = {
+    raceDirectives: context?.raceDirectives ?? review?.raceDirectives,
+    goal: context?.goal ?? review?.goal,
+    planMode: context?.planMode ?? review?.planMode,
+  };
+  const routineContinuation = !hasCurrentManualMenu && reviewUsesRoutinePlan(routineContext, asOf);
+  const nextRange = shortRange(nextStart, isoDateOffset(nextStart, 6));
+  const refreshed = {
     ...review,
+    ...(routineContinuation ? { planMode: "routine" } : {}),
     updatedAt: asOf,
     week: {
       ...(review?.week || {}),
@@ -455,16 +489,24 @@ function refreshReviewFromGarmin(review, analyticsRuns, updatedAt, autopilot, mi
     },
     nextWeek: {
       ...(review?.nextWeek || {}),
-      label: hasCurrentManualMenu ? review.nextWeek.label : `下週（${shortRange(nextStart, isoDateOffset(nextStart, 6))}）`,
+      label: hasCurrentManualMenu ? review.nextWeek.label : routineContinuation ? `下週（${nextRange}）· 免賽日例行維持` : `下週（${nextRange}）`,
       weekStart: hasCurrentManualMenu ? previousMenuStart : nextStart,
-      targetKm: hasCurrentManualMenu ? review.nextWeek.targetKm : '依正式課表安排',
+      targetKm: hasCurrentManualMenu ? review.nextWeek.targetKm : routineContinuation ? '依滾動 4 週例行課表' : '依正式課表安排',
       menu: hasCurrentManualMenu ? review.nextWeek.menu : [],
       coachNote: hasCurrentManualMenu
         ? [review.nextWeek.coachNote, menuPaceDriftNote(review, analyticsRuns), missingStepsNote].filter(Boolean).join(' ')
-        : autopilot.headline,
+        : routineContinuation
+          ? [ROUTINE_CONTINUATION_NOTE, autopilot.headline].filter(Boolean).join(' ')
+          : autopilot.headline,
       weatherPlan: hasCurrentManualMenu ? review.nextWeek.weatherPlan : '',
+      ...(routineContinuation ? { routine: { mode: "rolling-4-week", since: nextStart } } : {}),
     },
   };
+  // 還有未過期賽事時，舊輸出殘留的 planMode=routine 不可沿用；不是例行銜接週時，
+  // 舊的 nextWeek.routine 標記也要清掉。
+  if (refreshed.planMode === "routine" && hasUpcomingRace(routineContext, asOf)) delete refreshed.planMode;
+  if (!routineContinuation) delete refreshed.nextWeek.routine;
+  return refreshed;
 }
 
 async function resolvePassphrase() {
@@ -638,8 +680,34 @@ function buildRecoverySignals(rows, days = 28) {
     .filter((row) => Object.entries(row).some(([key, value]) => key !== "date" && value !== null));
 }
 
+// 發布前最後把關：明確為賽事模式或仍有未來賽事時，不留任何例行模式殘留。
+function clearStaleRoutineMarkers(review) {
+  if (!review || typeof review !== "object") return review;
+  const asOf = ISO_DATE.test(review.updatedAt || "") ? review.updatedAt : new Date().toISOString().slice(0, 10);
+  if (review.planMode === "race" || hasUpcomingRace(review, asOf)) {
+    if (review.planMode === "routine") delete review.planMode;
+    if (review.nextWeek && typeof review.nextWeek === "object") delete review.nextWeek.routine;
+  }
+  return review;
+}
+
+async function readCoachGoal() {
+  try {
+    const coachGoal = JSON.parse(await readFile(COACH_GOAL_SOURCE, "utf8"));
+    return coachGoal && typeof coachGoal === "object" ? coachGoal : null;
+  } catch {
+    return null;
+  }
+}
+
 async function buildPublishedReview(plaintext) {
   let review = plaintext ? preserveCoachWorkoutSteps(JSON.parse(plaintext)) : null;
+  const coachGoalForMode = await readCoachGoal();
+  const planContext = {
+    raceDirectives: Array.isArray(coachGoalForMode?.raceDirectives) ? coachGoalForMode.raceDirectives : undefined,
+    goal: coachGoalForMode?.goal && typeof coachGoalForMode.goal === "object" ? coachGoalForMode.goal : undefined,
+    planMode: ["race", "routine"].includes(coachGoalForMode?.planMode) ? coachGoalForMode.planMode : undefined,
+  };
   const missingStepsNote = warnMenuWithoutSteps(review);
   await appendJobSummary(missingStepsNote);
   try {
@@ -649,7 +717,7 @@ async function buildPublishedReview(plaintext) {
     const analyticsRuns = mergeAnalyticsRuns(review?.analyticsRuns, buildAnalyticsRuns(activityFeed.activities));
     review = review || buildGarminOnlyReview(analyticsRuns, activityFeed.updatedAt);
     const autopilot = buildGarminAutopilot(analyticsRuns, activityFeed.updatedAt);
-    review = refreshReviewFromGarmin(review, analyticsRuns, activityFeed.updatedAt, autopilot, missingStepsNote);
+    review = refreshReviewFromGarmin(review, analyticsRuns, activityFeed.updatedAt, autopilot, missingStepsNote, planContext);
     review.analyticsUpdatedAt = activityFeed.updatedAt || null;
     review.analyticsStatus = "synced";
     review.analyticsRuns = slimAnalyticsLaps(analyticsRuns);
@@ -691,8 +759,13 @@ async function buildPublishedReview(plaintext) {
       if (coachGoal.currentMetrics && typeof coachGoal.currentMetrics === "object") review.currentMetrics = coachGoal.currentMetrics;
       if (coachGoal.coachRules && typeof coachGoal.coachRules === "object") review.coachRules = coachGoal.coachRules;
       if (Array.isArray(coachGoal.raceDirectives)) review.raceDirectives = coachGoal.raceDirectives;
+      // 教練目標的 planMode=routine 不可在已有未來賽事時回填，否則會蓋過賽事判斷。
+      const reviewAsOf = ISO_DATE.test(review.updatedAt || "") ? review.updatedAt : new Date().toISOString().slice(0, 10);
+      if (coachGoal.planMode === "race") review.planMode = "race";
+      else if (coachGoal.planMode === "routine" && !hasUpcomingRace(review, reviewAsOf)) review.planMode = "routine";
     }
   } catch { /* 沒有 教練目標.json 就沿用週報值 */ }
+  clearStaleRoutineMarkers(review);
   return JSON.stringify(review);
 }
 

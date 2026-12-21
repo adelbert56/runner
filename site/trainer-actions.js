@@ -1697,9 +1697,12 @@ function resumePlan() {
     });
   });
   appData.profile.paused = false;
-  const newTargetDate = new Date(appData.profile.targetDate);
-  newTargetDate.setDate(newTargetDate.getDate() + weeksPaused * 7);
-  appData.profile.targetDate = localDateStr(newTargetDate);
+  // 免賽日例行維持沒有賽日，不能把空字串推算成 NaN 日期。
+  if (appData.profile.targetDate) {
+    const newTargetDate = new Date(appData.profile.targetDate);
+    newTargetDate.setDate(newTargetDate.getDate() + weeksPaused * 7);
+    appData.profile.targetDate = localDateStr(newTargetDate);
+  }
   saveData(appData);
   renderPlanView();
   showView('plan');
@@ -1742,7 +1745,7 @@ function rebuildWeeksFrom(startWeekNum, count) {
       continue;
     }
     const preserved = week.days.filter(day => day.status === 'done' || day.status === 'missed' || day.isMakeup || day.raceReplacementBase);
-    const newDays = buildWeekDays(profile, trainDows, longDow, otherDows, week.targetKm, week.isDeload, week.isTaper, hasInjury, week.weekNum, startDate, week.phase);
+    const newDays = buildWeekDays(profile, trainDows, longDow, otherDows, week.targetKm, week.isDeload, week.isTaper, hasInjury, week.weekNum, startDate, week.phase, week.routine ? { routine: true } : {});
     newDays.forEach(day => {
       const old = preserved.find(item => item.dateStr === day.dateStr);
       if (!old) return;

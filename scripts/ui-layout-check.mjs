@@ -2363,6 +2363,293 @@ async function assertMileageScope(page, viewportName) {
   if (!missing.includes('尚缺完整時間')) throw new Error(`${viewportName}/mileage-scope: missing duration was fabricated`);
   console.log(`OK ${viewportName}/mileage scope and completion progress`);
 }
+// 免賽日例行維持：滾動 4 週引擎、週報優先、舊設定相容與模式切換不遺失資料。
+async function assertRoutinePlan(page, viewportName) {
+  await page.addInitScript(() => { window.__RUNNER_UI_FIXTURE__ = true; });
+  await page.goto(`${baseUrl}trainer.html`, { waitUntil: "domcontentloaded" });
+  await page.waitForSelector("#trainer-hero-shell");
+  const result = await page.evaluate(() => {
+    const today = todayStr();
+    const monday = (offsetWeeks) => { const d = mondayOfWeek(`${today}T00:00:00`); d.setDate(d.getDate() + offsetWeeks * 7); return localDateStr(d); };
+    const base = { goal: "half", planMode: "routine", targetDate: "", targetTime: "", dayState: [2, 1, 0, 1, 0, 1, 0], weeklyKm: 30, routineWeeklyKm: 34, maxLongRunMins: 90, easyPace: "7:00", easyPaceSec: 420, racePaceSec: 357, tempoPaceSec: 368, intervalPaceSec: 348, injuries: ["none"], planVersion: PLAN_SCHEMA_VERSION };
+    const profile = { ...base, generatedAt: `${monday(-5)}T08:00:00` };
+    coachReviewData = { analyticsRuns: [] };
+    appData = { ...createEmptyData(), profile };
+    const allDays = (plan) => plan.flatMap((week) => week.days || []);
+    const contiguous = (plan) => allDays(plan).every((day, index, days) => index === 0 || addDaysToDateStr(days[index - 1].dateStr, 1) === day.dateStr);
+    const finite = (plan) => plan.every((week) => Number.isFinite(week.targetKm) && week.targetKm > 0 && week.days.length === 7 && week.days.every((day) => /^\d{4}-\d{2}-\d{2}$/.test(day.dateStr) && Number.isFinite(Number(day.km || 0))));
+    const growthCapped = (plan) => plan.every((week, index) => index === 0 || week.isDeload || week.targetKm <= plan[index - 1].targetKm * 1.1 + 0.1);
+
+    // (a) 表單驗證：例行模式不填賽日與目標時間可通過；有賽事模式仍會擋。
+    const routineErrors = trainingProfileValidationErrors({ ...base, targetDate: "", targetTime: "" });
+    const raceErrors = trainingProfileValidationErrors({ ...base, planMode: "race", targetDate: "", targetTime: "" });
+
+    // (b) 滾動 4 週：涵蓋本週＋3 週、第 4 週減量、增量 ≤10%、無 NaN、跨年日期連續。
+    const plan = buildPlan(profile);
+    const lastDate = allDays(plan).at(-1).dateStr;
+    const steadyProfile = { ...base, weeklyKm: 34, generatedAt: "2026-11-02T08:00:00" };
+    const steady = buildRoutinePlan(steadyProfile, "2027-02-10");
+    const crossYear = steady.filter((week) => week.days[0].dateStr.startsWith("2026-12") || week.days[0].dateStr.startsWith("2027-01"));
+    const deloadRatios = steady.filter((week) => week.routineCycleWeek === 4).map((week) => week.targetKm / steady[week.weekNum - 2].targetKm);
+
+    // 補齊滾動：只剩前 2 週時自動補到今天＋3 週，日期接續不重疊。
+    appData.plan = plan.slice(0, 2);
+    const extended = extendRoutinePlanHorizon(appData);
+    const extendedOk = appData.plan.length === plan.length && contiguous(appData.plan);
+    const extendedAgain = extendRoutinePlanHorizon(appData);
+
+    // (c) 週報優先：下週有週報菜單時覆蓋該週，下一個例行週依週報量重新夾 10%。
+    const coachStart = monday(1);
+    const coachWeekIndex = appData.plan.findIndex((week) => week.days[0].dateStr === coachStart);
+    const coachDates = [0, 2, 5].map((offset) => addDaysToDateStr(coachStart, offset));
+    coachReviewData = { analyticsRuns: [], nextWeek: { weekStart: coachStart, menu: coachDates.map((date, i) => ({ date, day: ["一", "三", "六"][i], scheduledDow: [1, 3, 6][i], totalKm: 4, plan: `復跑輕鬆跑 4 km`, steps: [] })) } };
+    const materialized = materializeCoachReviewWeek();
+    const coachWeek = appData.plan[coachWeekIndex];
+    const coachDaysKept = coachDates.every((date) => coachWeek.days.find((day) => day.dateStr === date)?.coachPlan?.source === "manual-coach-review");
+    const retargeted = extendRoutinePlanHorizon(appData);
+    const afterCoach = appData.plan[coachWeekIndex + 1];
+    const coachStillKept = coachDates.every((date) => appData.plan[coachWeekIndex].days.find((day) => day.dateStr === date)?.coachPlan?.source === "manual-coach-review");
+    // 週報過期（weekStart 已是上週）：下一週直接銜接例行課表，不會空白。
+    coachReviewData = { analyticsRuns: [], nextWeek: { weekStart: monday(-1), menu: [], targetKm: "依滾動 4 週例行課表" } };
+    const nextRoutineWeek = appData.plan.find((week) => week.days[0].dateStr === monday(2));
+    const noBlankWeek = Boolean(nextRoutineWeek?.routine) && nextRoutineWeek.days.some((day) => day.type !== "rest");
+
+    // (d) 舊設定（沒有 planMode）：照原本賽事邏輯，例行滾動完全不介入。
+    const legacyProfile = { ...base, planMode: undefined, targetDate: addDaysToDateStr(today, 70), targetTime: "2:10:00", generatedAt: `${monday(0)}T08:00:00` };
+    delete legacyProfile.planMode;
+    const legacyPlan = buildPlan(legacyProfile);
+    const legacyData = { profile: legacyProfile, plan: legacyPlan.slice() };
+    const legacyUntouched = !extendRoutinePlanHorizon(legacyData) && legacyData.plan.length === legacyPlan.length && legacyPlan.every((week) => !week.routine) && Boolean(legacyPlan.at(-1)?.isTaper);
+
+    // (e) 模式切換：race → routine → race，賽日與時間一路保留。
+    const raceProfile = { ...base, planMode: "race", targetDate: addDaysToDateStr(today, 84), targetTime: "2:05:00", generatedAt: `${monday(0)}T08:00:00` };
+    appData = { ...createEmptyData(), profile: raceProfile, plan: buildPlan(raceProfile) };
+    renderSetupView();
+    const formHadRace = document.getElementById("f-date").value === raceProfile.targetDate;
+    setPlanMode("routine");
+    const raceFieldsHidden = document.getElementById("race-mode-fields").hidden && !document.getElementById("routine-mode-fields").hidden;
+    const routineButtonEnabled = !document.getElementById("btn-generate").disabled;
+    document.getElementById("f-routine-km").value = "28";
+    const clickPrimary = () => [...document.querySelectorAll("button")].find((btn) => btn.textContent.includes("套用並重排未來課表"))?.click();
+    generateAndShowPlan();
+    clickPrimary();
+    const switched = { ...appData.profile };
+    const switchedPlanRoutine = appData.plan.filter((week) => week.days.some((day) => day.dateStr > today)).every((week) => week.routine);
+    renderPlanView();
+    const heroText = document.getElementById("trainer-hero-shell").innerText;
+    renderSetupView();
+    const formRestored = document.getElementById("f-date").value === raceProfile.targetDate && document.getElementById("f-target-time").value === raceProfile.targetTime && document.getElementById("race-mode-fields").hidden && document.querySelector('#plan-mode-picker [data-plan-mode="routine"]').classList.contains("selected") && document.getElementById("f-routine-km").value === "28";
+    setPlanMode("race");
+    generateAndShowPlan();
+    clickPrimary();
+    const back = { ...appData.profile };
+    const backPlanRace = !appData.plan.some((week) => week.routine && week.days.some((day) => day.dateStr > today)) && Boolean(appData.plan.at(-1)?.isTaper);
+    return {
+      routineErrors, raceErrorCount: raceErrors.length,
+      planWeeks: plan.length, expectedWeeks: routineWeekCount(profile.generatedAt, today), coversLookahead: lastDate >= addDaysToDateStr(monday(3), 6),
+      planContiguous: contiguous(plan), planFinite: finite(plan), planCapped: growthCapped(plan), noInterval: allDays(plan).every((day) => day.type !== "interval"),
+      cycleWeeks: plan.map((week) => week.routineCycleWeek).join(""), deloadFlags: plan.filter((week) => week.isDeload).map((week) => week.routineCycleWeek),
+      steadyFinite: finite(steady), steadyContiguous: contiguous(steady), steadyCapped: growthCapped(steady), crossYearWeeks: crossYear.length, deloadRatios,
+      extended, extendedOk, extendedAgain,
+      materialized, coachDaysKept, retargeted, coachStillKept, coachWeekKm: coachWeek.targetKm, afterCoachKm: afterCoach?.targetKm, afterCoachRoutine: Boolean(afterCoach?.routine), noBlankWeek,
+      legacyUntouched,
+      formHadRace, raceFieldsHidden, routineButtonEnabled, switched, switchedPlanRoutine, heroText, formRestored, back, backPlanRace,
+    };
+  });
+  const problems = [];
+  const expect = (ok, label) => { if (!ok) problems.push(label); };
+  expect(result.routineErrors.length === 0, `routine validation should pass: ${result.routineErrors.join("|")}`);
+  expect(result.raceErrorCount >= 2, "race mode still requires date and time");
+  expect(result.planWeeks === result.expectedWeeks && result.coversLookahead, "routine plan covers this week plus 3 weeks");
+  expect(result.planContiguous && result.planFinite && result.planCapped && result.noInterval, "routine plan is contiguous, finite, growth capped and interval free");
+  expect(result.cycleWeeks.startsWith("1234"), `cycle weeks run 1-4 (${result.cycleWeeks})`);
+  expect(result.deloadFlags.every((cycle) => cycle === 4) && result.deloadFlags.length >= 1, "only cycle week 4 is a deload week");
+  expect(result.steadyFinite && result.steadyContiguous && result.steadyCapped && result.crossYearWeeks >= 8, "rolling weeks cross the year boundary without NaN or gaps");
+  expect(result.deloadRatios.length >= 3 && result.deloadRatios.every((ratio) => ratio >= 0.74 && ratio <= 0.81), `deload weeks are 75-80% (${result.deloadRatios.map((r) => r.toFixed(2)).join(",")})`);
+  expect(result.extended && result.extendedOk && !result.extendedAgain, "horizon extension appends missing weeks once");
+  expect(result.materialized && result.coachDaysKept && result.coachStillKept, "coach review week overrides the routine week and survives rolling");
+  expect(result.afterCoachRoutine && result.afterCoachKm <= result.coachWeekKm * 1.1 + 0.1, `week after coach week is capped at +10% (${result.coachWeekKm} -> ${result.afterCoachKm})`);
+  expect(result.retargeted, "routine week after a lower coach week is re-targeted");
+  expect(result.noBlankWeek, "expired coach menu continues into the routine week");
+  expect(result.legacyUntouched, "legacy profile without planMode keeps race behaviour");
+  expect(result.formHadRace && result.raceFieldsHidden && result.routineButtonEnabled, "setup switches to routine without requiring race fields");
+  expect(result.switched.planMode === "routine" && result.switched.targetDate === "" && result.switched.raceDraft?.targetDate && result.switched.routineWeeklyKm === 28 && result.switchedPlanRoutine, `switch to routine stores race draft (${JSON.stringify(result.switched.raceDraft)})`);
+  expect(result.heroText.includes("免賽日例行維持（滾動 4 週循環"), `hero shows routine status (${result.heroText})`);
+  expect(result.formRestored, "routine setup form keeps the previous race fields");
+  expect(result.back.planMode === "race" && result.back.targetDate === result.switched.raceDraft?.targetDate && result.back.targetTime === "2:05:00" && result.backPlanRace, "switching back restores the race goal and race plan");
+  if (problems.length) throw new Error(`${viewportName}/routine-plan: ${problems.join("; ")}`);
+  console.log(`OK ${viewportName}/routine 4-week plan, coach priority, legacy profile and mode switching`);
+}
+// 紅隊第 1 輪回歸：保護降載只降不升、全休／低量復跑不破上限、切模式保留視窗外鎖定課程、週次跳脫。
+async function assertRoutineSafetyRegressions(page, viewportName) {
+  await page.addInitScript(() => { window.__RUNNER_UI_FIXTURE__ = true; });
+  await page.goto(`${baseUrl}trainer.html`, { waitUntil: "domcontentloaded" });
+  await page.waitForSelector("#trainer-hero-shell");
+  const result = await page.evaluate(() => {
+    const today = todayStr();
+    const monday = (offsetWeeks) => { const d = mondayOfWeek(`${today}T00:00:00`); d.setDate(d.getDate() + offsetWeeks * 7); return localDateStr(d); };
+    const base = { goal: "half", planMode: "routine", targetDate: "", targetTime: "", dayState: [2, 1, 0, 1, 0, 1, 0], weeklyKm: 30, routineWeeklyKm: 30, maxLongRunMins: 90, easyPace: "7:00", easyPaceSec: 420, racePaceSec: 357, tempoPaceSec: 368, intervalPaceSec: 348, injuries: ["none"], planVersion: PLAN_SCHEMA_VERSION, generatedAt: `${monday(-6)}T08:00:00` };
+    coachReviewData = { analyticsRuns: [] };
+    appData = { ...createEmptyData(), profile: { ...base } };
+    appData.plan = buildPlan(appData.profile);
+    const futureIndex = appData.plan.findIndex((week) => week.days[0].dateStr === monday(2));
+
+    // P1-1：週評估已把未來週降到 19.5 km，重新開啟不可被調回。
+    const protectedWeek = appData.plan[futureIndex];
+    protectedWeek.targetKm = 19.5;
+    protectedWeek.isDeload = true;
+    protectedWeek.planningNote = "週評估：疲勞偏高，先降載";
+    protectedWeek.checkinAdjustment = { factor: 0.7, source: "checkin" };
+    appData.plan[futureIndex - 1].targetKm = 27.9;
+    const p11Changed = extendRoutinePlanHorizon(appData);
+    const p11Week = appData.plan[futureIndex];
+    const p11 = { changed: p11Changed, km: p11Week.targetKm, deload: p11Week.isDeload, note: p11Week.planningNote, marker: p11Week.checkinAdjustment?.source, nextKm: appData.plan[futureIndex + 1]?.targetKm };
+
+    // P1-2：前一週全休 0 km，下一週不可直接排回 27.9 km；2 km 復跑週後不可超過 2.2 km。
+    appData.profile = { ...base };
+    appData.plan = buildPlan(appData.profile);
+    appData.plan[futureIndex - 1].targetKm = 0;
+    appData.plan[futureIndex].targetKm = 27.9;
+    extendRoutinePlanHorizon(appData);
+    const afterRestKm = appData.plan[futureIndex].targetKm;
+    appData.plan = buildPlan(appData.profile);
+    appData.plan[futureIndex - 1].targetKm = 2;
+    appData.plan[futureIndex].targetKm = 27.9;
+    extendRoutinePlanHorizon(appData);
+    const afterLowKm = appData.plan[futureIndex].targetKm;
+    const afterLowNextKm = appData.plan[futureIndex + 1]?.targetKm;
+
+    // P1-3：賽事課表在例行視窗之外有教練鎖定與賽事整合課程，切成例行模式不可丟失。
+    const raceProfile = { ...base, planMode: "race", targetDate: addDaysToDateStr(today, 90), targetTime: "2:05:00", generatedAt: `${monday(0)}T08:00:00` };
+    appData = { ...createEmptyData(), profile: raceProfile, plan: buildPlan(raceProfile) };
+    const lockedCoachDate = addDaysToDateStr(monday(8), 2);
+    const lockedRaceDate = addDaysToDateStr(monday(10), 6);
+    appData.plan.flatMap((week) => week.days).forEach((day) => {
+      if (day.dateStr === lockedCoachDate) Object.assign(day, { type: "easy", km: 6, task: "教練鎖定課", coachPlan: { source: "manual-coach-review", locked: true } });
+      if (day.dateStr === lockedRaceDate) Object.assign(day, { type: "race", km: 10, task: "已報名賽事", raceReplacement: "race", raceReplacementBase: { type: "long", km: 12 } });
+    });
+    renderSetupView();
+    setPlanMode("routine");
+    generateAndShowPlan();
+    [...document.querySelectorAll("button")].find((btn) => btn.textContent.includes("套用並重排未來課表"))?.click();
+    const daysAfterSwitch = appData.plan.flatMap((week) => week.days || []);
+    const coachKept = daysAfterSwitch.find((day) => day.dateStr === lockedCoachDate);
+    const raceKept = daysAfterSwitch.find((day) => day.dateStr === lockedRaceDate);
+    const contiguous = daysAfterSwitch.every((day, index, days) => index === 0 || addDaysToDateStr(days[index - 1].dateStr, 1) === day.dateStr);
+    const p13 = { mode: appData.profile.planMode, coach: coachKept?.coachPlan?.source, coachTask: coachKept?.task, race: raceKept?.raceReplacement, raceBase: raceKept?.raceReplacementBase?.type, contiguous, finite: appData.plan.every((week) => Number.isFinite(Number(week.targetKm))) };
+
+    // P1-4：localStorage 被竄改的 routineCycleWeek 不可進 innerHTML。
+    window.__routineXss = 0;
+    appData = { ...createEmptyData(), profile: { ...base } };
+    appData.plan = buildPlan(appData.profile);
+    appData.plan.forEach((week) => { week.routineCycleWeek = '<img src=x onerror="window.__routineXss=1">'; });
+    renderPlanView();
+    const hero = document.getElementById("trainer-hero-shell");
+    const badges = [...document.querySelectorAll(".week-flag-badge.is-routine")].map((node) => node.textContent);
+    const p14 = { heroImg: hero.querySelectorAll("img").length, heroText: hero.innerText, badgeImg: document.querySelectorAll(".week-flag-badge.is-routine img").length, badges };
+    return { p11, afterRestKm, afterLowKm, afterLowNextKm, p13, p14 };
+  });
+  await page.waitForTimeout(50);
+  const xss = await page.evaluate(() => window.__routineXss);
+  const problems = [];
+  const expect = (ok, label) => { if (!ok) problems.push(`${label} ${JSON.stringify(result)}`); };
+  expect((result.p11.nextKm === undefined || result.p11.nextKm <= 19.5 * 1.1 + 1e-9) && result.p11.km === 19.5 && result.p11.deload && result.p11.note.includes("週評估") && result.p11.marker === "checkin", "P1-1 a protected deload week is never raised back");
+  expect(result.afterRestKm <= 15 && result.afterRestKm > 0, "P1-2 a week after a full rest week restarts conservatively");
+  expect(result.afterLowKm <= 2.2 && result.afterLowKm > 0 && (result.afterLowNextKm === undefined || result.afterLowNextKm <= result.afterLowKm * 1.1 + 1e-9), "P1-2 a 2 km comeback week never jumps past +10%");
+  expect(result.p13.mode === "routine" && result.p13.coach === "manual-coach-review" && result.p13.coachTask === "教練鎖定課" && result.p13.race === "race" && result.p13.raceBase === "long" && result.p13.contiguous && result.p13.finite, "P1-3 locked courses outside the new routine window are kept");
+  expect(xss === 0 && result.p14.heroImg === 0 && result.p14.badgeImg === 0 && /第 [1-4]\/4 週/.test(result.p14.heroText) && result.p14.badges.every((text) => /例行維持 [1-4]\/4/.test(text)), "P1-4 a tampered cycle week is validated and escaped");
+  if (problems.length) throw new Error(`${viewportName}/routine-safety: ${problems.join("; ")}`);
+  console.log(`OK ${viewportName}/routine safety regressions (protected deload, rest restart, locked courses, escaped cycle week)`);
+}
+// 第 2 輪：低量週的每日里程與 Garmin 距離合計都不能超過週安全上限；無效錨點正規化後續排。
+async function assertRoutineDailyVolumeCap(page, viewportName) {
+  await page.addInitScript(() => { window.__RUNNER_UI_FIXTURE__ = true; });
+  await page.goto(`${baseUrl}trainer.html`, { waitUntil: "domcontentloaded" });
+  await page.waitForSelector("#trainer-hero-shell");
+  const result = await page.evaluate(() => {
+    const today = todayStr();
+    const monday = (offsetWeeks) => { const d = mondayOfWeek(`${today}T00:00:00`); d.setDate(d.getDate() + offsetWeeks * 7); return localDateStr(d); };
+    // 半馬、每週 4 跑（含長跑）、無傷；與審查的合成案例相同。
+    const profile = { goal: "half", planMode: "routine", targetDate: "", targetTime: "", dayState: [2, 1, 0, 1, 0, 1, 0], weeklyKm: 30, routineWeeklyKm: 30, maxLongRunMins: 90, easyPace: "7:00", easyPaceSec: 420, racePaceSec: 357, tempoPaceSec: 368, intervalPaceSec: 348, injuries: ["none"], planVersion: PLAN_SCHEMA_VERSION, generatedAt: `${monday(-6)}T08:00:00` };
+    coachReviewData = { analyticsRuns: [] };
+    appData = { ...createEmptyData(), profile };
+    const stepMeters = (steps) => (steps || []).reduce((sum, step) => sum
+      + (step?.end?.type === "distance" ? Number(step.end.value) || 0 : 0)
+      + (step?.kind === "repeat" ? Math.max(1, Number(step.repetitions) || 1) * stepMeters(step.children) : 0), 0);
+    const summarize = (week) => {
+      const runs = week.days.filter((day) => day.type !== "rest");
+      return {
+        targetKm: week.targetKm,
+        dailyKm: Math.round(runs.reduce((sum, day) => sum + (Number(day.km) || 0), 0) * 100) / 100,
+        garminKm: Math.round(runs.reduce((sum, day) => sum + stepMeters(day.workoutStructure), 0) / 10) / 100,
+        runs: runs.length,
+        perDayGarminOk: runs.every((day) => stepMeters(day.workoutStructure) / 1000 <= Number(day.km) + 0.05),
+        finite: week.days.length === 7 && runs.every((day) => Number.isFinite(Number(day.km)) && Number(day.km) > 0),
+      };
+    };
+    // 週次 6 = 循環第 2 週、週次 8 = 循環第 4 週（減量）。
+    const comeback = summarize(buildRoutineWeek(profile, 6, 2, {}));
+    const deload = summarize(buildRoutineWeek(profile, 8, 2, {}));
+    const afterRest = summarize(buildRoutineWeek(profile, 7, 0, {}));
+    // 校準與重建走同一個 buildWeekDays 路徑，也要受上限保護。
+    const { longDow, trainDows, otherDows } = routineTrainingDays(profile);
+    const rebuilt = summarize({ targetKm: 2.2, days: buildWeekDays(profile, trainDows, longDow, otherDows, 2.2, false, false, false, 6, new Date(profile.generatedAt), "maintain", { routine: true }) });
+
+    // 無效 generatedAt：以既有課表第一週的週一正規化並回寫，然後照常續排。
+    const plan = buildPlan(profile);
+    const broken = { profile: { ...profile, generatedAt: "not-a-date" }, plan: plan.slice(0, 2) };
+    const anchorChanged = extendRoutinePlanHorizon(broken);
+    const anchorDays = broken.plan.flatMap((week) => week.days);
+    const anchor = {
+      changed: anchorChanged,
+      generatedAt: broken.profile.generatedAt,
+      expectedMonday: plan[0].days[0].dateStr,
+      weeks: broken.plan.length,
+      expectedWeeks: plan.length,
+      contiguous: anchorDays.every((day, index) => index === 0 || addDaysToDateStr(anchorDays[index - 1].dateStr, 1) === day.dateStr),
+    };
+    const emptyBroken = { profile: { ...profile, generatedAt: "" }, plan: [] };
+    extendRoutinePlanHorizon(emptyBroken);
+    const emptyAnchor = { generatedAt: emptyBroken.profile.generatedAt, weeks: emptyBroken.plan.length, first: emptyBroken.plan[0]?.days?.[0]?.dateStr, expected: monday(0) };
+    // 第 3 輪 (1)：全馬第 7 週、前週 57.3、每週 6 跑：週目標 63.0，巡航 9.5 km 不可拆成 2×4.8。
+    const fullProfile = { ...profile, goal: "full", weeklyKm: 70, routineWeeklyKm: 70, dayState: [2, 1, 1, 1, 1, 1, 0], easyPaceSec: 420, maxLongRunMins: 90 };
+    const fullWeekRaw = buildRoutineWeek(fullProfile, 7, 57.3, {});
+    const fullWeek = summarize(fullWeekRaw);
+    const cruiseSplit = buildWorkoutContent("tempo", 9.5, fullProfile, "maintain", 7, false, false, "cruise", "巡航節奏主課").steps.find((step) => step.title === "主課")?.dose;
+
+    // 第 3 輪 (2)：舊版存檔的未動例行週，targetKm 2.2 但每日課卡實排超量；重開後收斂。
+    appData = { ...createEmptyData(), profile: { ...profile } };
+    appData.plan = buildPlan(appData.profile);
+    const staleIndex = appData.plan.findIndex((week) => week.days[0].dateStr === monday(2));
+    const { longDow: sLong, trainDows: sTrain, otherDows: sOther } = routineTrainingDays(profile);
+    appData.plan[staleIndex - 1].targetKm = 2;
+    appData.plan[staleIndex].targetKm = 2.2;
+    appData.plan[staleIndex].isDeload = false;
+    appData.plan[staleIndex].planningNote = "舊版存檔";
+    appData.plan[staleIndex].days = buildWeekDays(profile, sTrain, sLong, sOther, 2.2, false, false, false, appData.plan[staleIndex].weekNum, new Date(profile.generatedAt), "maintain", {});
+    const staleBefore = summarize(appData.plan[staleIndex]);
+    const staleChanged = extendRoutinePlanHorizon(appData);
+    const staleAfter = summarize(appData.plan[staleIndex]);
+    const staleWeek = { changed: staleChanged, before: staleBefore, after: staleAfter, note: appData.plan[staleIndex].planningNote, targetKm: appData.plan[staleIndex].targetKm };
+    return { comeback, deload, afterRest, rebuilt, anchor, emptyAnchor, fullWeek, cruiseSplit, staleWeek };
+  });
+  const problems = [];
+  const expect = (ok, label) => { if (!ok) problems.push(`${label} ${JSON.stringify(result)}`); };
+  for (const [name, week, cap] of [["2 km -> 2.2", result.comeback, 2.2], ["deload 1.6", result.deload, 1.6], ["full rest -> 15", result.afterRest, 15], ["rebuild 2.2", result.rebuilt, 2.2]]) {
+    expect(week.targetKm <= cap + 1e-9, `${name}: weekly target within cap`);
+    expect(week.dailyKm <= week.targetKm + 1e-9 && week.dailyKm > 0, `${name}: daily km total <= weekly target`);
+    expect(week.garminKm <= week.targetKm + 1e-9 && week.perDayGarminOk, `${name}: Garmin step distance <= weekly target`);
+    expect(week.finite, `${name}: finite positive day distances`);
+  }
+  expect(result.deload.runs === 1, "deload 1.6: a single run instead of four tiny runs");
+  expect(Math.abs(result.fullWeek.targetKm - 63) < 1e-9 && result.fullWeek.dailyKm <= 63 + 1e-9 && result.fullWeek.garminKm <= 63 + 1e-9 && result.fullWeek.perDayGarminOk, "round 3 full marathon week 7: Garmin step total stays within 63.0 km");
+  expect(result.cruiseSplit === "2×4.7 km", "round 3 a 9.5 km cruise session splits into 2×4.7 km, not 2×4.8 km");
+  expect(result.staleWeek.before.dailyKm > 2.2 && result.staleWeek.changed && result.staleWeek.after.dailyKm <= 2.2 + 1e-9 && result.staleWeek.after.garminKm <= 2.2 + 1e-9 && result.staleWeek.targetKm === 2.2 && result.staleWeek.note === "舊版存檔", "round 3 an untouched saved week with targetKm 2.2 but over-scheduled days is re-capped on reopen");
+  expect(result.anchor.changed && result.anchor.generatedAt === `${result.anchor.expectedMonday}T00:00:00` && result.anchor.weeks === result.anchor.expectedWeeks && result.anchor.contiguous, "invalid generatedAt is normalized to the plan Monday and the horizon keeps rolling");
+  expect(result.emptyAnchor.generatedAt === `${result.emptyAnchor.expected}T00:00:00` && result.emptyAnchor.weeks === 4 && result.emptyAnchor.first === result.emptyAnchor.expected, "an empty plan with an invalid anchor starts from this Monday");
+  if (problems.length) throw new Error(`${viewportName}/routine-daily-cap: ${problems.join("; ")}`);
+  console.log(`OK ${viewportName}/routine daily km and Garmin distance stay within the weekly cap; invalid anchor keeps rolling`);
+}
 // 今日摘要：休息日要能跨週開到下一堂；人在別週時，今天仍是真正的今天。
 async function assertTodayTraining(page, viewportName) {
   await page.addInitScript(() => { window.__RUNNER_UI_FIXTURE__ = true; });
@@ -2446,6 +2733,12 @@ try {
     await assertTrainerReport(page, viewport.name);
 
     await assertTodayTraining(page, viewport.name);
+
+    await assertRoutinePlan(page, viewport.name);
+
+    await assertRoutineSafetyRegressions(page, viewport.name);
+
+    await assertRoutineDailyVolumeCap(page, viewport.name);
 
     await assertRegistrationHero(page, viewport.name);
 
