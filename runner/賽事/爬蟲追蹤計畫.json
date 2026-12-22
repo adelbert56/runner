@@ -10,9 +10,9 @@
     "tracking": {
       "status": "due_now",
       "status_label": "現在該重爬",
-      "next_check_date": "2026-12-17",
+      "next_check_date": "2026-12-22",
       "cadence": "weekly",
-      "reason": "距離賽事 94 天且開報日未知，應每週追蹤報名頁是否釋出。"
+      "reason": "距離賽事 89 天且開報日未知，應每週追蹤報名頁是否釋出。"
     },
     "missing": [
       "official_registration_link",
@@ -42,7 +42,7 @@
     "tracking": {
       "status": "archive_gap",
       "status_label": "賽事已過，低頻補齊",
-      "next_check_date": "2026-12-17",
+      "next_check_date": "2026-12-22",
       "cadence": "manual",
       "reason": "賽事已過但仍缺：官方報名連結、開報時間、報名截止時間、各距離開跑時間、費用、名額。除非要補歷史資料，優先度較低。"
     },
@@ -71,11 +71,11 @@
     "is_official_direct": false,
     "priority_score": 14,
     "tracking": {
-      "status": "monitor_monthly",
-      "status_label": "每月追蹤",
-      "next_check_date": "2027-01-01",
-      "cadence": "monthly_1_15",
-      "reason": "距離賽事 121 天，可能尚未釋出完整資訊，先固定每月 1 號與 15 號檢查。"
+      "status": "due_now",
+      "status_label": "現在該重爬",
+      "next_check_date": "2026-12-22",
+      "cadence": "weekly",
+      "reason": "距離賽事 116 天且開報日未知，應每週追蹤報名頁是否釋出。"
     },
     "missing": [
       "official_registration_link",
@@ -106,7 +106,7 @@
       "status_label": "未來再查",
       "next_check_date": "2027-06-07",
       "cadence": "future",
-      "reason": "距離賽事 353 天，先排到賽前約 180 天再追。"
+      "reason": "距離賽事 348 天，先排到賽前約 180 天再追。"
     },
     "missing": [
       "official_registration_link",
@@ -125,37 +125,6 @@
     }
   },
   {
-    "race_id": "c31e11de-82d9-4ef2-8645-3d44f08339a3",
-    "race_name": "元宵節一起追火星～太空漫步 3–5K",
-    "race_date": "2026-02-20",
-    "race_county": "臺中市",
-    "source_platform": "運動筆記",
-    "is_official_direct": true,
-    "priority_score": 10,
-    "tracking": {
-      "status": "archive_gap",
-      "status_label": "賽事已過，低頻補齊",
-      "next_check_date": "2026-12-17",
-      "cadence": "manual",
-      "reason": "賽事已過但仍缺：精確地點、各距離開跑時間、主辦單位、費用、名額、資料查證時間。除非要補歷史資料，優先度較低。"
-    },
-    "missing": [
-      "precise_location",
-      "start_times",
-      "organizer",
-      "fees",
-      "quota",
-      "verified_at"
-    ],
-    "current_links": {
-      "registration_link": "",
-      "official_event_url": "https://script.google.com/macros/s/AKfycbwPzouu5qdvAhcm7_hnwIaR7djllg8kDUb8mqn_303Xv-Xkr2mVwe9R0mtCCQByeBLASw/exec",
-      "detail_url": "https://running.biji.co/index.php?q=competition&act=info&cid=13286&subtitle=+%E5%85%83%E5%AE%B5%E7%AF%80%E4%B8%80%E8%B5%B7%E8%BF%BD%E7%81%AB%E6%98%9F%EF%BD%9E%E5%A4%AA%E7%A9%BA%E6%BC%AB%E6%AD%A5+3%E2%80%935K",
-      "source_registration_link": "https://running.biji.co/index.php?q=member&act=form_comp_record&cid=13286",
-      "facebook_search_url": "https://www.facebook.com/search/top?q=%E5%85%83%E5%AE%B5%E7%AF%80%E4%B8%80%E8%B5%B7%E8%BF%BD%E7%81%AB%E6%98%9F%EF%BD%9E%E5%A4%AA%E7%A9%BA%E6%BC%AB%E6%AD%A5%203%E2%80%935K"
-    }
-  },
-  {
     "race_id": "2480553b-d633-48a0-8b65-3da5adeed5db",
     "race_name": "2026 濁水溪紫金馬拉松-花城竹山站",
     "race_date": "2026-12-13",
@@ -166,7 +135,7 @@
     "tracking": {
       "status": "archive_gap",
       "status_label": "賽事已過，低頻補齊",
-      "next_check_date": "2026-12-17",
+      "next_check_date": "2026-12-22",
       "cadence": "manual",
       "reason": "賽事已過但仍缺：開報時間、報名截止時間、各距離開跑時間、費用、名額。除非要補歷史資料，優先度較低。"
     },
@@ -196,7 +165,7 @@
     "tracking": {
       "status": "archive_gap",
       "status_label": "賽事已過，低頻補齊",
-      "next_check_date": "2026-12-17",
+      "next_check_date": "2026-12-22",
       "cadence": "manual",
       "reason": "賽事已過但仍缺：開報時間、報名截止時間。除非要補歷史資料，優先度較低。"
     },
@@ -223,7 +192,7 @@
     "tracking": {
       "status": "archive_gap",
       "status_label": "賽事已過，低頻補齊",
-      "next_check_date": "2026-12-17",
+      "next_check_date": "2026-12-22",
       "cadence": "manual",
       "reason": "賽事已過但仍缺：官方報名連結。除非要補歷史資料，優先度較低。"
     },
@@ -249,7 +218,7 @@
     "tracking": {
       "status": "archive_gap",
       "status_label": "賽事已過，低頻補齊",
-      "next_check_date": "2026-12-17",
+      "next_check_date": "2026-12-22",
       "cadence": "manual",
       "reason": "賽事已過但仍缺：各距離開跑時間、費用、名額。除非要補歷史資料，優先度較低。"
     },
@@ -267,6 +236,34 @@
     }
   },
   {
+    "race_id": "c31e11de-82d9-4ef2-8645-3d44f08339a3",
+    "race_name": "元宵節一起追火星～太空漫步 3–5K",
+    "race_date": "2027-02-20",
+    "race_county": "臺中市",
+    "source_platform": "運動筆記",
+    "is_official_direct": true,
+    "priority_score": 3,
+    "tracking": {
+      "status": "due_now",
+      "status_label": "現在該重爬",
+      "next_check_date": "2026-12-22",
+      "cadence": "every_3_days",
+      "reason": "開報窗口已到，應重爬官方報名、地點、主辦、費用與名額。缺：各距離開跑時間、費用、名額。"
+    },
+    "missing": [
+      "start_times",
+      "fees",
+      "quota"
+    ],
+    "current_links": {
+      "registration_link": "",
+      "official_event_url": "https://script.google.com/macros/s/AKfycbwPzouu5qdvAhcm7_hnwIaR7djllg8kDUb8mqn_303Xv-Xkr2mVwe9R0mtCCQByeBLASw/exec",
+      "detail_url": "https://running.biji.co/index.php?q=competition&act=info&cid=13286&subtitle=+%E5%85%83%E5%AE%B5%E7%AF%80%E4%B8%80%E8%B5%B7%E8%BF%BD%E7%81%AB%E6%98%9F%EF%BD%9E%E5%A4%AA%E7%A9%BA%E6%BC%AB%E6%AD%A5+3%E2%80%935K",
+      "source_registration_link": "https://running.biji.co/index.php?q=member&act=form_comp_record&cid=13286",
+      "facebook_search_url": "https://www.facebook.com/search/top?q=%E5%85%83%E5%AE%B5%E7%AF%80%E4%B8%80%E8%B5%B7%E8%BF%BD%E7%81%AB%E6%98%9F%EF%BD%9E%E5%A4%AA%E7%A9%BA%E6%BC%AB%E6%AD%A5%203%E2%80%935K"
+    }
+  },
+  {
     "race_id": "05ba6ee1-ec97-495b-bb09-b1987340be7a",
     "race_name": "7th CRUFU RUN 夸父追日跨夜接力賽-西臺灣站",
     "race_date": "2026-09-19",
@@ -277,7 +274,7 @@
     "tracking": {
       "status": "archive_gap",
       "status_label": "賽事已過，低頻補齊",
-      "next_check_date": "2026-12-17",
+      "next_check_date": "2026-12-22",
       "cadence": "manual",
       "reason": "賽事已過但仍缺：各距離開跑時間、費用。除非要補歷史資料，優先度較低。"
     },
@@ -302,11 +299,11 @@
     "is_official_direct": true,
     "priority_score": 2,
     "tracking": {
-      "status": "pre_race_recheck",
-      "status_label": "賽前 14 天複查",
-      "next_check_date": "2026-12-17",
-      "cadence": "every_3_days_until_race",
-      "reason": "距離賽事 2 天，賽前兩週需重查公告、起跑時間、場地、交通與停辦異動。仍缺：各距離開跑時間、名額。"
+      "status": "archive_gap",
+      "status_label": "賽事已過，低頻補齊",
+      "next_check_date": "2026-12-22",
+      "cadence": "manual",
+      "reason": "賽事已過但仍缺：各距離開跑時間、名額。除非要補歷史資料，優先度較低。"
     },
     "missing": [
       "start_times",
@@ -331,7 +328,7 @@
     "tracking": {
       "status": "archive_gap",
       "status_label": "賽事已過，低頻補齊",
-      "next_check_date": "2026-12-17",
+      "next_check_date": "2026-12-22",
       "cadence": "manual",
       "reason": "賽事已過但仍缺：各距離開跑時間。除非要補歷史資料，優先度較低。"
     },
@@ -357,7 +354,7 @@
     "tracking": {
       "status": "archive_gap",
       "status_label": "賽事已過，低頻補齊",
-      "next_check_date": "2026-12-17",
+      "next_check_date": "2026-12-22",
       "cadence": "manual",
       "reason": "賽事已過但仍缺：各距離開跑時間。除非要補歷史資料，優先度較低。"
     },
@@ -383,7 +380,7 @@
     "tracking": {
       "status": "archive_gap",
       "status_label": "賽事已過，低頻補齊",
-      "next_check_date": "2026-12-17",
+      "next_check_date": "2026-12-22",
       "cadence": "manual",
       "reason": "賽事已過但仍缺：名額。除非要補歷史資料，優先度較低。"
     },
@@ -409,7 +406,7 @@
     "tracking": {
       "status": "archive_gap",
       "status_label": "賽事已過，低頻補齊",
-      "next_check_date": "2026-12-17",
+      "next_check_date": "2026-12-22",
       "cadence": "manual",
       "reason": "賽事已過但仍缺：名額。除非要補歷史資料，優先度較低。"
     },
@@ -435,7 +432,7 @@
     "tracking": {
       "status": "archive_gap",
       "status_label": "賽事已過，低頻補齊",
-      "next_check_date": "2026-12-17",
+      "next_check_date": "2026-12-22",
       "cadence": "manual",
       "reason": "賽事已過但仍缺：名額。除非要補歷史資料，優先度較低。"
     },
@@ -461,7 +458,7 @@
     "tracking": {
       "status": "archive_gap",
       "status_label": "賽事已過，低頻補齊",
-      "next_check_date": "2026-12-17",
+      "next_check_date": "2026-12-22",
       "cadence": "manual",
       "reason": "賽事已過但仍缺：名額。除非要補歷史資料，優先度較低。"
     },
@@ -487,7 +484,7 @@
     "tracking": {
       "status": "archive_gap",
       "status_label": "賽事已過，低頻補齊",
-      "next_check_date": "2026-12-17",
+      "next_check_date": "2026-12-22",
       "cadence": "manual",
       "reason": "賽事已過但仍缺：各距離開跑時間。除非要補歷史資料，優先度較低。"
     },
@@ -513,7 +510,7 @@
     "tracking": {
       "status": "archive_gap",
       "status_label": "賽事已過，低頻補齊",
-      "next_check_date": "2026-12-17",
+      "next_check_date": "2026-12-22",
       "cadence": "manual",
       "reason": "賽事已過但仍缺：名額。除非要補歷史資料，優先度較低。"
     },
@@ -539,7 +536,7 @@
     "tracking": {
       "status": "archive_gap",
       "status_label": "賽事已過，低頻補齊",
-      "next_check_date": "2026-12-17",
+      "next_check_date": "2026-12-22",
       "cadence": "manual",
       "reason": "賽事已過但仍缺：名額。除非要補歷史資料，優先度較低。"
     },
@@ -565,9 +562,9 @@
     "tracking": {
       "status": "pre_race_recheck",
       "status_label": "賽前 14 天複查",
-      "next_check_date": "2026-12-17",
+      "next_check_date": "2026-12-22",
       "cadence": "every_3_days_until_race",
-      "reason": "距離賽事 9 天，賽前兩週需重查公告、起跑時間、場地、交通與停辦異動。仍缺：名額。"
+      "reason": "距離賽事 4 天，賽前兩週需重查公告、起跑時間、場地、交通與停辦異動。仍缺：名額。"
     },
     "missing": [
       "quota"
@@ -591,7 +588,7 @@
     "tracking": {
       "status": "closed_gap",
       "status_label": "已截止，低頻補齊",
-      "next_check_date": "2026-12-17",
+      "next_check_date": "2026-12-22",
       "cadence": "manual",
       "reason": "報名已截止但仍缺：名額。保留供歷史資料補齊。"
     },
@@ -617,7 +614,7 @@
     "tracking": {
       "status": "closed_gap",
       "status_label": "已截止，低頻補齊",
-      "next_check_date": "2026-12-17",
+      "next_check_date": "2026-12-22",
       "cadence": "manual",
       "reason": "報名已截止但仍缺：名額。保留供歷史資料補齊。"
     },
@@ -633,6 +630,58 @@
     }
   },
   {
+    "race_id": "f81a94df-8bb7-4d02-be41-db21933f81fb",
+    "race_name": "116年臺中市體育總會理事長盃北區路跑嘉年華",
+    "race_date": "2027-03-13",
+    "race_county": "臺中市",
+    "source_platform": "Focusline、運動筆記",
+    "is_official_direct": true,
+    "priority_score": 1,
+    "tracking": {
+      "status": "due_now",
+      "status_label": "現在該重爬",
+      "next_check_date": "2026-12-22",
+      "cadence": "every_3_days",
+      "reason": "開報窗口已到，應重爬官方報名、地點、主辦、費用與名額。缺：名額。"
+    },
+    "missing": [
+      "quota"
+    ],
+    "current_links": {
+      "registration_link": "https://www.focusline.com.tw/270417JY/personal",
+      "official_event_url": "https://www.focusline.com.tw/270417JY",
+      "detail_url": "https://running.biji.co/index.php?q=competition&act=info&cid=13305&subtitle=116%E5%B9%B4%E8%87%BA%E4%B8%AD%E5%B8%82%E9%AB%94%E8%82%B2%E7%B8%BD%E6%9C%83%E7%90%86%E4%BA%8B%E9%95%B7%E7%9B%83%E5%8C%97%E5%8D%80%E8%B7%AF%E8%B7%91%E5%98%89%E5%B9%B4%E8%8F%AF",
+      "source_registration_link": "https://running.biji.co/index.php?q=member&act=form_comp_record&cid=13305",
+      "facebook_search_url": "https://www.facebook.com/search/top?q=116%E5%B9%B4%E8%87%BA%E4%B8%AD%E5%B8%82%E9%AB%94%E8%82%B2%E7%B8%BD%E6%9C%83%E7%90%86%E4%BA%8B%E9%95%B7%E7%9B%83%E5%8C%97%E5%8D%80%E8%B7%AF%E8%B7%91%E5%98%89%E5%B9%B4%E8%8F%AF"
+    }
+  },
+  {
+    "race_id": "3b01b99e-632a-409e-b802-f5c567afddc7",
+    "race_name": "2027 鄉鎮之美公益馬拉松—臺中大里場",
+    "race_date": "2027-03-13",
+    "race_county": "臺中市",
+    "source_platform": "Focusline、運動筆記",
+    "is_official_direct": true,
+    "priority_score": 1,
+    "tracking": {
+      "status": "due_now",
+      "status_label": "現在該重爬",
+      "next_check_date": "2026-12-22",
+      "cadence": "every_3_days",
+      "reason": "開報窗口已到，應重爬官方報名、地點、主辦、費用與名額。缺：名額。"
+    },
+    "missing": [
+      "quota"
+    ],
+    "current_links": {
+      "registration_link": "https://www.focusline.com.tw/270313KC/personal",
+      "official_event_url": "https://www.focusline.com.tw/270313KC",
+      "detail_url": "https://running.biji.co/index.php?q=competition&act=info&cid=13304&subtitle=2027%E9%84%89%E9%8E%AE%E4%B9%8B%E7%BE%8E%E5%85%AC%E7%9B%8A%E9%A6%AC%E6%8B%89%E6%9D%BE%E2%80%94%E8%87%BA%E4%B8%AD%E5%A4%A7%E9%87%8C%E5%A0%B4",
+      "source_registration_link": "https://running.biji.co/index.php?q=member&act=form_comp_record&cid=13304",
+      "facebook_search_url": "https://www.facebook.com/search/top?q=2027%E9%84%89%E9%8E%AE%E4%B9%8B%E7%BE%8E%E5%85%AC%E7%9B%8A%E9%A6%AC%E6%8B%89%E6%9D%BE%E2%80%94%E8%87%BA%E4%B8%AD%E5%A4%A7%E9%87%8C%E5%A0%B4"
+    }
+  },
+  {
     "race_id": "05ea484a-216e-479f-8822-2511d85cdb8f",
     "race_name": "2027 高美濕地馬拉松",
     "race_date": "2027-03-14",
@@ -643,7 +692,7 @@
     "tracking": {
       "status": "monitor_weekly",
       "status_label": "每週追蹤",
-      "next_check_date": "2026-12-17",
+      "next_check_date": "2026-12-22",
       "cadence": "biweekly",
       "reason": "開報日已過，仍缺：名額。"
     },
@@ -667,11 +716,11 @@
     "is_official_direct": true,
     "priority_score": 1,
     "tracking": {
-      "status": "due_now",
-      "status_label": "現在該重爬",
-      "next_check_date": "2026-12-17",
-      "cadence": "every_3_days",
-      "reason": "開報窗口已到，應重爬官方報名、地點、主辦、費用與名額。缺：名額。"
+      "status": "monitor_weekly",
+      "status_label": "每週追蹤",
+      "next_check_date": "2026-12-22",
+      "cadence": "biweekly",
+      "reason": "開報日已過，仍缺：名額。"
     },
     "missing": [
       "quota"
@@ -695,7 +744,7 @@
     "tracking": {
       "status": "monitor_weekly",
       "status_label": "每週追蹤",
-      "next_check_date": "2026-12-17",
+      "next_check_date": "2026-12-22",
       "cadence": "biweekly",
       "reason": "開報日已過，仍缺：費用。"
     },
@@ -721,7 +770,7 @@
     "tracking": {
       "status": "due_now",
       "status_label": "現在該重爬",
-      "next_check_date": "2026-12-17",
+      "next_check_date": "2026-12-22",
       "cadence": "every_3_days",
       "reason": "開報窗口已到，應重爬官方報名、地點、主辦、費用與名額。缺：各距離開跑時間。"
     },
@@ -741,13 +790,13 @@
     "race_name": "2027 ZEPRO RUN 全國半程馬拉松 - 臺中場",
     "race_date": "2027-04-25",
     "race_county": "臺中市",
-    "source_platform": "CTRun",
+    "source_platform": "CTRun、運動筆記",
     "is_official_direct": true,
     "priority_score": 1,
     "tracking": {
       "status": "due_now",
       "status_label": "現在該重爬",
-      "next_check_date": "2026-12-17",
+      "next_check_date": "2026-12-22",
       "cadence": "every_3_days",
       "reason": "開報窗口已到，應重爬官方報名、地點、主辦、費用與名額。缺：名額。"
     },
@@ -755,59 +804,11 @@
       "quota"
     ],
     "current_links": {
-      "registration_link": "https://ctrun.tw/ZP0425",
-      "official_event_url": "https://ctrun.tw/ZP0425",
-      "detail_url": "https://ctrun.tw/ZP0425",
-      "source_registration_link": "",
-      "facebook_search_url": ""
-    }
-  },
-  {
-    "race_id": "e42b89e6-f0ff-4d07-ab24-1ad30598e6d3",
-    "race_name": "2026 歲次丙午年順澤宮第四屆冠軍路跑－順風啟程 • 澤福同行 • 謝平安",
-    "race_date": "2026-12-19",
-    "race_county": "彰化縣",
-    "source_platform": "運動筆記、Lohas",
-    "is_official_direct": true,
-    "priority_score": 0,
-    "tracking": {
-      "status": "pre_race_recheck",
-      "status_label": "賽前 14 天複查",
-      "next_check_date": "2026-12-17",
-      "cadence": "every_3_days_until_race",
-      "reason": "距離賽事 2 天，即使資料已完整也需重查公告、起跑時間、場地、交通與停辦異動。"
-    },
-    "missing": [],
-    "current_links": {
-      "registration_link": "https://signup.lohasnet.tw/signup/4246",
-      "official_event_url": "https://running.biji.co/index.php?q=competition&act=info&cid=13031&subtitle=2026%E6%AD%B2%E6%AC%A1%E4%B8%99%E5%8D%88%E5%B9%B4%E9%A0%86%E6%BE%A4%E5%AE%AE%E7%AC%AC%E5%9B%9B%E5%B1%86%E5%86%A0%E8%BB%8D%E8%B7%AF%E8%B7%91",
-      "detail_url": "https://running.biji.co/index.php?q=competition&act=info&cid=13031&subtitle=2026%E6%AD%B2%E6%AC%A1%E4%B8%99%E5%8D%88%E5%B9%B4%E9%A0%86%E6%BE%A4%E5%AE%AE%E7%AC%AC%E5%9B%9B%E5%B1%86%E5%86%A0%E8%BB%8D%E8%B7%AF%E8%B7%91%EF%BC%8D%E9%A0%86%E9%A2%A8%E5%95%9F%E7%A8%8B+%E2%80%A2+%E6%BE%A4%E7%A6%8F%E5%90%8C%E8%A1%8C+%E2%80%A2+%E8%AC%9D%E5%B9%B3%E5%AE%89",
-      "source_registration_link": "https://running.biji.co/index.php?q=member&act=form_comp_record&cid=13031",
-      "facebook_search_url": "https://www.facebook.com/search/top?q=2026%E6%AD%B2%E6%AC%A1%E4%B8%99%E5%8D%88%E5%B9%B4%E9%A0%86%E6%BE%A4%E5%AE%AE%E7%AC%AC%E5%9B%9B%E5%B1%86%E5%86%A0%E8%BB%8D%E8%B7%AF%E8%B7%91%EF%BC%8D%E9%A0%86%E9%A2%A8%E5%95%9F%E7%A8%8B%20%E2%80%A2%20%E6%BE%A4%E7%A6%8F%E5%90%8C%E8%A1%8C%20%E2%80%A2%20%E8%AC%9D%E5%B9%B3%E5%AE%89"
-    }
-  },
-  {
-    "race_id": "2e43908e-6a30-4bec-bcb1-b5d83333bf40",
-    "race_name": "2026 第二屆食安盃馬拉松",
-    "race_date": "2026-12-19",
-    "race_county": "臺中市",
-    "source_platform": "iRunner、運動筆記",
-    "is_official_direct": true,
-    "priority_score": 0,
-    "tracking": {
-      "status": "pre_race_recheck",
-      "status_label": "賽前 14 天複查",
-      "next_check_date": "2026-12-17",
-      "cadence": "every_3_days_until_race",
-      "reason": "距離賽事 2 天，即使資料已完整也需重查公告、起跑時間、場地、交通與停辦異動。"
-    },
-    "missing": [],
-    "current_links": {
-      "registration_link": "https://irunner.biji.co/2026Foodsafetymarathon?page=5254",
-      "official_event_url": "https://irunner.biji.co/2026Foodsafetymarathon?page=5254",
-      "detail_url": "https://running.biji.co/index.php?q=competition&act=info&cid=12994&subtitle=2026%E7%AC%AC%E4%BA%8C%E5%B1%86%E9%A3%9F%E5%AE%89%E7%9B%83%E9%A6%AC%E6%8B%89%E6%9D%BE",
-      "source_registration_link": "https://running.biji.co/index.php?q=member&act=form_comp_record&cid=12994",
-      "facebook_search_url": "https://www.facebook.com/search/top?q=2026%E7%AC%AC%E4%BA%8C%E5%B1%86%E9%A3%9F%E5%AE%89%E7%9B%83%E9%A6%AC%E6%8B%89%E6%9D%BE"
+      "registration_link": "https://www.ctrun.com.tw/Activity?EventMain_ID=384&Register=true&ActionStr=Create&Team=false",
+      "official_event_url": "https://www.ctrun.com.tw/Activity?EventMain_ID=384&Register=true&ActionStr=Create&Team=false",
+      "detail_url": "https://running.biji.co/index.php?q=competition&act=info&cid=13301&subtitle=2027+ZEPRO+RUN+%E5%85%A8%E5%9C%8B%E5%8D%8A%E7%A8%8B%E9%A6%AC%E6%8B%89%E6%9D%BE+-+%E5%8F%B0%E4%B8%AD%E5%A0%B4",
+      "source_registration_link": "https://running.biji.co/index.php?q=member&act=form_comp_record&cid=13301",
+      "facebook_search_url": "https://www.facebook.com/search/top?q=2027%20ZEPRO%20RUN%20%E5%85%A8%E5%9C%8B%E5%8D%8A%E7%A8%8B%E9%A6%AC%E6%8B%89%E6%9D%BE%20-%20%E5%8F%B0%E4%B8%AD%E5%A0%B4"
     }
   }
 ]

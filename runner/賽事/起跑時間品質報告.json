@@ -22,33 +22,6 @@
     ]
   },
   {
-    "race_id": "c34f3feb-959b-4eca-af66-611548a15f22",
-    "race_name": "2027 第八屆BC臺灣柏釧公益路跑",
-    "race_date": "2027-02-21",
-    "race_county": "臺中市",
-    "distances": [
-      "42.195km",
-      "21km",
-      "12.2km",
-      "5km",
-      "12.5km",
-      "10km",
-      "3km"
-    ],
-    "start_times": "全馬組（42.195K） 起跑 06:00、半馬組（21K） 起跑 06:15、挑戰組（12.2K） 起跑 06:30、休閒組（5K） 起跑 06:45",
-    "registration_link": "https://signup.lohasnet.tw/signup/4297",
-    "official_event_url": "https://lohasnet.tw/#/",
-    "detail_url": "https://running.biji.co/index.php?q=competition&act=info&cid=13184&subtitle=2027+%E7%AC%AC%E5%85%AB%E5%B1%86BC%E5%8F%B0%E7%81%A3%E6%9F%8F%E9%87%A7%E5%85%AC%E7%9B%8A%E8%B7%AF%E8%B7%91",
-    "issues": [
-      {
-        "key": "group_count_less_than_distance_count",
-        "severity": "high",
-        "label": "起跑組別少於距離數",
-        "hint": "可能混入過期或其他來源的組別；距離：全馬（42.195K）、半馬（21K）、12.2K、5K、12.5K、10K、3K；起跑列：全馬組（42.195K）、半馬組（21K）、挑戰組（12.2K）、休閒組（5K）"
-      }
-    ]
-  },
-  {
     "race_id": "ea093a65-67f3-4504-baea-087dce8680e5",
     "race_name": "2027 神岡馬-神豐國際同濟會全國公益馬拉松-慢飛天使圓夢 讓愛起飛",
     "race_date": "2027-03-28",
@@ -75,9 +48,36 @@
     ]
   },
   {
+    "race_id": "c34f3feb-959b-4eca-af66-611548a15f22",
+    "race_name": "2027 第八屆BC臺灣柏釧公益路跑",
+    "race_date": "2027-04-10",
+    "race_county": "臺中市",
+    "distances": [
+      "42.195km",
+      "21km",
+      "12.2km",
+      "5km",
+      "12.5km",
+      "10km",
+      "3km"
+    ],
+    "start_times": "全馬組（42.195K） 起跑 06:00、半馬組（21K） 起跑 06:15、挑戰組（12.2K） 起跑 06:30、休閒組（5K） 起跑 06:45",
+    "registration_link": "https://signup.lohasnet.tw/signup/4297",
+    "official_event_url": "https://lohasnet.tw/#/",
+    "detail_url": "https://running.biji.co/index.php?q=competition&act=info&cid=13184&subtitle=2027+%E7%AC%AC%E5%85%AB%E5%B1%86BC%E5%8F%B0%E7%81%A3%E6%9F%8F%E9%87%A7%E5%85%AC%E7%9B%8A%E8%B7%AF%E8%B7%91",
+    "issues": [
+      {
+        "key": "group_count_less_than_distance_count",
+        "severity": "high",
+        "label": "起跑組別少於距離數",
+        "hint": "可能混入過期或其他來源的組別；距離：全馬（42.195K）、半馬（21K）、12.2K、5K、12.5K、10K、3K；起跑列：全馬組（42.195K）、半馬組（21K）、挑戰組（12.2K）、休閒組（5K）"
+      }
+    ]
+  },
+  {
     "race_id": "8bec1055-3a03-4b34-8e80-8a315f18aee5",
     "race_name": "2027 The North Face 100 谷關越野挑戰賽",
-    "race_date": "2027-04-25",
+    "race_date": "2027-04-24",
     "race_county": "臺中市",
     "distances": [
       "60km",
@@ -113,16 +113,16 @@
       "10km",
       "3.5km"
     ],
-    "start_times": "21公里 起跑 06:00、10公里 起跑 06:20、3.5公里 起跑 06:35、21公里 起跑 06:35",
-    "registration_link": "https://ctrun.tw/ZP0425",
-    "official_event_url": "https://ctrun.tw/ZP0425",
-    "detail_url": "https://ctrun.tw/ZP0425",
+    "start_times": "10K 起跑 06:00、3.5K 起跑 06:20",
+    "registration_link": "https://www.ctrun.com.tw/Activity?EventMain_ID=384&Register=true&ActionStr=Create&Team=false",
+    "official_event_url": "https://www.ctrun.com.tw/Activity?EventMain_ID=384&Register=true&ActionStr=Create&Team=false",
+    "detail_url": "https://running.biji.co/index.php?q=competition&act=info&cid=13301&subtitle=2027+ZEPRO+RUN+%E5%85%A8%E5%9C%8B%E5%8D%8A%E7%A8%8B%E9%A6%AC%E6%8B%89%E6%9D%BE+-+%E5%8F%B0%E4%B8%AD%E5%A0%B4",
     "issues": [
       {
-        "key": "same_group_multiple_times",
+        "key": "group_count_less_than_distance_count",
         "severity": "high",
-        "label": "同一組別出現多個起跑時間",
-        "hint": "可疑組別：21公里"
+        "label": "起跑組別少於距離數",
+        "hint": "可能混入過期或其他來源的組別；距離：半馬（21K）、10K、3.5K；起跑列：10K、3.5K"
       }
     ]
   }

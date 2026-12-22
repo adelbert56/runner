@@ -1,40 +1,5 @@
 [
   {
-    "race_id": "c31e11de-82d9-4ef2-8645-3d44f08339a3",
-    "race_name": "元宵節一起追火星～太空漫步 3–5K",
-    "race_date": "2026-02-20",
-    "race_county": "臺中市",
-    "distances": [
-      "5km"
-    ],
-    "difficulty": "初級",
-    "registration_status": "已截止",
-    "registration_link": "",
-    "official_event_url": "https://script.google.com/macros/s/AKfycbwPzouu5qdvAhcm7_hnwIaR7djllg8kDUb8mqn_303Xv-Xkr2mVwe9R0mtCCQByeBLASw/exec",
-    "registration_note": "未在來源頁找到官方報名連結，待人工補報名連結",
-    "registration_opens_at": "2026-12-05",
-    "registration_deadline": "2027-01-10",
-    "venue": "",
-    "start_location": "",
-    "organizer": "",
-    "co_organizer": "",
-    "fees": "",
-    "quota": "",
-    "start_times": "",
-    "verified_at": "",
-    "verification_note": "",
-    "source_platform": "",
-    "is_official_direct": true,
-    "source_registration_link": "https://running.biji.co/index.php?q=member&act=form_comp_record&cid=13286",
-    "social_links": [],
-    "facebook_search_url": "https://www.facebook.com/search/top?q=%E5%85%83%E5%AE%B5%E7%AF%80%E4%B8%80%E8%B5%B7%E8%BF%BD%E7%81%AB%E6%98%9F%EF%BD%9E%E5%A4%AA%E7%A9%BA%E6%BC%AB%E6%AD%A5%203%E2%80%935K",
-    "detail_url": "https://running.biji.co/index.php?q=competition&act=info&cid=13286&subtitle=+%E5%85%83%E5%AE%B5%E7%AF%80%E4%B8%80%E8%B5%B7%E8%BF%BD%E7%81%AB%E6%98%9F%EF%BD%9E%E5%A4%AA%E7%A9%BA%E6%BC%AB%E6%AD%A5+3%E2%80%935K",
-    "source": "運動筆記",
-    "source_url": "https://running.biji.co/index.php?q=competition",
-    "first_seen_at": "2026-12-08",
-    "scraped_at": "2026-12-17T10:54:05.093049+00:00"
-  },
-  {
     "race_id": "291c78c9-41ad-41e5-8a37-41ec356477c8",
     "race_name": "2026第九屆幸福龍井活力健康路跑健走",
     "race_date": "2026-05-09",
@@ -2224,7 +2189,7 @@
     "source": "跑者廣場全國賽會",
     "source_url": "https://running.biji.co/index.php?q=competition",
     "first_seen_at": "2026-05-16",
-    "scraped_at": "2026-12-17T10:54:05.093225+00:00"
+    "scraped_at": "2026-12-22T11:17:56.138049+00:00"
   },
   {
     "race_id": "2e43908e-6a30-4bec-bcb1-b5d83333bf40",
@@ -2243,7 +2208,7 @@
     "detail_url": "https://running.biji.co/index.php?q=competition&act=info&cid=12994&subtitle=2026%E7%AC%AC%E4%BA%8C%E5%B1%86%E9%A3%9F%E5%AE%89%E7%9B%83%E9%A6%AC%E6%8B%89%E6%9D%BE",
     "source": "跑者廣場全國賽會",
     "source_url": "https://running.biji.co/index.php?q=competition",
-    "scraped_at": "2026-12-17T10:54:05.093214+00:00",
+    "scraped_at": "2026-12-22T11:17:56.138131+00:00",
     "registration_note": "人工補登：依使用者提供之 iRunner 官方報名頁連結校正。",
     "source_registration_link": "https://running.biji.co/index.php?q=member&act=form_comp_record&cid=12994",
     "social_links": [],
@@ -2338,19 +2303,19 @@
     "source": "跑者廣場全國賽會",
     "source_url": "https://running.biji.co/index.php?q=competition",
     "first_seen_at": "2026-08-18",
-    "scraped_at": "2026-12-17T10:54:05.093257+00:00",
+    "scraped_at": "2026-12-22T11:17:56.138889+00:00",
     "weather_forecast": {
       "forecast_for": "2026-12-26",
-      "updated_at": "2026-12-22T03:59:11.683Z",
+      "updated_at": "2026-12-22T11:19:23.284Z",
       "source": "Open-Meteo",
       "scope": "county",
       "location_label": "臺中市",
-      "summary": "臺中市縣市預報，多雲，9-14°C，降雨機率 35%，最大風速 25 km/h",
-      "weather_code": 3,
-      "temperature_min_c": 9.2,
-      "temperature_max_c": 14.1,
-      "precipitation_probability_max": 35,
-      "wind_speed_max_kmh": 24.6
+      "summary": "臺中市縣市預報，毛毛雨，9-14°C，降雨機率 32%，最大風速 23 km/h",
+      "weather_code": 51,
+      "temperature_min_c": 8.7,
+      "temperature_max_c": 13.8,
+      "precipitation_probability_max": 32,
+      "wind_speed_max_kmh": 23
     }
   },
   {
@@ -2378,7 +2343,7 @@
     "detail_url": "https://running.biji.co/index.php?q=competition&act=info&cid=13033&subtitle=2027+%E7%AC%AC%E4%B9%9D%E5%B1%86%E9%BE%8D%E8%99%8E%E9%B3%B3%E8%B6%8A%E9%87%8E",
     "source": "跑者廣場全國賽會",
     "source_url": "https://running.biji.co/index.php?q=competition",
-    "scraped_at": "2026-12-17T10:54:05.093276+00:00",
+    "scraped_at": "2026-12-22T11:17:56.138917+00:00",
     "official_event_url": "https://bao-ming.com/eb/content/7004#reg",
     "venue": "加里山越野賽",
     "start_location": "苗栗縣三義鄉龍騰村（Gari Mountain）",
@@ -2429,7 +2394,7 @@
     "source": "跑者廣場全國賽會",
     "source_url": "https://running.biji.co/index.php?q=competition",
     "first_seen_at": "2026-05-28",
-    "scraped_at": "2026-12-17T10:54:05.093294+00:00"
+    "scraped_at": "2026-12-22T11:17:56.138950+00:00"
   },
   {
     "race_id": "35aad553-6f20-4035-bc5f-8dba0f7dbe3e",
@@ -2455,7 +2420,7 @@
     "fees": "10K 1100元、6K 900元；晶片押金 $100",
     "quota": "21K 500人、10K 500人、6K 500人",
     "start_times": "半馬破風組(21K) 起跑 06:30、挑戰疾風組(10K) 起跑 06:40、樂活乘風組(6K) 起跑 06:50、南彰化組(6K) 起跑 06:50",
-    "verified_at": "2026-12-17",
+    "verified_at": "2026-12-22",
     "verification_note": "平台爬蟲自動查證：Lohas、運動筆記",
     "source_platform": "Lohas、運動筆記",
     "is_official_direct": true,
@@ -2466,7 +2431,7 @@
     "source": "跑者廣場全國賽會",
     "source_url": "https://running.biji.co/index.php?q=competition",
     "first_seen_at": "2026-09-10",
-    "scraped_at": "2026-12-17T10:54:05.093287+00:00"
+    "scraped_at": "2026-12-22T11:17:56.138936+00:00"
   },
   {
     "race_id": "0a247a14-6a06-4d3d-8466-58f1722ec9ab",
@@ -2492,7 +2457,7 @@
     "fees": "1180、1080、980",
     "quota": "",
     "start_times": "21公里 起跑 06:50、半馬組（21K） 起跑 06:30、10K 起跑 06:40、3.5K 起跑 06:50",
-    "verified_at": "2026-12-17",
+    "verified_at": "2026-12-22",
     "verification_note": "平台爬蟲自動查證：CTRun、運動筆記",
     "source_platform": "CTRun、運動筆記",
     "is_official_direct": true,
@@ -2503,7 +2468,7 @@
     "source": "跑者廣場全國賽會",
     "source_url": "https://running.biji.co/index.php?q=competition",
     "first_seen_at": "2026-12-03",
-    "scraped_at": "2026-12-17T10:54:05.093303+00:00",
+    "scraped_at": "2026-12-22T11:17:56.138971+00:00",
     "merged_duplicate_race_ids": [
       "50008e8f-2980-4d35-8b81-c9929bc41d44"
     ]
@@ -2549,7 +2514,7 @@
     "source": "跑者廣場全國賽會",
     "source_url": "https://running.biji.co/index.php?q=competition",
     "first_seen_at": "2026-05-16",
-    "scraped_at": "2026-12-17T10:54:05.093312+00:00"
+    "scraped_at": "2026-12-22T11:17:56.138995+00:00"
   },
   {
     "race_id": "6449ad32-9985-442a-b655-abc9d820e03c",
@@ -2576,7 +2541,7 @@
     "fees": "42.195K 1500元、21K 1300元、10K 1100元、5K 900元",
     "quota": "42.195K 400人、21K 300人、10K 200人、5K 100人",
     "start_times": "全馬組（42K） 起跑 06:30、半馬組（21K） 起跑 06:30、10K 起跑 06:45、5K 起跑 06:45",
-    "verified_at": "2026-12-17",
+    "verified_at": "2026-12-22",
     "verification_note": "平台爬蟲自動查證：Focusline、運動筆記",
     "source_platform": "Focusline、運動筆記",
     "is_official_direct": true,
@@ -2587,59 +2552,42 @@
     "source": "跑者廣場全國賽會",
     "source_url": "https://running.biji.co/index.php?q=competition",
     "first_seen_at": "2026-07-21",
-    "scraped_at": "2026-12-17T10:54:05.093323+00:00"
+    "scraped_at": "2026-12-22T11:17:56.139021+00:00"
   },
   {
-    "race_id": "c34f3feb-959b-4eca-af66-611548a15f22",
-    "race_name": "2027 第八屆BC臺灣柏釧公益路跑",
-    "race_date": "2027-02-21",
+    "race_id": "c31e11de-82d9-4ef2-8645-3d44f08339a3",
+    "race_name": "元宵節一起追火星～太空漫步 3–5K",
+    "race_date": "2027-02-20",
     "race_county": "臺中市",
     "distances": [
-      "42.195km",
-      "21km",
-      "12.2km",
-      "5km",
-      "12.5km",
-      "10km",
-      "3km"
+      "5km"
     ],
-    "difficulty": "中級",
-    "registration_status": "已截止",
-    "registration_link": "https://signup.lohasnet.tw/signup/4297",
-    "official_event_url": "https://lohasnet.tw/#/",
+    "difficulty": "初級",
+    "registration_status": "報名中",
+    "registration_link": "",
+    "official_event_url": "https://script.google.com/macros/s/AKfycbwPzouu5qdvAhcm7_hnwIaR7djllg8kDUb8mqn_303Xv-Xkr2mVwe9R0mtCCQByeBLASw/exec",
     "registration_note": "未在來源頁找到官方報名連結，待人工補報名連結",
-    "registration_opens_at": "2026-10-01",
-    "registration_deadline": "2026-10-31",
-    "venue": "彰化縣彰化市台灣BC柏釧企業(股)公司",
-    "start_location": "彰化縣彰化市台灣BC柏釧企業(股)公司",
-    "organizer": "彰化縣體育會/臺灣柏釧企業股份有限公司",
+    "registration_opens_at": "2026-12-05",
+    "registration_deadline": "2027-01-10",
+    "venue": "臺中市 台中東海大學/東海湖東側草坪",
+    "start_location": "臺中市 台中東海大學/東海湖東側草坪",
+    "organizer": "台中市文教記者聯誼會 、 台中市旅遊協會",
     "co_organizer": "",
-    "fees": "42.195K 1000元、21K 900元、12.2K 800元、5K 650元",
-    "quota": "42.195K 1500人、21K 1500人、12.2K 1500人、5K 1500人",
-    "start_times": "全馬組（42.195K） 起跑 06:00、半馬組（21K） 起跑 06:15、挑戰組（12.2K） 起跑 06:30、休閒組（5K） 起跑 06:45",
-    "verified_at": "2026-12-10",
-    "verification_note": "平台爬蟲自動查證：Lohas、運動筆記",
-    "source_platform": "Lohas、運動筆記",
+    "fees": "",
+    "quota": "",
+    "start_times": "",
+    "verified_at": "2026-12-22",
+    "verification_note": "平台爬蟲自動查證：運動筆記",
+    "source_platform": "運動筆記",
     "is_official_direct": true,
-    "source_registration_link": "https://running.biji.co/index.php?q=member&act=form_comp_record&cid=13170",
+    "source_registration_link": "https://running.biji.co/index.php?q=member&act=form_comp_record&cid=13286",
     "social_links": [],
-    "facebook_search_url": "https://www.facebook.com/search/top?q=2027%20%E7%AC%AC%E5%85%AB%E5%B1%86BC%E5%8F%B0%E7%81%A3%E6%9F%8F%E9%87%A7%E5%85%AC%E7%9B%8A%E8%B7%AF%E8%B7%91",
-    "detail_url": "https://running.biji.co/index.php?q=competition&act=info&cid=13184&subtitle=2027+%E7%AC%AC%E5%85%AB%E5%B1%86BC%E5%8F%B0%E7%81%A3%E6%9F%8F%E9%87%A7%E5%85%AC%E7%9B%8A%E8%B7%AF%E8%B7%91",
-    "source": "跑者廣場全國賽會",
+    "facebook_search_url": "https://www.facebook.com/search/top?q=%E5%85%83%E5%AE%B5%E7%AF%80%E4%B8%80%E8%B5%B7%E8%BF%BD%E7%81%AB%E6%98%9F%EF%BD%9E%E5%A4%AA%E7%A9%BA%E6%BC%AB%E6%AD%A5%203%E2%80%935K",
+    "detail_url": "https://running.biji.co/index.php?q=competition&act=info&cid=13286&subtitle=+%E5%85%83%E5%AE%B5%E7%AF%80%E4%B8%80%E8%B5%B7%E8%BF%BD%E7%81%AB%E6%98%9F%EF%BD%9E%E5%A4%AA%E7%A9%BA%E6%BC%AB%E6%AD%A5+3%E2%80%935K",
+    "source": "運動筆記",
     "source_url": "https://running.biji.co/index.php?q=competition",
-    "first_seen_at": "2026-09-10",
-    "scraped_at": "2026-12-17T10:54:05.093061+00:00",
-    "merged_duplicate_race_ids": [
-      "0722b9a2-ded5-4a90-b689-ad6465a13460",
-      "d2a9906c-8c56-4f83-a18d-2b3b8bdabba3",
-      "fdf8d07c-58ad-4c21-9743-fffd4430f5ee",
-      "89a81a0d-05a5-4733-b596-674ffb8cd80c",
-      "d2e9695d-b486-4109-8294-ee278599aee0",
-      "8b235485-9a3c-45a2-afd3-9e0f2d541ce8",
-      "82667b3a-7149-4ceb-a83d-c7fcd06fb8d3",
-      "b466ce6b-bf49-4c0a-984e-72e4bf427de6",
-      "ed5186f1-00b7-4358-8218-26dcdf8c2c6d"
-    ]
+    "first_seen_at": "2026-12-08",
+    "scraped_at": "2026-12-22T11:17:56.138367+00:00"
   },
   {
     "race_id": "54b232d2-6781-4575-ab7d-fb5e93bd0c7d",
@@ -2666,7 +2614,7 @@
     "fees": "42.195K 1000元、21K 900元、12.2K 800元、5K 650元",
     "quota": "42.195K 1500人、21K 1500人、12.2K 1500人、5K 1500人",
     "start_times": "全馬組(42.195K) 起跑 06:00、半馬組(21K) 起跑 06:15、挑戰組(12.2K) 起跑 06:30、休閒組(5K) 起跑 06:45",
-    "verified_at": "2026-12-17",
+    "verified_at": "2026-12-22",
     "verification_note": "平台爬蟲自動查證：Lohas",
     "source_platform": "Lohas",
     "is_official_direct": true,
@@ -2677,7 +2625,7 @@
     "source": "跑者廣場全國賽會",
     "source_url": "http://www.taipeimarathon.org.tw/contest.aspx",
     "first_seen_at": "2026-09-24",
-    "scraped_at": "2026-12-17T10:54:05.093333+00:00"
+    "scraped_at": "2026-12-22T11:17:56.139045+00:00"
   },
   {
     "race_id": "42f0ff52-cc44-458a-b279-48f8eb97340c",
@@ -2715,7 +2663,7 @@
     "source": "跑者廣場全國賽會",
     "source_url": "https://running.biji.co/index.php?q=competition",
     "first_seen_at": "2026-09-10",
-    "scraped_at": "2026-12-17T10:54:05.093342+00:00"
+    "scraped_at": "2026-12-22T11:17:56.139069+00:00"
   },
   {
     "race_id": "9b9e3beb-28ae-430e-9cf9-6be3ce3e2052",
@@ -2742,7 +2690,7 @@
     "fees": "42.195K 1300元、21K 1100元、10K 900元、3K 399元",
     "quota": "42.195K 800人、21K 600人、10K 600人、3K 500人",
     "start_times": "全馬組（42K） 起跑 06:00、挑戰自我組（21K） 起跑 06:00、奮勇向前組（10K） 起跑 06:10、健康趣味組（3K） 起跑 06:20",
-    "verified_at": "2026-12-17",
+    "verified_at": "2026-12-22",
     "verification_note": "平台爬蟲自動查證：運動筆記、iRunner",
     "source_platform": "運動筆記、iRunner",
     "is_official_direct": true,
@@ -2753,7 +2701,7 @@
     "source": "跑者廣場全國賽會",
     "source_url": "https://running.biji.co/index.php?q=competition",
     "first_seen_at": "2026-07-21",
-    "scraped_at": "2026-12-17T10:54:05.093351+00:00"
+    "scraped_at": "2026-12-22T11:17:56.139091+00:00"
   },
   {
     "race_id": "86391f2f-87b8-4b43-89c6-44149648262b",
@@ -2778,7 +2726,7 @@
     "fees": "$800、$380",
     "quota": "30人、15人",
     "start_times": "路跑超值組（12K） 起跑 14:30、健走休閒組（3K） 起跑 14:30",
-    "verified_at": "2026-12-17",
+    "verified_at": "2026-12-22",
     "verification_note": "平台爬蟲自動查證：Lohas、運動筆記",
     "source_platform": "Lohas、運動筆記",
     "is_official_direct": true,
@@ -2789,7 +2737,87 @@
     "source": "運動筆記",
     "source_url": "https://running.biji.co/index.php?q=competition",
     "first_seen_at": "2026-11-10",
-    "scraped_at": "2026-12-17T10:54:05.093095+00:00"
+    "scraped_at": "2026-12-22T11:17:56.138534+00:00"
+  },
+  {
+    "race_id": "f81a94df-8bb7-4d02-be41-db21933f81fb",
+    "race_name": "116年臺中市體育總會理事長盃北區路跑嘉年華",
+    "race_date": "2027-03-13",
+    "race_county": "臺中市",
+    "distances": [
+      "51km",
+      "43km",
+      "34km",
+      "21.8km",
+      "9km",
+      "4.8km"
+    ],
+    "difficulty": "高級",
+    "registration_status": "報名中",
+    "registration_link": "https://www.focusline.com.tw/270417JY/personal",
+    "official_event_url": "https://www.focusline.com.tw/270417JY",
+    "registration_note": "",
+    "registration_opens_at": "2026-12-01",
+    "registration_deadline": "2027-03-27",
+    "venue": "臺中市廍子公園",
+    "start_location": "臺中市廍子公園",
+    "organizer": "臺中市政府運動局 、 臺中市體育總會 、 臺中市北區體育會",
+    "co_organizer": "",
+    "fees": "1,100元、1,050元、1,000元、800元、600元、500元",
+    "quota": "",
+    "start_times": "挑戰組（51K） 起跑 05:00、全馬組（43K） 起跑 05:00、訓練組（34K） 起跑 06:00、半馬組（21.8K） 起跑 06:00、休閒組（9K） 起跑 06:00、健走組（4.8K） 起跑 06:00",
+    "verified_at": "2026-12-22",
+    "verification_note": "平台爬蟲自動查證：Focusline、運動筆記",
+    "source_platform": "Focusline、運動筆記",
+    "is_official_direct": true,
+    "source_registration_link": "https://running.biji.co/index.php?q=member&act=form_comp_record&cid=13305",
+    "social_links": [],
+    "facebook_search_url": "https://www.facebook.com/search/top?q=116%E5%B9%B4%E8%87%BA%E4%B8%AD%E5%B8%82%E9%AB%94%E8%82%B2%E7%B8%BD%E6%9C%83%E7%90%86%E4%BA%8B%E9%95%B7%E7%9B%83%E5%8C%97%E5%8D%80%E8%B7%AF%E8%B7%91%E5%98%89%E5%B9%B4%E8%8F%AF",
+    "detail_url": "https://running.biji.co/index.php?q=competition&act=info&cid=13305&subtitle=116%E5%B9%B4%E8%87%BA%E4%B8%AD%E5%B8%82%E9%AB%94%E8%82%B2%E7%B8%BD%E6%9C%83%E7%90%86%E4%BA%8B%E9%95%B7%E7%9B%83%E5%8C%97%E5%8D%80%E8%B7%AF%E8%B7%91%E5%98%89%E5%B9%B4%E8%8F%AF",
+    "source": "運動筆記",
+    "source_url": "https://running.biji.co/index.php?q=competition",
+    "first_seen_at": "2026-12-22",
+    "scraped_at": "2026-12-22T11:17:56.138513+00:00"
+  },
+  {
+    "race_id": "3b01b99e-632a-409e-b802-f5c567afddc7",
+    "race_name": "2027 鄉鎮之美公益馬拉松—臺中大里場",
+    "race_date": "2027-03-13",
+    "race_county": "臺中市",
+    "distances": [
+      "53km",
+      "42.4km",
+      "31.8km",
+      "21.2km",
+      "10.6km",
+      "5.4km"
+    ],
+    "difficulty": "高級",
+    "registration_status": "報名中",
+    "registration_link": "https://www.focusline.com.tw/270313KC/personal",
+    "official_event_url": "https://www.focusline.com.tw/270313KC",
+    "registration_note": "",
+    "registration_opens_at": "2026-12-18",
+    "registration_deadline": "2027-02-20",
+    "venue": "臺中市大里區竹仔坑環保生態園區",
+    "start_location": "臺中市大里區竹仔坑環保生態園區",
+    "organizer": "臺灣鄉鎮之美公益協會",
+    "co_organizer": "",
+    "fees": "1,050元、1,000元、950元、800元、600元、500元、300元、1,300元",
+    "quota": "",
+    "start_times": "挑戰組（53K） 起跑 05:00、全馬組（42.4K） 起跑 05:00、訓練組（31.8K） 起跑 06:00、半馬組（21.2K） 起跑 06:00、樂活組（10.6K） 起跑 06:00、親子組（5.4K） 起跑 06:00",
+    "verified_at": "2026-12-22",
+    "verification_note": "平台爬蟲自動查證：Focusline、運動筆記",
+    "source_platform": "Focusline、運動筆記",
+    "is_official_direct": true,
+    "source_registration_link": "https://running.biji.co/index.php?q=member&act=form_comp_record&cid=13304",
+    "social_links": [],
+    "facebook_search_url": "https://www.facebook.com/search/top?q=2027%E9%84%89%E9%8E%AE%E4%B9%8B%E7%BE%8E%E5%85%AC%E7%9B%8A%E9%A6%AC%E6%8B%89%E6%9D%BE%E2%80%94%E8%87%BA%E4%B8%AD%E5%A4%A7%E9%87%8C%E5%A0%B4",
+    "detail_url": "https://running.biji.co/index.php?q=competition&act=info&cid=13304&subtitle=2027%E9%84%89%E9%8E%AE%E4%B9%8B%E7%BE%8E%E5%85%AC%E7%9B%8A%E9%A6%AC%E6%8B%89%E6%9D%BE%E2%80%94%E8%87%BA%E4%B8%AD%E5%A4%A7%E9%87%8C%E5%A0%B4",
+    "source": "跑者廣場全國賽會",
+    "source_url": "https://running.biji.co/index.php?q=competition",
+    "first_seen_at": "2026-12-22",
+    "scraped_at": "2026-12-22T11:17:56.139122+00:00"
   },
   {
     "race_id": "05ea484a-216e-479f-8822-2511d85cdb8f",
@@ -2816,7 +2844,7 @@
     "fees": "42.195K 1300元、21K 1150元、10K 1000元、5K 850元",
     "quota": "",
     "start_times": "全馬組（42K） 起跑 06:00、半馬組（21K） 起跑 06:10、10K 起跑 06:20、5K 起跑 06:30",
-    "verified_at": "2026-12-17",
+    "verified_at": "2026-12-22",
     "verification_note": "平台爬蟲自動查證：Lohas、運動筆記",
     "source_platform": "Lohas、運動筆記",
     "is_official_direct": true,
@@ -2827,7 +2855,7 @@
     "source": "跑者廣場全國賽會",
     "source_url": "https://running.biji.co/index.php?q=competition",
     "first_seen_at": "2026-09-24",
-    "scraped_at": "2026-12-17T10:54:05.093360+00:00"
+    "scraped_at": "2026-12-22T11:17:56.139145+00:00"
   },
   {
     "race_id": "14416e88-6bcc-4b77-95d4-3a66f79f2c1a",
@@ -2864,7 +2892,7 @@
     "source": "跑者廣場全國賽會",
     "source_url": "https://running.biji.co/index.php?q=competition",
     "first_seen_at": "2026-12-03",
-    "scraped_at": "2026-12-17T10:54:05.093369+00:00"
+    "scraped_at": "2026-12-22T11:17:56.139168+00:00"
   },
   {
     "race_id": "7f9373b2-a96d-4009-b293-976387176f58",
@@ -2890,7 +2918,7 @@
     "fees": "21.1K 1100元、13.14K 900元、5.20K 700元",
     "quota": "21.1K 1000人、13.14K 1000人、5.20K 1000人",
     "start_times": "5.2K 起跑 07:00、一生一世組（13.14KM） 起跑 07:05、戀人組（5.2KM） 起跑 07:05",
-    "verified_at": "2026-12-17",
+    "verified_at": "2026-12-22",
     "verification_note": "平台爬蟲自動查證：運動筆記、iRunner",
     "source_platform": "運動筆記、iRunner",
     "is_official_direct": true,
@@ -2901,7 +2929,7 @@
     "source": "跑者廣場全國賽會",
     "source_url": "https://running.biji.co/index.php?q=competition",
     "first_seen_at": "2026-09-01",
-    "scraped_at": "2026-12-17T10:54:05.093378+00:00"
+    "scraped_at": "2026-12-22T11:17:56.139190+00:00"
   },
   {
     "race_id": "b37990f4-5816-4e39-8493-598381c3618d",
@@ -2967,7 +2995,7 @@
     "fees": "",
     "quota": "42.195K 1500人、21K 2000人、10.5K 2000人、4.5K 500人",
     "start_times": "半馬組（21K） 起跑 06:00、挑戰組（10.5K） 起跑 06:10、樂活健走組（4.5K） 起跑 06:20",
-    "verified_at": "2026-12-17",
+    "verified_at": "2026-12-22",
     "verification_note": "平台爬蟲自動查證：運動筆記、Lohas",
     "source_platform": "運動筆記、Lohas",
     "is_official_direct": true,
@@ -2978,7 +3006,97 @@
     "source": "跑者廣場全國賽會",
     "source_url": "https://running.biji.co/index.php?q=competition",
     "first_seen_at": "2026-09-03",
-    "scraped_at": "2026-12-17T10:54:05.093388+00:00"
+    "scraped_at": "2026-12-22T11:17:56.139212+00:00"
+  },
+  {
+    "race_id": "c34f3feb-959b-4eca-af66-611548a15f22",
+    "race_name": "2027 第八屆BC臺灣柏釧公益路跑",
+    "race_date": "2027-04-10",
+    "race_county": "臺中市",
+    "distances": [
+      "42.195km",
+      "21km",
+      "12.2km",
+      "5km",
+      "12.5km",
+      "10km",
+      "3km"
+    ],
+    "difficulty": "中級",
+    "registration_status": "已截止",
+    "registration_link": "https://signup.lohasnet.tw/signup/4297",
+    "official_event_url": "https://lohasnet.tw/#/",
+    "registration_note": "未在來源頁找到官方報名連結，待人工補報名連結",
+    "registration_opens_at": "2026-10-01",
+    "registration_deadline": "2026-10-31",
+    "venue": "彰化縣彰化市台灣BC柏釧企業(股)公司",
+    "start_location": "彰化縣彰化市台灣BC柏釧企業(股)公司",
+    "organizer": "彰化縣體育會/臺灣柏釧企業股份有限公司",
+    "co_organizer": "",
+    "fees": "42.195K 1000元、21K 900元、12.2K 800元、5K 650元",
+    "quota": "42.195K 1500人、21K 1500人、12.2K 1500人、5K 1500人",
+    "start_times": "全馬組（42.195K） 起跑 06:00、半馬組（21K） 起跑 06:15、挑戰組（12.2K） 起跑 06:30、休閒組（5K） 起跑 06:45",
+    "verified_at": "2026-12-10",
+    "verification_note": "平台爬蟲自動查證：Lohas、運動筆記",
+    "source_platform": "Lohas、運動筆記",
+    "is_official_direct": true,
+    "source_registration_link": "https://running.biji.co/index.php?q=member&act=form_comp_record&cid=13170",
+    "social_links": [],
+    "facebook_search_url": "https://www.facebook.com/search/top?q=2027%20%E7%AC%AC%E5%85%AB%E5%B1%86BC%E5%8F%B0%E7%81%A3%E6%9F%8F%E9%87%A7%E5%85%AC%E7%9B%8A%E8%B7%AF%E8%B7%91",
+    "detail_url": "https://running.biji.co/index.php?q=competition&act=info&cid=13184&subtitle=2027+%E7%AC%AC%E5%85%AB%E5%B1%86BC%E5%8F%B0%E7%81%A3%E6%9F%8F%E9%87%A7%E5%85%AC%E7%9B%8A%E8%B7%AF%E8%B7%91",
+    "source": "跑者廣場全國賽會",
+    "source_url": "https://running.biji.co/index.php?q=competition",
+    "first_seen_at": "2026-09-10",
+    "scraped_at": "2026-12-22T11:17:56.138713+00:00",
+    "merged_duplicate_race_ids": [
+      "0722b9a2-ded5-4a90-b689-ad6465a13460",
+      "d2a9906c-8c56-4f83-a18d-2b3b8bdabba3",
+      "fdf8d07c-58ad-4c21-9743-fffd4430f5ee",
+      "89a81a0d-05a5-4733-b596-674ffb8cd80c",
+      "d2e9695d-b486-4109-8294-ee278599aee0",
+      "8b235485-9a3c-45a2-afd3-9e0f2d541ce8",
+      "82667b3a-7149-4ceb-a83d-c7fcd06fb8d3",
+      "b466ce6b-bf49-4c0a-984e-72e4bf427de6",
+      "ed5186f1-00b7-4358-8218-26dcdf8c2c6d"
+    ]
+  },
+  {
+    "race_id": "57a632b1-8b8e-4891-b3b4-77a6a4d6249c",
+    "race_name": "2027 第八屆BC臺灣柏釧公益路跑",
+    "race_date": "2027-04-10",
+    "race_county": "彰化縣",
+    "distances": [
+      "21km",
+      "10km",
+      "5km",
+      "3km"
+    ],
+    "difficulty": "中級",
+    "registration_status": "報名中",
+    "registration_link": "https://lohasnet.tw/BCRacing2027/",
+    "official_event_url": "https://lohasnet.tw/BCRacing2027/",
+    "registration_note": "",
+    "registration_opens_at": "2026-12-03",
+    "registration_deadline": "2027-01-19",
+    "venue": "彰化縣彰化市台灣BC柏釧企業(股)公司",
+    "start_location": "彰化縣彰化市台灣BC柏釧企業(股)公司",
+    "organizer": "彰化縣體育會/臺灣柏釧企業股份有限公司",
+    "co_organizer": "樂活資訊服務股份有限公司",
+    "fees": "$810、$900、$720、$800、$540、$600、$450、$500；晶片押金 $100",
+    "quota": "21K 1000人、10K 1000人、5K 1000人、3K 1000人",
+    "start_times": "公里組（21KM） 起跑 06:00、21公里 起跑 06:00、公里組（10KM） 起跑 06:10、10公里 起跑 06:10、公里組（5KM） 起跑 06:20、公里組（3KM） 起跑 06:20、5公里 起跑 06:20、3公里 起跑 06:20",
+    "verified_at": "2026-12-22",
+    "verification_note": "平台爬蟲自動查證：Lohas",
+    "source_platform": "Lohas",
+    "is_official_direct": true,
+    "source_registration_link": "",
+    "social_links": [],
+    "facebook_search_url": "",
+    "detail_url": "https://lohasnet.tw/BCRacing2027/",
+    "source": "跑者廣場全國賽會",
+    "source_url": "http://www.taipeimarathon.org.tw/contest.aspx",
+    "first_seen_at": "2026-12-22",
+    "scraped_at": "2026-12-22T11:17:56.139232+00:00"
   },
   {
     "race_id": "07cb1dd3-a3ad-4e9e-b840-bab31cd99b4c",
@@ -3015,7 +3133,7 @@
     "source": "跑者廣場全國賽會",
     "source_url": "https://running.biji.co/index.php?q=competition",
     "first_seen_at": "2026-08-05",
-    "scraped_at": "2026-12-17T10:54:05.109522+00:00"
+    "scraped_at": "2026-12-22T11:17:56.159816+00:00"
   },
   {
     "race_id": "894db04d-9e84-4eec-895a-6e69bfdb7564",
@@ -3055,12 +3173,12 @@
     "source": "跑者廣場全國賽會",
     "source_url": "http://www.taipeimarathon.org.tw/contest.aspx",
     "first_seen_at": "2026-12-10",
-    "scraped_at": "2026-12-17T10:54:05.109596+00:00"
+    "scraped_at": "2026-12-22T11:17:56.159877+00:00"
   },
   {
     "race_id": "8bec1055-3a03-4b34-8e80-8a315f18aee5",
     "race_name": "2027 The North Face 100 谷關越野挑戰賽",
-    "race_date": "2027-04-25",
+    "race_date": "2027-04-24",
     "race_county": "臺中市",
     "distances": [
       "60km",
@@ -3100,7 +3218,7 @@
     "source": "跑者廣場全國賽會",
     "source_url": "https://running.biji.co/index.php?q=competition",
     "first_seen_at": "2026-10-01",
-    "scraped_at": "2026-12-17T10:54:05.109615+00:00"
+    "scraped_at": "2026-12-22T11:17:56.159902+00:00"
   },
   {
     "race_id": "4ecf4c98-6d4f-4167-a616-a4a32d50db86",
@@ -3114,8 +3232,8 @@
     ],
     "difficulty": "中級",
     "registration_status": "報名中",
-    "registration_link": "https://ctrun.tw/ZP0425",
-    "official_event_url": "https://ctrun.tw/ZP0425",
+    "registration_link": "https://www.ctrun.com.tw/Activity?EventMain_ID=384&Register=true&ActionStr=Create&Team=false",
+    "official_event_url": "https://www.ctrun.com.tw/Activity?EventMain_ID=384&Register=true&ActionStr=Create&Team=false",
     "registration_note": "",
     "registration_opens_at": "2026-12-17",
     "registration_deadline": "2027-01-20",
@@ -3125,19 +3243,19 @@
     "co_organizer": "全統運動用品股份有限公司",
     "fees": "1180、2080、1080、1980、980、1880",
     "quota": "",
-    "start_times": "21公里 起跑 06:00、10公里 起跑 06:20、3.5公里 起跑 06:35、21公里 起跑 06:35",
-    "verified_at": "2026-12-17",
-    "verification_note": "平台爬蟲自動查證：CTRun",
-    "source_platform": "CTRun",
+    "start_times": "10K 起跑 06:00、3.5K 起跑 06:20",
+    "verified_at": "2026-12-22",
+    "verification_note": "平台爬蟲自動查證：CTRun、運動筆記",
+    "source_platform": "CTRun、運動筆記",
     "is_official_direct": true,
-    "source_registration_link": "",
+    "source_registration_link": "https://running.biji.co/index.php?q=member&act=form_comp_record&cid=13301",
     "social_links": [],
-    "facebook_search_url": "",
-    "detail_url": "https://ctrun.tw/ZP0425",
+    "facebook_search_url": "https://www.facebook.com/search/top?q=2027%20ZEPRO%20RUN%20%E5%85%A8%E5%9C%8B%E5%8D%8A%E7%A8%8B%E9%A6%AC%E6%8B%89%E6%9D%BE%20-%20%E5%8F%B0%E4%B8%AD%E5%A0%B4",
+    "detail_url": "https://running.biji.co/index.php?q=competition&act=info&cid=13301&subtitle=2027+ZEPRO+RUN+%E5%85%A8%E5%9C%8B%E5%8D%8A%E7%A8%8B%E9%A6%AC%E6%8B%89%E6%9D%BE+-+%E5%8F%B0%E4%B8%AD%E5%A0%B4",
     "source": "跑者廣場全國賽會",
-    "source_url": "http://www.taipeimarathon.org.tw/contest.aspx",
+    "source_url": "https://running.biji.co/index.php?q=competition",
     "first_seen_at": "2026-12-17",
-    "scraped_at": "2026-12-17T10:54:05.109629+00:00"
+    "scraped_at": "2026-12-22T11:17:56.159919+00:00"
   },
   {
     "race_id": "4aee7931-d847-49f3-a690-6c6c9d8178be",
@@ -3174,7 +3292,7 @@
     "source": "跑者廣場全國賽會",
     "source_url": "https://running.biji.co/index.php?q=competition",
     "first_seen_at": "2026-12-15",
-    "scraped_at": "2026-12-17T10:54:05.109639+00:00"
+    "scraped_at": "2026-12-22T11:17:56.159933+00:00"
   },
   {
     "race_id": "fa68ecf5-0f3b-4a6d-aaed-424ca34ee4f9",
@@ -3201,7 +3319,7 @@
     "fees": "21K 1200元、10K 1050元、5K 900元、3K 850元",
     "quota": "21K 2900人、10K 2900人、5K 2900人、3K 2900人",
     "start_times": "半馬組（21K） 起跑 06:00、10K 起跑 06:10、5K 起跑 06:20、3K 起跑 06:30",
-    "verified_at": "2026-12-17",
+    "verified_at": "2026-12-22",
     "verification_note": "平台爬蟲自動查證：Lohas、運動筆記",
     "source_platform": "Lohas、運動筆記",
     "is_official_direct": true,
@@ -3212,7 +3330,7 @@
     "source": "跑者廣場全國賽會",
     "source_url": "https://running.biji.co/index.php?q=competition",
     "first_seen_at": "2026-11-03",
-    "scraped_at": "2026-12-17T10:54:05.109650+00:00"
+    "scraped_at": "2026-12-22T11:17:56.159947+00:00"
   },
   {
     "race_id": "794c18cb-3e95-46d5-a10b-814e78f0ca6d",
@@ -3247,6 +3365,6 @@
     "source": "運動筆記",
     "source_url": "https://running.biji.co/index.php?q=competition",
     "first_seen_at": "2026-05-26",
-    "scraped_at": "2026-12-17T10:54:05.093205+00:00"
+    "scraped_at": "2026-12-22T11:17:56.138860+00:00"
   }
 ]

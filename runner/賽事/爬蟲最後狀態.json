@@ -1,8 +1,8 @@
 {
-  "scrape_date": "2026-12-17 10:52",
-  "added": 1,
-  "updated": 0,
-  "total": 83,
+  "scrape_date": "2026-12-22 11:16",
+  "added": 3,
+  "updated": 3,
+  "total": 85,
   "sources": [
     "運動筆記",
     "中華民國路跑協會",
@@ -17,7 +17,7 @@
     "2027 第九屆龍虎鳳越野||2027-01-09: bao-ming: parse failed (bot_gate: bao-ming returned a security challenge page)",
     "2027 浪漫台三~戀戀大湖草莓文化嘉年華馬拉松||2027-02-27: bao-ming: parse failed (bot_gate: bao-ming returned a security challenge page)",
     "116 年臺中市體育總會理事長盃北區路跑嘉年華||2027-04-17: bao-ming: parse failed (bot_gate: bao-ming returned a security challenge page)",
-    "2027 The North Face 100 谷關越野挑戰賽||2027-04-25: bao-ming: parse failed (bot_gate: bao-ming returned a security challenge page)"
+    "2027 The North Face 100 谷關越野挑戰賽||2027-04-24: bao-ming: parse failed (bot_gate: bao-ming returned a security challenge page)"
   ],
   "has_enrichment_errors": false
 }
