@@ -2306,16 +2306,16 @@
     "scraped_at": "2026-12-24T11:20:04.914684+00:00",
     "weather_forecast": {
       "forecast_for": "2026-12-26",
-      "updated_at": "2026-12-24T11:21:34.657Z",
+      "updated_at": "2026-12-25T03:13:47.197Z",
       "source": "Open-Meteo",
       "scope": "county",
       "location_label": "臺中市",
-      "summary": "臺中市縣市預報，毛毛雨，9-13°C，降雨機率 34%，最大風速 23 km/h",
+      "summary": "臺中市縣市預報，毛毛雨，9-14°C，降雨機率 55%，最大風速 25 km/h",
       "weather_code": 53,
-      "temperature_min_c": 9.3,
-      "temperature_max_c": 13.1,
-      "precipitation_probability_max": 34,
-      "wind_speed_max_kmh": 22.9
+      "temperature_min_c": 9.1,
+      "temperature_max_c": 14.4,
+      "precipitation_probability_max": 55,
+      "wind_speed_max_kmh": 24.9
     }
   },
   {
