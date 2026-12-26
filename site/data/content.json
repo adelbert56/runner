@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T02:31:36.953Z",
+  "generated_at": "2026-12-26T03:11:50.916Z",
   "items": [
     {
       "id": "news-kenlu-net-2026-10-nike-caitlin-1-review",
@@ -1136,7 +1136,10 @@
       "score": 30,
       "source_origin": "archive",
       "published_at": "2026-12-26",
-      "publish_status": "published"
+      "publish_status": "published",
+      "source_aliases": [
+        "運動筆記"
+      ]
     },
     {
       "id": "news-www-tomsguide-com-wellness-running-i-ran-40-miles-in-the-brooks-hyperion-max-4-h",

@@ -119,7 +119,7 @@
     ],
     "first_seen_at": "2026-12-26",
     "last_seen_at": "2026-12-26",
-    "seen_count": 2
+    "seen_count": 3
   },
   {
     "checked_at": "2026-12-26",
@@ -1529,13 +1529,7 @@
     "suggested_for": "待判斷",
     "runner_takeaway": "待代理人摘要",
     "publish_status": "candidate",
-    "description": "榮獲世界田徑總會（World Athletics, WA）認證、全臺唯一市區路線金標賽事的「2026 臺北馬拉松」，於 12/20（日）清晨於臺北市市民廣場盛大開跑。本屆賽事以「Small Steps, Big Changes. 每一步啟動改變」為主題，吸引近8萬人報名及登記抽籤，創下歷年新高；賽事更匯聚來自58個國家及地區、共5,309位國際跑者在賽道上挑戰自我。",
-    "source_aliases": [
-      "動一動"
-    ],
-    "first_seen_at": "2026-12-26",
-    "last_seen_at": "2026-12-26",
-    "seen_count": 2
+    "description": "榮獲世界田徑總會（World Athletics, WA）認證、全臺唯一市區路線金標賽事的「2026 臺北馬拉松」，於 12/20（日）清晨於臺北市市民廣場盛大開跑。本屆賽事以「Small Steps, Big Changes. 每一步啟動改變」為主題，吸引近8萬人報名及登記抽籤，創下歷年新高；賽事更匯聚來自58個國家及地區、共5,309位國際跑者在賽道上挑戰自我。"
   },
   {
     "checked_at": "2026-12-26",
@@ -1752,62 +1746,6 @@
     "runner_takeaway": "待代理人摘要",
     "publish_status": "candidate",
     "description": "每天需要站上6、8甚至10个小时的人，下班最有感的通常不是累，而是脚底、小腿和腰开始酸痛。这时不少人第一个念头，就是去找一双“最软”的鞋。不过"
-  },
-  {
-    "checked_at": "2026-12-26",
-    "source": "Women's Health Taiwan",
-    "source_type": "跑鞋選購 / 健康訓練",
-    "title": "Client Challenge",
-    "url": "https://www.womenshealthmag.com/tw/fashion/equipment/g45502188/tie-shoeslace/",
-    "category": "跑步新聞",
-    "score": 4,
-    "article_date": "",
-    "suggested_for": "待判斷",
-    "runner_takeaway": "待代理人摘要",
-    "publish_status": "candidate",
-    "description": ""
-  },
-  {
-    "checked_at": "2026-12-26",
-    "source": "Women's Health Taiwan",
-    "source_type": "跑鞋選購 / 健康訓練",
-    "title": "Client Challenge",
-    "url": "https://www.womenshealthmag.com/tw/fashion/equipment/a70217892/2026-sneaker-trends/",
-    "category": "跑步新聞",
-    "score": 4,
-    "article_date": "",
-    "suggested_for": "待判斷",
-    "runner_takeaway": "待代理人摘要",
-    "publish_status": "candidate",
-    "description": ""
-  },
-  {
-    "checked_at": "2026-12-26",
-    "source": "Women's Health Taiwan",
-    "source_type": "跑鞋選購 / 健康訓練",
-    "title": "Client Challenge",
-    "url": "https://www.womenshealthmag.com/tw/fashion/equipment/g71266783/new-balance-grey-days-2026/",
-    "category": "跑步新聞",
-    "score": 4,
-    "article_date": "",
-    "suggested_for": "待判斷",
-    "runner_takeaway": "待代理人摘要",
-    "publish_status": "candidate",
-    "description": ""
-  },
-  {
-    "checked_at": "2026-12-26",
-    "source": "Women's Health Taiwan",
-    "source_type": "跑鞋選購 / 健康訓練",
-    "title": "Client Challenge",
-    "url": "https://www.womenshealthmag.com/tw/fashion/equipment/g71691331/world-cup-players-best-sneakers-2026/",
-    "category": "跑步新聞",
-    "score": 4,
-    "article_date": "",
-    "suggested_for": "待判斷",
-    "runner_takeaway": "待代理人摘要",
-    "publish_status": "candidate",
-    "description": ""
   },
   {
     "checked_at": "2026-12-26",
