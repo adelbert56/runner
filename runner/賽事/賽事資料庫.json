@@ -2303,20 +2303,7 @@
     "source": "跑者廣場全國賽會",
     "source_url": "https://running.biji.co/index.php?q=competition",
     "first_seen_at": "2026-08-18",
-    "scraped_at": "2026-12-24T11:20:04.914684+00:00",
-    "weather_forecast": {
-      "forecast_for": "2026-12-26",
-      "updated_at": "2026-12-26T02:29:11.852Z",
-      "source": "Open-Meteo",
-      "scope": "county",
-      "location_label": "臺中市",
-      "summary": "臺中市縣市預報，毛毛雨，9-12°C，降雨機率 100%，最大風速 24 km/h",
-      "weather_code": 53,
-      "temperature_min_c": 9.4,
-      "temperature_max_c": 12.2,
-      "precipitation_probability_max": 100,
-      "wind_speed_max_kmh": 23.7
-    }
+    "scraped_at": "2026-12-24T11:20:04.914684+00:00"
   },
   {
     "race_id": "0929827f-0b09-441f-bb20-f42815b1bcb4",
