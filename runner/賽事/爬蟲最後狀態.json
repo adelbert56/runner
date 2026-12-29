@@ -1,6 +1,6 @@
 {
-  "scrape_date": "2026-12-24 11:18",
-  "added": 0,
+  "scrape_date": "2026-12-29 10:19",
+  "added": 2,
   "updated": 0,
   "total": 85,
   "sources": [
@@ -13,7 +13,6 @@
   "has_errors": false,
   "enrichment_errors": [],
   "enrichment_blocked": [
-    "2026 Miaoli Fun Young！跑酷越野障礙賽||2026-12-19: bao-ming: parse failed (bot_gate: bao-ming returned a security challenge page)",
     "2027 第九屆龍虎鳳越野||2027-01-09: bao-ming: parse failed (bot_gate: bao-ming returned a security challenge page)",
     "2027 浪漫台三~戀戀大湖草莓文化嘉年華馬拉松||2027-02-27: bao-ming: parse failed (bot_gate: bao-ming returned a security challenge page)",
     "116 年臺中市體育總會理事長盃北區路跑嘉年華||2027-04-17: bao-ming: parse failed (bot_gate: bao-ming returned a security challenge page)",
