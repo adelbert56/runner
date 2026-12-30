@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T02:45:56.738Z",
+  "generated_at": "2026-12-30T03:37:18.647Z",
   "items": [
     {
       "id": "news-kenlu-net-2026-10-nike-caitlin-1-review",
@@ -15,7 +15,7 @@
       "url": "https://kenlu.net/2026/10/nike-caitlin-1-review/",
       "score": 30,
       "source_origin": "candidate",
-      "published_at": "2026-12-29",
+      "published_at": "2026-12-30",
       "publish_status": "published",
       "source_aliases": [
         "KENLU"
@@ -35,7 +35,7 @@
       "url": "https://kenlu.net/2026/10/wei-huang-new-balance-maxey-v1-first-impression/",
       "score": 29,
       "source_origin": "candidate",
-      "published_at": "2026-12-29",
+      "published_at": "2026-12-30",
       "publish_status": "published",
       "source_aliases": [
         "KENLU"
@@ -55,7 +55,7 @@
       "url": "https://kenlu.net/2026/10/jimmy-puma-deviate-nitro-elite-4-review/",
       "score": 28,
       "source_origin": "candidate",
-      "published_at": "2026-12-29",
+      "published_at": "2026-12-30",
       "publish_status": "published",
       "source_aliases": [
         "KENLU"
@@ -75,47 +75,7 @@
       "url": "https://kenlu.net/2026/11/asics-gel-nimbus-29-taiwan-release-official-news/",
       "score": 25,
       "source_origin": "candidate",
-      "published_at": "2026-12-29",
-      "publish_status": "published",
-      "source_aliases": [
-        "KENLU"
-      ]
-    },
-    {
-      "id": "news-kenlu-net-2026-10-noah-under-armour-fox-3-review",
-      "type": "news",
-      "title": "Noah 評測 UA Fox 3：「初上山巔，屬於他的全新時代」",
-      "date": "2026-10-07",
-      "date_source": "source",
-      "article_date": "2026-10-07",
-      "first_seen_at": "2026-10-07",
-      "source": "KENLU",
-      "category": "跑步新聞",
-      "summary": "Noah 評測 UA Fox 3：取消中足綁帶改用 V 型腳背開口，回歸 CHARGED 緩震，中底韌彈紮實、防側翻自然順暢，US9.5 單腳破 400 克是要留意的地方。",
-      "url": "https://kenlu.net/2026/10/noah-under-armour-fox-3-review/",
-      "score": 24,
-      "source_origin": "candidate",
-      "published_at": "2026-12-29",
-      "publish_status": "published",
-      "source_aliases": [
-        "KENLU"
-      ]
-    },
-    {
-      "id": "news-kenlu-net-2026-10-ua-fox-3-review-by-blake-chang",
-      "type": "news",
-      "title": "網友 Blake Chang 鞋評 / UA Fox 3",
-      "date": "2026-10-20",
-      "date_source": "source",
-      "article_date": "2026-10-20",
-      "first_seen_at": "2026-10-21",
-      "source": "KENLU",
-      "category": "跑步新聞",
-      "summary": "中前鋒 Blake Chang 實測 UA Fox 3 ‘Arctic Fox’：緩震 9 分、包覆 8 分、閃電紋外底抓地 10 分，鞋身偏窄長，寬腳建議加大半號。",
-      "url": "https://kenlu.net/2026/10/ua-fox-3-review-by-blake-chang/",
-      "score": 23,
-      "source_origin": "candidate",
-      "published_at": "2026-12-29",
+      "published_at": "2026-12-30",
       "publish_status": "published",
       "source_aliases": [
         "KENLU"
@@ -135,47 +95,7 @@
       "url": "https://kenlu.net/2026/10/under-armour-fox-3-review-by-bruce-lee/",
       "score": 23,
       "source_origin": "candidate",
-      "published_at": "2026-12-29",
-      "publish_status": "published",
-      "source_aliases": [
-        "KENLU"
-      ]
-    },
-    {
-      "id": "news-kenlu-net-2026-10-jacky-wu-lin-ua-fox-3-review",
-      "type": "news",
-      "title": "網友 Jacky Wu Lin 鞋評 / UA Fox 3",
-      "date": "2026-10-16",
-      "date_source": "source",
-      "article_date": "2026-10-16",
-      "first_seen_at": "2026-10-17",
-      "source": "KENLU",
-      "category": "跑步新聞",
-      "summary": "曾穿初代的網友 Jacky Wu Lin 實測 UA Fox 3：包覆與抓地力維持水準，變向急停穩定，最有感的是緩震與起跳回饋升級，適合速度型後衛。",
-      "url": "https://kenlu.net/2026/10/jacky-wu-lin-ua-fox-3-review/",
-      "score": 23,
-      "source_origin": "candidate",
-      "published_at": "2026-12-29",
-      "publish_status": "published",
-      "source_aliases": [
-        "KENLU"
-      ]
-    },
-    {
-      "id": "news-kenlu-net-2026-10-bavis-ap-55-ua-fox-3-review",
-      "type": "news",
-      "title": "球參 AP 55 實測分享：「UA Fox 3 是很純粹的速度型後衛鞋」",
-      "date": "2026-10-07",
-      "date_source": "source",
-      "article_date": "2026-10-07",
-      "first_seen_at": "2026-10-07",
-      "source": "KENLU",
-      "category": "跑步新聞",
-      "summary": "球參 AP 55 實測 UA Fox 3：CHARGED 中底短快直接、前後分離設計更靈活，AP 版橡膠外底耐磨好控制，是適合突破、急停與變向的純粹速度型後衛鞋。",
-      "url": "https://kenlu.net/2026/10/bavis-ap-55-ua-fox-3-review/",
-      "score": 22,
-      "source_origin": "candidate",
-      "published_at": "2026-12-29",
+      "published_at": "2026-12-30",
       "publish_status": "published",
       "source_aliases": [
         "KENLU"
@@ -195,7 +115,87 @@
       "url": "https://kenlu.net/2026/12/nike-caitlin-1-sea-of-red-ep-release-info/",
       "score": 20,
       "source_origin": "candidate",
-      "published_at": "2026-12-29",
+      "published_at": "2026-12-30",
+      "publish_status": "published",
+      "source_aliases": [
+        "KENLU"
+      ]
+    },
+    {
+      "id": "news-kenlu-net-2026-12-district-vision-x-new-balance-supercomp-rebel-release-info",
+      "type": "news",
+      "title": "District Vision x New Balance SuperComp Rebel 亞麻、灰色臺灣販售資訊整理",
+      "date": "2026-12-08",
+      "date_source": "source",
+      "article_date": "2026-12-08",
+      "first_seen_at": "2026-12-08",
+      "source": "KENLU",
+      "category": "跑鞋裝備",
+      "summary": "District Vision x New Balance SuperComp Rebel 推出亞麻、灰色兩色，12 月 8 日起於臺灣 New Balance 官網與 NB RUN 運動體驗店發售，售價 NT$6,880。",
+      "url": "https://kenlu.net/2026/12/district-vision-x-new-balance-supercomp-rebel-release-info/",
+      "score": 20,
+      "source_origin": "candidate",
+      "published_at": "2026-12-30",
+      "publish_status": "published",
+      "source_aliases": [
+        "KENLU"
+      ]
+    },
+    {
+      "id": "news-kenlu-net-2026-12-nike-caitlin-1-purple-venom-ep-release-info",
+      "type": "news",
+      "title": "配色名稱來自大學母校！Nike Caitlin 1 ‘Purple Venom’ EP 臺灣販售資訊整理",
+      "date": "2026-12-08",
+      "date_source": "source",
+      "article_date": "2026-12-08",
+      "first_seen_at": "2026-12-12",
+      "source": "KENLU",
+      "category": "跑鞋裝備",
+      "summary": "Nike Caitlin 1 ‘Purple Venom’ EP 配色致敬 Caitlin Clark 母校愛荷華大學，大童款 12/9 摩曼頓開賣、成人款 12/12 Nike 官網開賣，成人款售價 NT$4,300。",
+      "url": "https://kenlu.net/2026/12/nike-caitlin-1-purple-venom-ep-release-info/",
+      "score": 20,
+      "source_origin": "candidate",
+      "published_at": "2026-12-30",
+      "publish_status": "published",
+      "source_aliases": [
+        "KENLU"
+      ]
+    },
+    {
+      "id": "news-kenlu-net-2026-09-saucony-gore-tex-series-unboxing",
+      "type": "news",
+      "title": "不只是防水而已，Saucony 四雙 GTX 鞋款還藏著哪些巧思？",
+      "date": "2026-09-29",
+      "date_source": "source",
+      "article_date": "2026-09-29",
+      "first_seen_at": "2026-09-29",
+      "source": "KENLU",
+      "category": "跑鞋裝備",
+      "summary": "Saucony 2026 秋季推出四雙 GORE-TEX 鞋款，含 Triumph 24 GTX、Xodus Ultra 4 GTX 等，勘履實鞋整理設計巧思與定價。",
+      "url": "https://kenlu.net/2026/09/saucony-gore-tex-series-unboxing/",
+      "score": 20,
+      "source_origin": "candidate",
+      "published_at": "2026-12-30",
+      "publish_status": "published",
+      "source_aliases": [
+        "KENLU"
+      ]
+    },
+    {
+      "id": "news-kenlu-net-2026-12-new-balance-made-in-japan-991v1-lost-proto-release-info",
+      "type": "news",
+      "title": "致敬 991v1 誕生 25 週年！New Balance Made in Japan 991v1 Lost Proto 臺灣販售資訊整理",
+      "date": "2026-12-14",
+      "date_source": "source",
+      "article_date": "2026-12-14",
+      "first_seen_at": "2026-12-14",
+      "source": "KENLU",
+      "category": "跑鞋裝備",
+      "summary": "New Balance Made in Japan 991v1 Lost Proto 臺灣定價 16,800 元，12 月 15 日起在 NB GREY 台北、台中形象店發售。",
+      "url": "https://kenlu.net/2026/12/new-balance-made-in-japan-991v1-lost-proto-release-info/",
+      "score": 18,
+      "source_origin": "candidate",
+      "published_at": "2026-12-30",
       "publish_status": "published",
       "source_aliases": [
         "KENLU"
@@ -215,7 +215,7 @@
       "url": "https://kenlu.net/2026/12/66north-x-hoka-tor-ultra-lo-release-info/",
       "score": 18,
       "source_origin": "candidate",
-      "published_at": "2026-12-29",
+      "published_at": "2026-12-30",
       "publish_status": "published",
       "source_aliases": [
         "KENLU"
@@ -235,7 +235,7 @@
       "url": "https://www.womenshealthmag.com/tw/fashion/equipment/a73237702/best-shoes-for-back-pain-recommend/",
       "score": 18,
       "source_origin": "candidate",
-      "published_at": "2026-12-29",
+      "published_at": "2026-12-30",
       "publish_status": "published",
       "source_aliases": [
         "Women's Health Taiwan"
@@ -255,7 +255,7 @@
       "url": "https://kenlu.net/2026/11/invincible-x-madness-x-asics-gel-kayano-12-1-shadow-fragments-release-info/",
       "score": 18,
       "source_origin": "candidate",
-      "published_at": "2026-12-29",
+      "published_at": "2026-12-30",
       "publish_status": "published",
       "source_aliases": [
         "KENLU"
@@ -275,27 +275,7 @@
       "url": "https://kenlu.net/2026/11/wtaps-x-hoka-speedgoat-ts-release-info/",
       "score": 18,
       "source_origin": "candidate",
-      "published_at": "2026-12-29",
-      "publish_status": "published",
-      "source_aliases": [
-        "KENLU"
-      ]
-    },
-    {
-      "id": "news-kenlu-net-2026-12-nike-alphafly-4-pure-platinum-release-info",
-      "type": "news",
-      "title": "Nike Alphafly 4 ‘Pure Platinum’ 臺灣販售資訊整理",
-      "date": "2026-12-26",
-      "date_source": "source",
-      "article_date": "2026-12-26",
-      "first_seen_at": "2026-12-26",
-      "source": "KENLU",
-      "category": "跑鞋裝備",
-      "summary": "Nike Alphafly 4 ‘Pure Platinum’ 臺灣現已發售，為大家整理已經公布販售資訊的店點，實際販售方式機制與地點異動請以店家公告為準，更多鞋款販售消息也可參考站內的上市速報。",
-      "url": "https://kenlu.net/2026/12/nike-alphafly-4-pure-platinum-release-info/",
-      "score": 17,
-      "source_origin": "candidate",
-      "published_at": "2026-12-29",
+      "published_at": "2026-12-30",
       "publish_status": "published",
       "source_aliases": [
         "KENLU"
@@ -315,7 +295,27 @@
       "url": "https://kenlu.net/2026/12/nike-mind-001-mens-pregame-mules-hq4307-001-restock/",
       "score": 17,
       "source_origin": "candidate",
-      "published_at": "2026-12-29",
+      "published_at": "2026-12-30",
+      "publish_status": "published",
+      "source_aliases": [
+        "KENLU"
+      ]
+    },
+    {
+      "id": "news-kenlu-net-2026-12-nike-alphafly-4-pure-platinum-release-info",
+      "type": "news",
+      "title": "Nike Alphafly 4 ‘Pure Platinum’ 臺灣販售資訊整理",
+      "date": "2026-12-26",
+      "date_source": "source",
+      "article_date": "2026-12-26",
+      "first_seen_at": "2026-12-26",
+      "source": "KENLU",
+      "category": "跑鞋裝備",
+      "summary": "Nike Alphafly 4 ‘Pure Platinum’ 臺灣現已發售，為大家整理已經公布販售資訊的店點，實際販售方式機制與地點異動請以店家公告為準，更多鞋款販售消息也可參考站內的上市速報。",
+      "url": "https://kenlu.net/2026/12/nike-alphafly-4-pure-platinum-release-info/",
+      "score": 16,
+      "source_origin": "candidate",
+      "published_at": "2026-12-30",
       "publish_status": "published",
       "source_aliases": [
         "KENLU"
@@ -335,7 +335,27 @@
       "url": "https://kenlu.net/2026/12/action-bronson-x-new-balance-2811-raindance-juice-juice-release-info/",
       "score": 16,
       "source_origin": "candidate",
-      "published_at": "2026-12-29",
+      "published_at": "2026-12-30",
+      "publish_status": "published",
+      "source_aliases": [
+        "KENLU"
+      ]
+    },
+    {
+      "id": "news-kenlu-net-2026-12-up-there-x-new-balance-1890-horizon-release-info",
+      "type": "news",
+      "title": "採用可拆式鞋罩！UP THERE x New Balance 1890 ‘Horizon’ 臺灣發售資訊整理",
+      "date": "2026-12-10",
+      "date_source": "source",
+      "article_date": "2026-12-10",
+      "first_seen_at": "2026-12-11",
+      "source": "KENLU",
+      "category": "跑鞋裝備",
+      "summary": "UP THERE x New Balance 1890 ‘Horizon’ 臺灣 12 月 11 日發售，售價 NT$5,480，官網與 NB GREY 台北、台中店販售。",
+      "url": "https://kenlu.net/2026/12/up-there-x-new-balance-1890-horizon-release-info/",
+      "score": 16,
+      "source_origin": "candidate",
+      "published_at": "2026-12-30",
       "publish_status": "published",
       "source_aliases": [
         "KENLU"
@@ -355,7 +375,47 @@
       "url": "https://kenlu.net/2026/11/nike-acg-kigerfly-kiger-hike-picklejus/",
       "score": 15,
       "source_origin": "candidate",
-      "published_at": "2026-12-29",
+      "published_at": "2026-12-30",
+      "publish_status": "published",
+      "source_aliases": [
+        "KENLU"
+      ]
+    },
+    {
+      "id": "news-kenlu-net-2026-11-on-sky-high-goods-cloud-low-wp-shg-news",
+      "type": "news",
+      "title": "給農夫下田穿的 On？Sky High Farm Goods × On 推出防水懶人鞋 Cloud Low WP",
+      "date": "2026-11-06",
+      "date_source": "source",
+      "article_date": "2026-11-06",
+      "first_seen_at": "2026-11-07",
+      "source": "KENLU",
+      "category": "跑步新聞",
+      "summary": "On 與 Sky High Farm Goods 推出防水懶人鞋 Cloud Low WP，由農夫參與開發並下田測試，搭載雙層 Helion 泡棉與草莓彎月鞋齒外底，定價 240 美元，有全黑、棗棕兩色。",
+      "url": "https://kenlu.net/2026/11/on-sky-high-goods-cloud-low-wp-shg-news/",
+      "score": 15,
+      "source_origin": "candidate",
+      "published_at": "2026-12-30",
+      "publish_status": "published",
+      "source_aliases": [
+        "KENLU"
+      ]
+    },
+    {
+      "id": "news-kenlu-net-2026-10-loewe-x-on-cloudsolo-hikercloudtilt-cosmic-news",
+      "type": "news",
+      "title": "LOEWE × On 聯名登山鞋登場！Cloudsolo Hiker、Cloudtilt Cosmic 10/15 上市",
+      "date": "2026-10-14",
+      "date_source": "source",
+      "article_date": "2026-10-14",
+      "first_seen_at": "2026-10-16",
+      "source": "KENLU",
+      "category": "跑步新聞",
+      "summary": "LOEWE × On 2026 秋冬聯名推出 Cloudsolo Hiker 登山鞋與 Cloudtilt Cosmic，另有派克外套、工裝褲等機能服裝，10/15 上市。",
+      "url": "https://kenlu.net/2026/10/loewe-x-on-cloudsolo-hikercloudtilt-cosmic-news/",
+      "score": 15,
+      "source_origin": "candidate",
+      "published_at": "2026-12-30",
       "publish_status": "published",
       "source_aliases": [
         "KENLU"
@@ -375,7 +435,7 @@
       "url": "https://kenlu.net/2026/12/aime-leon-dore-x-new-balance-made-in-usa-993-release-info/",
       "score": 14,
       "source_origin": "candidate",
-      "published_at": "2026-12-29",
+      "published_at": "2026-12-30",
       "publish_status": "published",
       "source_aliases": [
         "KENLU"
@@ -395,7 +455,27 @@
       "url": "https://kenlu.net/2026/12/juntae-kim-x-asics-gel-kinetic-fr-release-info/",
       "score": 14,
       "source_origin": "candidate",
-      "published_at": "2026-12-29",
+      "published_at": "2026-12-30",
+      "publish_status": "published",
+      "source_aliases": [
+        "KENLU"
+      ]
+    },
+    {
+      "id": "news-kenlu-net-2026-12-new-balance-made-in-usa-990v7-u990bk7-release-info",
+      "type": "news",
+      "title": "New Balance Made in USA 990v7 黑色款臺灣販售資訊整理",
+      "date": "2026-12-10",
+      "date_source": "source",
+      "article_date": "2026-12-10",
+      "first_seen_at": "2026-12-11",
+      "source": "KENLU",
+      "category": "跑鞋裝備",
+      "summary": "New Balance 990v7 黑色款 U990BK7 臺灣 12 月 11 日發售，售價 NT$8,880，官網上午 11:00 開賣，NB GREY 台北、台中店同步販售。",
+      "url": "https://kenlu.net/2026/12/new-balance-made-in-usa-990v7-u990bk7-release-info/",
+      "score": 14,
+      "source_origin": "candidate",
+      "published_at": "2026-12-30",
       "publish_status": "published",
       "source_aliases": [
         "KENLU"
@@ -415,7 +495,47 @@
       "url": "https://kenlu.net/2026/12/hoka-tor-ultra-lo-1130310atpr-release-info/",
       "score": 14,
       "source_origin": "candidate",
-      "published_at": "2026-12-29",
+      "published_at": "2026-12-30",
+      "publish_status": "published",
+      "source_aliases": [
+        "KENLU"
+      ]
+    },
+    {
+      "id": "news-kenlu-net-2026-12-nike-caitlin-1-i-love-22-news",
+      "type": "news",
+      "title": "鞋帶串珠拼出專屬風格！Nike Caitlin 1 ‘I <3 22’ 即將開賣",
+      "date": "2026-12-29",
+      "date_source": "source",
+      "article_date": "2026-12-29",
+      "first_seen_at": "2026-12-30",
+      "source": "KENLU",
+      "category": "跑鞋裝備",
+      "summary": "Nike Caitlin 1 ‘I <3 22’ 登上臺灣 Nike 官網，絨毛鞋帶串上友誼手環珠子，拼出「CC」與「22」，鞋盒附情人節卡片與吊飾。型號 JJ9611-900，臺灣定價 4,300 元。",
+      "url": "https://kenlu.net/2026/12/nike-caitlin-1-i-love-22-news/",
+      "score": 13,
+      "source_origin": "candidate",
+      "published_at": "2026-12-30",
+      "publish_status": "published",
+      "source_aliases": [
+        "KENLU"
+      ]
+    },
+    {
+      "id": "news-kenlu-net-2026-12-new-balance-made-in-usa-990v7-u990gr7-restock-info",
+      "type": "news",
+      "title": "New Balance Made in USA 990v7 灰色款臺灣補貨發售資訊整理",
+      "date": "2026-12-30",
+      "date_source": "source",
+      "article_date": "2026-12-30",
+      "first_seen_at": "2026-12-30",
+      "source": "KENLU",
+      "category": "跑鞋裝備",
+      "summary": "New Balance Made in USA 990v7 灰色款臺灣 12 月 30 日起補貨發售，為大家整理已經公布販售資訊的店點，實際販售方式機制與地點異動請以店家公告為準，更多鞋款販售消息也可參考站內的上市速報。",
+      "url": "https://kenlu.net/2026/12/new-balance-made-in-usa-990v7-u990gr7-restock-info/",
+      "score": 12,
+      "source_origin": "candidate",
+      "published_at": "2026-12-30",
       "publish_status": "published",
       "source_aliases": [
         "KENLU"
@@ -435,27 +555,27 @@
       "url": "https://www.don1don.com/archives/242040/momentum-run-%e8%b7%91%e6%ad%a5%e9%ab%94%e9%a9%97%e5%ba%97%e7%99%bb%e5%a0%b4-%e5%8f%b0%e5%8c%97%e5%8f%b0%e5%8d%97%e9%9b%99%e7%ab%99%e9%96%8b%e8%b7%91-%e6%89%93%e9%80%a0%e8%b7%91%e8%80%85%e6%96%b0",
       "score": 12,
       "source_origin": "candidate",
-      "published_at": "2026-12-29",
+      "published_at": "2026-12-30",
       "publish_status": "published",
       "source_aliases": [
         "動一動"
       ]
     },
     {
-      "id": "news-kenlu-net-2026-12-kevin-durant-on-his-relationship-with-nike",
+      "id": "news-kenlu-net-2026-12-nike-air-flightposite-iii-og-retro-27ss",
       "type": "news",
-      "title": "還是愛著 Nike！解約事件後 KD 首度受訪：希望能延續這段關係",
-      "date": "2026-12-24",
+      "title": "元年後首次復刻 Nike Air Flightposite III 黑藍 OG 色回歸時間曝光",
+      "date": "2026-12-29",
       "date_source": "source",
-      "article_date": "2026-12-24",
-      "first_seen_at": "2026-12-25",
+      "article_date": "2026-12-29",
+      "first_seen_at": "2026-12-30",
       "source": "KENLU",
       "category": "跑鞋裝備",
-      "summary": "勘履滑手機 / 還是愛著 Nike！解約事件後 KD 首度受訪：希望能延續這段關係。",
-      "url": "https://kenlu.net/2026/12/kevin-durant-on-his-relationship-with-nike/",
+      "summary": "新聞分享 / 元年後首次復刻 Nike Air Flightposite III 黑藍 OG 色回歸時間曝光。",
+      "url": "https://kenlu.net/2026/12/nike-air-flightposite-iii-og-retro-27ss/",
       "score": 11,
       "source_origin": "candidate",
-      "published_at": "2026-12-29",
+      "published_at": "2026-12-30",
       "publish_status": "published",
       "source_aliases": [
         "KENLU"
@@ -475,7 +595,27 @@
       "url": "https://kenlu.net/2026/12/asics-gel-kayano-14-2027-new-colorways-news/",
       "score": 11,
       "source_origin": "candidate",
-      "published_at": "2026-12-29",
+      "published_at": "2026-12-30",
+      "publish_status": "published",
+      "source_aliases": [
+        "KENLU"
+      ]
+    },
+    {
+      "id": "news-kenlu-net-2026-12-mizuno-wave-rider-10-baishatun-release-info",
+      "type": "news",
+      "title": "神級聯名鼻祖回歸！MIZUNO WAVE RIDER 10 白沙屯聯名款 臺灣販售資訊整理",
+      "date": "2026-12-08",
+      "date_source": "source",
+      "article_date": "2026-12-08",
+      "first_seen_at": "2026-12-30",
+      "source": "KENLU",
+      "category": "跑鞋裝備",
+      "summary": "MIZUNO WAVE RIDER 10 白沙屯聯名款臺灣將於 12 月中旬上市，為大家整理已經公布販售資訊的店點，實際販售方式機制與地點異動請以店家公告為準，更多鞋款販售消息也可參考站內的上市速報。",
+      "url": "https://kenlu.net/2026/12/mizuno-wave-rider-10-baishatun-release-info/",
+      "score": 11,
+      "source_origin": "candidate",
+      "published_at": "2026-12-30",
       "publish_status": "published",
       "source_aliases": [
         "KENLU"
@@ -495,30 +635,30 @@
       "url": "https://kenlu.net/2026/12/asics-gel-nimbus-29-feature/",
       "score": 11,
       "source_origin": "candidate",
-      "published_at": "2026-12-29",
+      "published_at": "2026-12-30",
       "publish_status": "published",
       "source_aliases": [
         "KENLU"
       ]
     },
     {
-      "id": "news-kenlu-net-2026-12-hoka-taiwan-store-list",
+      "id": "news-www-don1don-com-archives-244432-e5-9b-a0-e7-82-ba-e5-85-85-e9-9b-bb-e7-b7-9a-e8-",
       "type": "news",
-      "title": "店點資訊 / HOKA 臺灣門市一覽：品牌門市、Outlet 與多品牌店",
-      "date": "2026-12-29",
-      "date_source": "source",
-      "article_date": "2026-12-29",
-      "first_seen_at": "2026-12-29",
-      "source": "KENLU",
+      "title": "因為充電線而丟失優勝 反思越野跑強制裝備的出發點",
+      "date": "2026-12-30",
+      "date_source": "first_seen",
+      "article_date": "",
+      "first_seen_at": "2026-12-30",
+      "source": "動一動",
       "category": "跑鞋裝備",
-      "summary": "HOKA 台灣門市在哪？整理台北、桃園、新竹、台中、台南、高雄 9 間品牌門市、專櫃與 Outlet，以及 44 家買得到 HOKA 的多品牌店，附地址和電話，2026 年 12 月 29 日 查核。",
-      "url": "https://kenlu.net/2026/12/hoka-taiwan-store-list/",
+      "summary": "十二月底，凱樂石 FUGA 深圳 100 跑山賽暨 TORX 中國站，中國女子越野跑選手陳霖在賽事後半段反超斯洛維尼亞選手 Martina Klančnik Potrč ，以 11 小時 19 分 05 秒率先抵達終點。然而，在賽後強制裝備檢查中，陳霖因攜帶的行動電源未配備充電線。",
+      "url": "https://www.don1don.com/archives/244432/%e5%9b%a0%e7%82%ba%e5%85%85%e9%9b%bb%e7%b7%9a%e8%80%8c%e4%b8%9f%e5%a4%b1%e5%84%aa%e5%8b%9d-%e5%8f%8d%e6%80%9d%e8%b6%8a%e9%87%8e%e8%b7%91%e5%bc%b7%e5%88%b6%e8%a3%9d%e5%82%99%e7%9a%84%e5%87%ba%e7%99%bc",
       "score": 9,
       "source_origin": "candidate",
-      "published_at": "2026-12-29",
+      "published_at": "2026-12-30",
       "publish_status": "published",
       "source_aliases": [
-        "KENLU"
+        "動一動"
       ]
     },
     {
@@ -535,27 +675,87 @@
       "url": "https://kenlu.net/2026/12/kiko-kostadinov-asics-pause-news/",
       "score": 9,
       "source_origin": "candidate",
-      "published_at": "2026-12-29",
+      "published_at": "2026-12-30",
       "publish_status": "published",
       "source_aliases": [
         "KENLU"
       ]
     },
     {
-      "id": "news-kenlu-net-2026-09-saucony-gore-tex-series-unboxing",
+      "id": "news-kenlu-net-2026-12-asics-energy-multiplier-blast-family",
       "type": "news",
-      "title": "不只是防水而已，Saucony 四雙 GTX 鞋款還藏著哪些巧思？",
-      "date": "2026-09-29",
+      "title": "能量倍增器？ASICS 全新泡棉 Energy Multiplier 曝光，預告 2027 年 BLAST 家族搶先搭載",
+      "date": "2026-12-04",
       "date_source": "source",
-      "article_date": "2026-09-29",
-      "first_seen_at": "2026-09-29",
+      "article_date": "2026-12-04",
+      "first_seen_at": "2026-12-05",
       "source": "KENLU",
       "category": "跑鞋裝備",
-      "summary": "Saucony 2026 秋季推出四雙 GORE-TEX 鞋款，含 Triumph 24 GTX、Xodus Ultra 4 GTX 等，勘履實鞋整理設計巧思與定價。",
-      "url": "https://kenlu.net/2026/09/saucony-gore-tex-series-unboxing/",
+      "summary": "ASICS 全新中底泡棉 Energy Multiplier 在德州 TRE 展場曝光，預計 2027 年用在 BLAST 家族，美國商標申請中另見新名稱 METABLAST。",
+      "url": "https://kenlu.net/2026/12/asics-energy-multiplier-blast-family/",
       "score": 9,
       "source_origin": "candidate",
-      "published_at": "2026-12-29",
+      "published_at": "2026-12-30",
+      "publish_status": "published",
+      "source_aliases": [
+        "KENLU"
+      ]
+    },
+    {
+      "id": "news-kenlu-net-2026-12-feature-asics-winjob-cp221-sb-in-the-sun",
+      "type": "news",
+      "title": "有防穿刺墊片也能穿得輕巧靈活？/ 太陽下的男人分享 ASICS WINJOB CP221 SB 著用心得",
+      "date": "2026-10-28",
+      "date_source": "source",
+      "article_date": "2026-10-28",
+      "first_seen_at": "2026-12-14",
+      "source": "KENLU",
+      "category": "跑鞋裝備",
+      "summary": "板模團隊《太陽下的男人》實穿 ASICS WINJOB CP221 SB：防彈布纖維防穿刺墊片、玻璃纖維護趾，26.5cm 單腳約 470 公克，聊爬鷹架、半蹲作業時的腳感。",
+      "url": "https://kenlu.net/2026/12/feature-asics-winjob-cp221-sb-in-the-sun/",
+      "score": 9,
+      "source_origin": "candidate",
+      "published_at": "2026-12-30",
+      "publish_status": "published",
+      "source_aliases": [
+        "KENLU"
+      ]
+    },
+    {
+      "id": "news-www-don1don-com-archives-244407-2026-e5-b9-b4-e8-b7-af-e8-b7-91-e8-b3-bd-e4-ba-8",
+      "type": "news",
+      "title": "2026 年路跑賽事回顧：1 英里、5 公里、10 公里及半馬至全馬",
+      "date": "2026-12-30",
+      "date_source": "first_seen",
+      "article_date": "",
+      "first_seen_at": "2026-12-30",
+      "source": "動一動",
+      "category": "賽事資訊",
+      "summary": "2026 年即將謝幕之前，讓我們一起回頭盤點今年田徑各項目的精彩時刻，這一篇回顧主要針對全球公路 1 英里、5 公里、10 公里及半馬至全馬。",
+      "url": "https://www.don1don.com/archives/244407/2026-%e5%b9%b4%e8%b7%af%e8%b7%91%e8%b3%bd%e4%ba%8b%e5%9b%9e%e9%a1%a7%ef%bc%9a1-%e8%8b%b1%e9%87%8c%e3%80%815-%e5%85%ac%e9%87%8c%e3%80%8110-%e5%85%ac%e9%87%8c%e5%8f%8a%e5%8d%8a%e9%a6%ac%e8%87%b3",
+      "score": 8,
+      "source_origin": "candidate",
+      "published_at": "2026-12-30",
+      "publish_status": "published",
+      "source_aliases": [
+        "動一動"
+      ]
+    },
+    {
+      "id": "news-kenlu-net-2026-12-hoka-taiwan-store-list",
+      "type": "news",
+      "title": "店點資訊 / HOKA 臺灣門市一覽：品牌門市、Outlet 與多品牌店",
+      "date": "2026-12-29",
+      "date_source": "source",
+      "article_date": "2026-12-29",
+      "first_seen_at": "2026-12-29",
+      "source": "KENLU",
+      "category": "跑鞋裝備",
+      "summary": "HOKA 台灣門市在哪？整理台北、桃園、新竹、台中、台南、高雄 9 間品牌門市、專櫃與 Outlet，以及 44 家買得到 HOKA 的多品牌店，附地址和電話，2026 年 12 月 29 日 查核。",
+      "url": "https://kenlu.net/2026/12/hoka-taiwan-store-list/",
+      "score": 8,
+      "source_origin": "candidate",
+      "published_at": "2026-12-30",
       "publish_status": "published",
       "source_aliases": [
         "KENLU"
@@ -575,7 +775,7 @@
       "url": "https://bouncin.net/p/news/hot-topics/6358/nike-ends-kevin-durant-partnership-2026",
       "score": 8,
       "source_origin": "candidate",
-      "published_at": "2026-12-29",
+      "published_at": "2026-12-30",
       "publish_status": "published",
       "source_aliases": [
         "Bounce"
@@ -595,7 +795,7 @@
       "url": "https://www.don1don.com/archives/244403/%e4%b8%8d%e8%a6%81%e6%8b%bf%e8%b5%b0%e6%88%91%e7%9a%84%e6%b0%b4%e7%93%b6-%e8%b7%91%e6%ad%a5%e4%b8%8d%e5%8f%af%e9%81%bf%e5%85%8d%e7%9a%84%e5%b0%8f%e4%ba%8b",
       "score": 7,
       "source_origin": "candidate",
-      "published_at": "2026-12-29",
+      "published_at": "2026-12-30",
       "publish_status": "published",
       "source_aliases": [
         "動一動"
@@ -615,7 +815,7 @@
       "url": "https://kenlu.net/2026/12/kenlu-editor-2026-sneakers-that-break-our-principles/",
       "score": 7,
       "source_origin": "candidate",
-      "published_at": "2026-12-29",
+      "published_at": "2026-12-30",
       "publish_status": "published",
       "source_aliases": [
         "KENLU"
@@ -635,7 +835,7 @@
       "url": "https://kenlu.net/2026/12/kenlu-editor-2026-best-value-sneaker/",
       "score": 7,
       "source_origin": "candidate",
-      "published_at": "2026-12-29",
+      "published_at": "2026-12-30",
       "publish_status": "published",
       "source_aliases": [
         "KENLU"
@@ -655,30 +855,10 @@
       "url": "https://www.don1don.com/archives/243491/%e6%8f%90%e5%8d%87%e8%a1%a8%e7%8f%be-3-%e9%a6%ac%e6%8b%89%e6%9d%be%e8%b7%91%e8%80%85%e4%b8%8d%e5%8f%af%e5%bf%bd%e7%95%a5%e7%9a%84%e7%94%9f%e6%b4%bb%e8%aa%b2%e9%a1%8c",
       "score": 7,
       "source_origin": "candidate",
-      "published_at": "2026-12-29",
+      "published_at": "2026-12-30",
       "publish_status": "published",
       "source_aliases": [
         "動一動"
-      ]
-    },
-    {
-      "id": "news-kenlu-net-2026-12-asics-energy-multiplier-blast-family",
-      "type": "news",
-      "title": "能量倍增器？ASICS 全新泡棉 Energy Multiplier 曝光，預告 2027 年 BLAST 家族搶先搭載",
-      "date": "2026-12-04",
-      "date_source": "source",
-      "article_date": "2026-12-04",
-      "first_seen_at": "2026-12-05",
-      "source": "KENLU",
-      "category": "跑鞋裝備",
-      "summary": "ASICS 全新中底泡棉 Energy Multiplier 在德州 TRE 展場曝光，預計 2027 年用在 BLAST 家族，美國商標申請中另見新名稱 METABLAST。",
-      "url": "https://kenlu.net/2026/12/asics-energy-multiplier-blast-family/",
-      "score": 7,
-      "source_origin": "candidate",
-      "published_at": "2026-12-29",
-      "publish_status": "published",
-      "source_aliases": [
-        "KENLU"
       ]
     },
     {
@@ -695,7 +875,7 @@
       "url": "https://kenlu.net/2026/12/kenlu-editor-2026-the-sneaker-we-want-to-back-up/",
       "score": 7,
       "source_origin": "candidate",
-      "published_at": "2026-12-29",
+      "published_at": "2026-12-30",
       "publish_status": "published",
       "source_aliases": [
         "KENLU"
@@ -715,7 +895,7 @@
       "url": "https://kenlu.net/2026/12/atmos-asics-gel-tokyo-leak-news/",
       "score": 7,
       "source_origin": "candidate",
-      "published_at": "2026-12-29",
+      "published_at": "2026-12-30",
       "publish_status": "published",
       "source_aliases": [
         "KENLU"
@@ -735,27 +915,7 @@
       "url": "https://kenlu.net/2026/11/wtaps-x-hoka-speedgoat-ts-news/",
       "score": 7,
       "source_origin": "candidate",
-      "published_at": "2026-12-29",
-      "publish_status": "published",
-      "source_aliases": [
-        "KENLU"
-      ]
-    },
-    {
-      "id": "news-kenlu-net-2026-12-feature-asics-winjob-cp221-sb-in-the-sun",
-      "type": "news",
-      "title": "有防穿刺墊片也能穿得輕巧靈活？/ 太陽下的男人分享 ASICS WINJOB CP221 SB 著用心得",
-      "date": "2026-10-28",
-      "date_source": "source",
-      "article_date": "2026-10-28",
-      "first_seen_at": "2026-12-14",
-      "source": "KENLU",
-      "category": "跑鞋裝備",
-      "summary": "板模團隊《太陽下的男人》實穿 ASICS WINJOB CP221 SB：防彈布纖維防穿刺墊片、玻璃纖維護趾，26.5cm 單腳約 470 公克，聊爬鷹架、半蹲作業時的腳感。",
-      "url": "https://kenlu.net/2026/12/feature-asics-winjob-cp221-sb-in-the-sun/",
-      "score": 7,
-      "source_origin": "candidate",
-      "published_at": "2026-12-29",
+      "published_at": "2026-12-30",
       "publish_status": "published",
       "source_aliases": [
         "KENLU"
@@ -775,27 +935,7 @@
       "url": "https://www.don1don.com/archives/242089/%e3%80%8a%e4%ba%ba%e5%90%b6%ef%bc%8c%e7%82%ba%e4%bb%80%e9%ba%bc%e8%a6%81%e8%b7%91%e6%ad%a5%ef%bc%9f%e3%80%8b%e9%82%b5%e6%95%ac%e4%b8%80%e5%b0%88%e8%a8%aa%ef%bd%9c%e5%87%ba%e7%99%bc%e4%b9%8b%e5%be%8c",
       "score": 7,
       "source_origin": "candidate",
-      "published_at": "2026-12-29",
-      "publish_status": "published",
-      "source_aliases": [
-        "動一動"
-      ]
-    },
-    {
-      "id": "news-www-don1don-com-archives-244302-2032-e5-b8-83-e9-87-8c-e6-96-af-e6-9c-ac-e5-a5-a",
-      "type": "news",
-      "title": "2032 布里斯本奧運首輪名單未見，HYROX 進奧運？再等等",
-      "date": "2026-12-24",
-      "date_source": "first_seen",
-      "article_date": "",
-      "first_seen_at": "2026-12-24",
-      "source": "動一動",
-      "category": "跑步新聞",
-      "summary": "國際奧會（IOC）執行委員會上週公布 2032 年布里斯本奧運首輪競賽項目的建議名單，HYROX 未入列。12 月 17 日國際奧會在公佈了 38 個自動入選名單，將另外 18 個項目送入下一階段評估，爭取剩下的 9 個名額。",
-      "url": "https://www.don1don.com/archives/244302/2032-%e5%b8%83%e9%87%8c%e6%96%af%e6%9c%ac%e5%a5%a7%e9%81%8b%e9%a6%96%e8%bc%aa%e5%90%8d%e5%96%ae%e6%9c%aa%e8%a6%8b%ef%bc%8chyrox-%e9%80%b2%e5%a5%a7%e9%81%8b%ef%bc%9f%e5%86%8d%e7%ad%89%e7%ad%89",
-      "score": 6,
-      "source_origin": "candidate",
-      "published_at": "2026-12-29",
+      "published_at": "2026-12-30",
       "publish_status": "published",
       "source_aliases": [
         "動一動"
@@ -815,7 +955,7 @@
       "url": "https://www.don1don.com/archives/243788/%e5%9c%a8%e4%b8%8d%e5%ae%8c%e7%be%8e%e4%b8%ad%e8%b7%91%e5%87%ba%e8%87%aa%e5%b7%b1%e7%9a%84%e5%9c%93%e6%bb%bf-%e6%9e%97%e7%a5%90%e8%91%b6%e7%9a%84%e8%bf%bd%e5%a4%a2%e6%97%85%e7%a8%8b",
       "score": 6,
       "source_origin": "candidate",
-      "published_at": "2026-12-29",
+      "published_at": "2026-12-30",
       "publish_status": "published",
       "source_aliases": [
         "動一動"
@@ -835,7 +975,7 @@
       "url": "https://www.womenshealthmag.com/tw/fitness/work-outs/g74796262/indoor-walking-workout-30-mins/",
       "score": 5,
       "source_origin": "candidate",
-      "published_at": "2026-12-29",
+      "published_at": "2026-12-30",
       "publish_status": "published",
       "source_aliases": [
         "Women's Health Taiwan"
@@ -855,7 +995,7 @@
       "url": "https://www.womenshealthmag.com/tw/fitness/work-outs/a74788593/garland-pose-yoga/",
       "score": 5,
       "source_origin": "candidate",
-      "published_at": "2026-12-29",
+      "published_at": "2026-12-30",
       "publish_status": "published",
       "source_aliases": [
         "Women's Health Taiwan"
@@ -875,7 +1015,7 @@
       "url": "https://www.womenshealthmag.com/tw/fitness/celeb-workoutsecret/g74637326/twice-tzuyu-weight-loss-diet/",
       "score": 5,
       "source_origin": "candidate",
-      "published_at": "2026-12-29",
+      "published_at": "2026-12-30",
       "publish_status": "published",
       "source_aliases": [
         "Women's Health Taiwan"
@@ -895,7 +1035,7 @@
       "url": "https://www.hk01.com/%E4%B8%AD%E5%B0%8F%E5%AD%B8%E6%A0%A1%E5%9C%92/60413796/%E5%9F%BA%E6%A6%AE%E5%B0%8F%E5%AD%B8%E5%82%91%E9%9D%92%E6%A0%A1%E9%95%B7%E6%A5%8A%E9%8A%B3%E6%B9%98-%E8%BE%A6%E8%B7%91%E6%9C%83%E5%85%8D%E5%9F%BA%E5%B1%A4%E5%AD%B8%E8%B2%BB-%E4%BB%A5%E8%B7%91%E6%AD%A5%E5%95%9F%E7%99%BC%E5%A4%B1%E8%90%BD%E4%BA%BA%E7%94%9F",
       "score": 5,
       "source_origin": "candidate",
-      "published_at": "2026-12-29",
+      "published_at": "2026-12-30",
       "publish_status": "published",
       "source_aliases": [
         "HK01 跑步"
@@ -915,7 +1055,7 @@
       "url": "https://www.hk01.com/%E8%B7%91%E6%AD%A5/60418167/%E6%B8%A3%E6%89%93%E9%A6%AC%E6%8B%89%E6%9D%BE2027-%E6%96%B0%E5%A2%9E%E5%85%AC%E7%9C%BE%E6%8A%95%E9%81%B8%E5%8D%81%E5%A4%A7%E6%9C%80%E6%92%90%E8%B7%91%E6%89%8B%E5%B0%8F%E5%BA%97-%E5%8D%B3%E6%97%A5%E8%B5%B7%E5%B1%95%E9%96%8B%E6%8F%90%E5%90%8D",
       "score": 5,
       "source_origin": "candidate",
-      "published_at": "2026-12-29",
+      "published_at": "2026-12-30",
       "publish_status": "published",
       "source_aliases": [
         "HK01 跑步"
@@ -935,7 +1075,7 @@
       "url": "https://www.womenshealthmag.com/tw/fitness/work-outs/a74791282/strength-training-makes-younger-study/",
       "score": 4,
       "source_origin": "candidate",
-      "published_at": "2026-12-29",
+      "published_at": "2026-12-30",
       "publish_status": "published",
       "source_aliases": [
         "Women's Health Taiwan"
@@ -955,7 +1095,7 @@
       "url": "https://irsports.com.tw/w/bd/1576",
       "score": 4,
       "source_origin": "candidate",
-      "published_at": "2026-12-29",
+      "published_at": "2026-12-30",
       "publish_status": "published",
       "source_aliases": [
         "IR SPORTS"
@@ -975,7 +1115,7 @@
       "url": "https://running.biji.co/index.php?q=news&act=info&id=114698&subtitle=%E3%80%90%E7%B7%A8%E8%BC%AF%E9%96%8B%E7%AE%B1%E3%80%91HOKA%202026%20%E8%B7%91%E9%9E%8B%E7%9F%A9%E9%99%A3%EF%BD%9C%E5%BE%9E%E6%97%A5%E5%B8%B8%E8%A8%93%E7%B7%B4%E5%88%B0%E5%85%A8%E9%A6%AC%E6%AF%94%E8%B3%BD%EF%BC%8C5%20%E6%AC%BE%E9%9E%8B%E5%9E%8B%E4%B8%80%E6%AC%A1%E7%9C%8B%E6%87%82",
       "score": 32,
       "source_origin": "archive",
-      "published_at": "2026-12-29",
+      "published_at": "2026-12-30",
       "publish_status": "published",
       "source_aliases": [
         "運動筆記"
@@ -995,148 +1135,11 @@
       "url": "https://running.biji.co/index.php?q=news&act=info&id=114793&subtitle=%E3%80%90%E7%B7%A8%E8%BC%AF%E9%96%8B%E7%AE%B1%E3%80%91%E7%B0%A1%E6%BD%94%E7%9A%84%E8%97%9D%E8%A1%93%20On%20LightSpray%20Cloudmonster%203%20Hyper&label=all",
       "score": 30,
       "source_origin": "archive",
-      "published_at": "2026-12-29",
+      "published_at": "2026-12-30",
       "publish_status": "published",
       "source_aliases": [
         "運動筆記"
       ]
-    },
-    {
-      "id": "news-kenlu-net-2026-11-hoka-clifton-11-gtx-speedgoat-7-hike-gtx-feature",
-      "type": "news",
-      "title": "HOKA 防水系列登場 / Clifton 11 GTX、Speedgoat 7 Hike GTX 從城市路跑到山野健行都適合",
-      "date": "2026-11-11",
-      "date_source": "source",
-      "article_date": "2026-11-11",
-      "first_seen_at": "2026-11-07",
-      "source": "KENLU",
-      "category": "賽事資訊",
-      "summary": "HOKA Clifton 11 GTX 與 Speedgoat 7 Hike GTX 搭載 GORE-TEX 防水，2026 年 11 月臺灣定價 5,680、6,980 元。",
-      "url": "https://kenlu.net/2026/11/hoka-clifton-11-gtx-speedgoat-7-hike-gtx-feature/",
-      "score": 28,
-      "source_origin": "archive",
-      "published_at": "2026-12-29",
-      "publish_status": "published",
-      "source_aliases": [
-        "KENLU"
-      ]
-    },
-    {
-      "id": "news-kenlu-net-2026-09-puma-deviate-nitro-elite-4-review-by-caleb",
-      "type": "news",
-      "title": "網友 Caleb 教練鞋評 / PUMA Deviate NITRO Elite 4",
-      "date": "2026-09-29",
-      "date_source": "first_seen",
-      "article_date": "",
-      "first_seen_at": "2026-09-29",
-      "source": "KENLU",
-      "category": "跑鞋裝備",
-      "summary": "對於想要挑戰半馬 Sub-85 的跑者來說，選擇賽事跑鞋最怕兩件事： 一是鞋子太過暴力難以駕馭，二是賽事後段體能下滑時失去了保護力。這次接觸全新的 PUMA Deviate NITRO Elite 4，實測訓練兩週課表後，它給我的感受只有兩個字：「踏實」。",
-      "url": "https://kenlu.net/2026/09/puma-deviate-nitro-elite-4-review-by-caleb/",
-      "score": 28,
-      "source_origin": "archive",
-      "published_at": "2026-12-29",
-      "publish_status": "published",
-      "source_aliases": [
-        "KENLU"
-      ]
-    },
-    {
-      "id": "news-kenlu-net-2026-12-brooks-glycerin-max-3-official-news",
-      "type": "news",
-      "title": "官方新聞 / 換上 DNA RISE TUNED 中底！BROOKS GLYCERIN MAX 3 超級甘油第三代，12 月登場",
-      "date": "2026-12-02",
-      "date_source": "first_seen",
-      "article_date": "",
-      "first_seen_at": "2026-12-02",
-      "source": "KENLU",
-      "category": "跑鞋裝備",
-      "summary": "BROOKS「超級甘油」第三代 GLYCERIN MAX 3 將於 12 月上市，中底換上雙重密度超臨界發泡的 DNA RISE TUNED，單腳重量 303 公克，比前代少 9 公克。",
-      "url": "https://kenlu.net/2026/12/brooks-glycerin-max-3-official-news/",
-      "score": 26,
-      "source_origin": "archive",
-      "published_at": "2026-12-29",
-      "publish_status": "published",
-      "source_aliases": [
-        "KENLU"
-      ]
-    },
-    {
-      "id": "news-bouncin-net-p-news-events-6262-new-balance-2026-10k-city-run-recap",
-      "type": "news",
-      "title": "2026 New Balance 10K 城市路跑系列賽登場！韋禮安驚喜開唱、近 7,000 名跑者共襄盛舉",
-      "date": "2026-11-03",
-      "date_source": "source",
-      "article_date": "2026-11-03",
-      "first_seen_at": "2026-11-04",
-      "source": "Bounce",
-      "category": "賽事資訊",
-      "summary": "2026 New Balance「10K 城市路跑系列賽」熱力開跑！賽事邁入第二屆。",
-      "url": "https://bouncin.net/p/news/events/6262/new-balance-2026-10k-city-run-recap",
-      "score": 25,
-      "source_origin": "archive",
-      "published_at": "2026-12-29",
-      "publish_status": "published",
-      "source_aliases": [
-        "Bounce"
-      ]
-    },
-    {
-      "id": "news-kenlu-net-2026-12-adidas-adizero-ekiden-pack-2026-evo-sl-2-official-news",
-      "type": "news",
-      "title": "官方新聞 / adidas ADIZERO EKIDEN 箱根驛傳新色登場，EVO SL 2 臺北馬拉松運動博覽會搶先販售",
-      "date": "2026-12-16",
-      "date_source": "first_seen",
-      "article_date": "",
-      "first_seen_at": "2026-12-16",
-      "source": "KENLU",
-      "category": "賽事資訊",
-      "summary": "adidas ADIZERO EKIDEN 箱根驛傳系列推出紅藍漸層新色，ADIZERO EVO SL 2 箱根配色 12 月 17 日至 19 日於臺北馬拉松運動博覽會獨家搶先販售，臺灣定價 NT$4,890。",
-      "url": "https://kenlu.net/2026/12/adidas-adizero-ekiden-pack-2026-evo-sl-2-official-news/",
-      "score": 24,
-      "source_origin": "archive",
-      "published_at": "2026-12-29",
-      "publish_status": "published",
-      "source_aliases": [
-        "KENLU"
-      ]
-    },
-    {
-      "id": "news-kenlu-net-2026-12-brooks-2026-taipei-marathon-expo-official-news",
-      "type": "news",
-      "title": "官方新聞 / 鞋衣全面 8 折起！BROOKS 進駐 2026 台北馬拉松 EXPO，GLYCERIN MAX 3、HYPERION ELITE 6 新色同場亮相",
-      "date": "2026-12-12",
-      "date_source": "first_seen",
-      "article_date": "",
-      "first_seen_at": "2026-12-12",
-      "source": "KENLU",
-      "category": "跑鞋裝備",
-      "summary": "BROOKS 12 月 17 日至 19 日進駐 2026 台北馬拉松 EXPO 攤位 240，鞋衣全面 8 折起、滿額送贈品；12 月 19 日另有 10 位菁英選手領跑 Shakeout Run。",
-      "url": "https://kenlu.net/2026/12/brooks-2026-taipei-marathon-expo-official-news/",
-      "score": 24,
-      "source_origin": "archive",
-      "published_at": "2026-12-29",
-      "publish_status": "published",
-      "source_aliases": [
-        "KENLU"
-      ]
-    },
-    {
-      "id": "news-bouncin-net-p-news-new-stuff-6336-puma-represent-247-deviate-nitro-elite-4-pure-",
-      "type": "news",
-      "title": "PUMA x REPRESENT 247 第三波聯名跑鞋登場 從日常訓練到比賽日一次滿足",
-      "date": "2026-12-10",
-      "date_source": "source",
-      "article_date": "2026-12-10",
-      "first_seen_at": "2026-12-10",
-      "source": "Bounce",
-      "category": "跑鞋裝備",
-      "summary": "PUMA 與英國時尚品牌 REPRESENT 旗下機能服飾支線 247，正式宣布推出第三度聯名系列。",
-      "url": "https://bouncin.net/p/news/new-stuff/6336/puma-represent-247-deviate-nitro-elite-4-pure-release",
-      "score": 23,
-      "source_origin": "archive",
-      "published_at": "2026-12-29",
-      "publish_status": "published"
     },
     {
       "id": "news-www-tomsguide-com-wellness-running-i-ran-40-miles-in-the-brooks-hyperion-max-4-h",
@@ -1152,7 +1155,7 @@
       "url": "https://www.tomsguide.com/wellness/running/i-ran-40-miles-in-the-brooks-hyperion-max-4-heres-why-i-think-it-misses-the-mark",
       "score": 18,
       "source_origin": "candidate",
-      "published_at": "2026-12-29",
+      "published_at": "2026-12-30",
       "publish_status": "published",
       "source_aliases": [
         "Tom's Guide Running"
@@ -1172,7 +1175,7 @@
       "url": "https://www.tomsguide.com/wellness/running/i-ran-40-miles-in-the-brooks-ghost-amp-and-id-actually-buy-it-over-the-ghost-18",
       "score": 16,
       "source_origin": "candidate",
-      "published_at": "2026-12-29",
+      "published_at": "2026-12-30",
       "publish_status": "published",
       "source_aliases": [
         "Tom's Guide Running"
@@ -1192,7 +1195,7 @@
       "url": "https://www.tomsguide.com/wellness/running/ive-tested-almost-every-hoka-running-shoe-and-4-of-the-best-are-reduced-right-now-including-the-clifton-10",
       "score": 30,
       "source_origin": "archive",
-      "published_at": "2026-12-29",
+      "published_at": "2026-12-30",
       "publish_status": "published",
       "source_aliases": [
         "Tom's Guide Running"
@@ -1212,7 +1215,7 @@
       "url": "https://kenlu.net/2026/12/brooks-ghost-trail-2-official-news/",
       "score": 35,
       "source_origin": "candidate",
-      "published_at": "2026-12-29",
+      "published_at": "2026-12-30",
       "publish_status": "published",
       "source_aliases": [
         "KENLU"
@@ -1232,7 +1235,7 @@
       "url": "https://bouncin.net/p/news/new-stuff/6359/brooks-ghost-trail-2-road-to-trail-running-shoes",
       "score": 30,
       "source_origin": "candidate",
-      "published_at": "2026-12-29",
+      "published_at": "2026-12-30",
       "publish_status": "published",
       "source_aliases": [
         "Bounce"
@@ -1252,7 +1255,7 @@
       "url": "https://www.hk01.com/%E8%B7%91%E6%AD%A5/60423830/%E8%B7%91%E9%9E%8B%E6%8E%A8%E8%96%A6-%E9%99%B3%E9%8E%AE%E6%A6%AE%E5%AF%A6%E6%B8%AChoka%E9%A0%82%E7%B4%9A%E7%A2%B3%E6%9D%BF%E8%B7%91%E9%9E%8B-%E4%BB%A5%E6%9C%80%E5%BC%B7%E5%88%A9%E5%99%A8%E5%BE%81%E6%88%B0%E4%BA%BA%E7%94%9F%E5%88%9D%E9%A6%AC",
       "score": 25,
       "source_origin": "candidate",
-      "published_at": "2026-12-29",
+      "published_at": "2026-12-30",
       "publish_status": "published",
       "source_aliases": [
         "HK01 跑步"
@@ -1272,7 +1275,7 @@
       "url": "https://www.hk01.com/%E8%B7%91%E6%AD%A5/60398282/%E8%B7%91%E9%9E%8B%E6%8E%A8%E8%96%A62026-2027-asics-nike-adidas%E7%AD%89%E6%9C%80%E6%96%B0%E8%B7%91%E9%9E%8B-%E8%B3%87%E6%B7%B1%E8%B7%91%E6%89%8B%E5%AF%A6%E6%B8%AC",
       "score": 27,
       "source_origin": "candidate",
-      "published_at": "2026-12-29",
+      "published_at": "2026-12-30",
       "publish_status": "published",
       "source_aliases": [
         "HK01 跑步"
@@ -1292,7 +1295,7 @@
       "url": "https://kenlu.net/2026/10/asics-gel-slowcush-review-by-hung-yu/",
       "score": 26,
       "source_origin": "candidate",
-      "published_at": "2026-12-29",
+      "published_at": "2026-12-30",
       "publish_status": "published",
       "source_aliases": [
         "KENLU"
@@ -1312,7 +1315,7 @@
       "url": "https://www.womenshealthmag.com/tw/fashion/equipment/a74565685/adidas-adizero-evo-sl-2/",
       "score": 23,
       "source_origin": "candidate",
-      "published_at": "2026-12-29",
+      "published_at": "2026-12-30",
       "publish_status": "published",
       "source_aliases": [
         "Women's Health Taiwan"
@@ -1332,7 +1335,7 @@
       "url": "https://kenlu.net/2026/12/the-running-event-2026-on-running-line-up-news/",
       "score": 23,
       "source_origin": "candidate",
-      "published_at": "2026-12-29",
+      "published_at": "2026-12-30",
       "publish_status": "published",
       "source_aliases": [
         "KENLU"
@@ -1352,7 +1355,7 @@
       "url": "https://kenlu.net/2026/12/the-running-event-2026-saucony-line-up-news/",
       "score": 21,
       "source_origin": "candidate",
-      "published_at": "2026-12-29",
+      "published_at": "2026-12-30",
       "publish_status": "published",
       "source_aliases": [
         "KENLU"
@@ -1372,7 +1375,7 @@
       "url": "https://kenlu.net/2026/11/asics-nova-surge-4-low-news/",
       "score": 21,
       "source_origin": "candidate",
-      "published_at": "2026-12-29",
+      "published_at": "2026-12-30",
       "publish_status": "published",
       "source_aliases": [
         "KENLU"
@@ -1392,7 +1395,7 @@
       "url": "https://global.hk01.com/%E8%B7%91%E6%AD%A5/60412868/%E8%B7%91%E9%9E%8B%E6%8E%A8%E8%8D%90-adidas-pro-5%E5%AE%9E%E6%B5%8B-%E5%86%85%E6%AD%9B%E6%8E%A8%E8%BF%9B%E5%8A%9B%E5%AE%9C%E5%BD%93%E9%AB%98%E9%98%B6%E4%B8%87%E7%94%A8%E8%AE%AD%E7%BB%83%E9%9E%8B",
       "score": 17,
       "source_origin": "candidate",
-      "published_at": "2026-12-29",
+      "published_at": "2026-12-30",
       "publish_status": "published",
       "source_aliases": [
         "HK01 跑步"
@@ -1412,7 +1415,7 @@
       "url": "https://www.womenshealthmag.com/tw/fashion/equipment/a74140560/fastest-shoes-chicago-marathon-2026/",
       "score": 21,
       "source_origin": "candidate",
-      "published_at": "2026-12-29",
+      "published_at": "2026-12-30",
       "publish_status": "published",
       "source_aliases": [
         "Women's Health Taiwan"
@@ -1432,7 +1435,7 @@
       "url": "https://kenlu.net/2026/12/2026-adidas-adizero-ekiden-collection-release-info/",
       "score": 20,
       "source_origin": "candidate",
-      "published_at": "2026-12-29",
+      "published_at": "2026-12-30",
       "publish_status": "published",
       "source_aliases": [
         "KENLU"
@@ -1452,10 +1455,30 @@
       "url": "https://global.hk01.com/%E8%B7%91%E6%AD%A5/60398282/%E8%B7%91%E9%9E%8B%E6%8E%A8%E8%8D%902026-2027-asics-nike-adidas%E7%AD%89%E6%9C%80%E6%96%B0%E8%B7%91%E9%9E%8B-%E8%B5%84%E6%B7%B1%E8%B7%91%E6%89%8B%E5%AE%9E%E6%B5%8B",
       "score": 19,
       "source_origin": "candidate",
-      "published_at": "2026-12-29",
+      "published_at": "2026-12-30",
       "publish_status": "published",
       "source_aliases": [
         "HK01 跑步"
+      ]
+    },
+    {
+      "id": "shoe-kenlu-net-2026-10-nike-hybrid-rn-media-event",
+      "type": "shoe",
+      "title": "一雙鞋跑、跳、蹲、推都要來！Nike Hybrid RN 混合訓練實穿印象分享",
+      "date": "2026-10-02",
+      "date_source": "source",
+      "article_date": "2026-10-02",
+      "first_seen_at": "2026-10-03",
+      "source": "KENLU",
+      "category": "跑鞋新品",
+      "summary": "這雙鞋目前以「跑鞋新品」定位收錄。先看用途、腳感、穩定、重量與價格，再決定是否放進跑鞋輪替。",
+      "url": "https://kenlu.net/2026/10/nike-hybrid-rn-media-event/",
+      "score": 18,
+      "source_origin": "candidate",
+      "published_at": "2026-12-30",
+      "publish_status": "published",
+      "source_aliases": [
+        "KENLU"
       ]
     },
     {
@@ -1472,30 +1495,10 @@
       "url": "https://global.hk01.com/%E8%B7%91%E6%AD%A5/60418613/%E8%B7%91%E9%9E%8B%E6%8E%A8%E8%8D%902027-asics-blast%E7%B3%BB%E5%88%97%E5%9B%9B%E5%A4%A7%E8%B7%91%E9%9E%8B-%E9%95%BF%E8%B7%91%E6%95%99%E7%BB%83%E8%A7%A3%E6%9E%84%E6%8B%A3%E9%9E%8B%E6%8C%87%E5%8D%97",
       "score": 15,
       "source_origin": "candidate",
-      "published_at": "2026-12-29",
+      "published_at": "2026-12-30",
       "publish_status": "published",
       "source_aliases": [
         "HK01 跑步"
-      ]
-    },
-    {
-      "id": "shoe-kenlu-net-2023-12-marc-tien-2023-top3-running-shoe",
-      "type": "shoe",
-      "title": "勘履特搜 / 2023 年度回顧 最速體育主播田鴻魁心中的 Top 3 跑鞋",
-      "date": "2026-12-29",
-      "date_source": "first_seen",
-      "article_date": "",
-      "first_seen_at": "2026-12-29",
-      "source": "KENLU",
-      "category": "跑鞋新品",
-      "summary": "這雙鞋目前以「跑鞋新品」定位收錄。先看用途、腳感、穩定、重量與價格，再決定是否放進跑鞋輪替。",
-      "url": "https://kenlu.net/2023/12/marc-tien-2023-top3-running-shoe/",
-      "score": 15,
-      "source_origin": "candidate",
-      "published_at": "2026-12-29",
-      "publish_status": "published",
-      "source_aliases": [
-        "KENLU"
       ]
     },
     {
@@ -1512,7 +1515,7 @@
       "url": "https://kenlu.net/2026/12/danny-boy-running-shoes-interview/",
       "score": 15,
       "source_origin": "candidate",
-      "published_at": "2026-12-29",
+      "published_at": "2026-12-30",
       "publish_status": "published",
       "source_aliases": [
         "KENLU"
@@ -1532,7 +1535,7 @@
       "url": "https://www.hk01.com/%E8%B7%91%E6%AD%A5/60425810/%E7%A2%B3%E6%9D%BF%E8%B7%91%E9%9E%8B%E6%8E%A8%E8%96%A62027-%E6%B8%A3%E9%A6%AC%E6%AF%94%E8%B3%BD%E6%88%B0%E9%9D%B4%E5%AF%A6%E6%B8%AC-%E9%A0%82%E7%B4%9A%E7%AB%B6%E9%80%9F%E9%9E%8B%E9%85%8D%E9%80%9F%E5%8F%8A%E7%89%B9%E6%80%A7%E4%B8%80%E8%A6%BD",
       "score": 23,
       "source_origin": "candidate",
-      "published_at": "2026-12-29",
+      "published_at": "2026-12-30",
       "publish_status": "published",
       "source_aliases": [
         "HK01 跑步"
@@ -1552,7 +1555,7 @@
       "url": "https://kenlu.net/2026/11/skechers-aero-elite-review-by-coach-hsiang/",
       "score": 22,
       "source_origin": "candidate",
-      "published_at": "2026-12-29",
+      "published_at": "2026-12-30",
       "publish_status": "published",
       "source_aliases": [
         "KENLU"
@@ -1572,7 +1575,7 @@
       "url": "https://kenlu.net/2026/12/saucony-progrid-omni-9-feature/",
       "score": 20,
       "source_origin": "candidate",
-      "published_at": "2026-12-29",
+      "published_at": "2026-12-30",
       "publish_status": "published",
       "source_aliases": [
         "KENLU"
@@ -1592,7 +1595,7 @@
       "url": "https://kenlu.net/2025/09/columbia-konos-trillium-atr-elevate-trailrunning-2025-run/",
       "score": 19,
       "source_origin": "candidate",
-      "published_at": "2026-12-29",
+      "published_at": "2026-12-30",
       "publish_status": "published",
       "source_aliases": [
         "KENLU 越野"
@@ -1612,10 +1615,30 @@
       "url": "https://www.womenshealthmag.com/tw/fashion/equipment/a74200788/how-to-choose-the-right-running-shoes/",
       "score": 17,
       "source_origin": "candidate",
-      "published_at": "2026-12-29",
+      "published_at": "2026-12-30",
       "publish_status": "published",
       "source_aliases": [
         "Women's Health Taiwan"
+      ]
+    },
+    {
+      "id": "shoe-global-hk01-com-e5-bc-80-e7-bd-90-60423367-e8-b7-91-e9-9e-8b-e6-9c-80-e4-b8-8a-e",
+      "type": "shoe",
+      "title": "跑鞋最上方2个鞋带孔非备用！4步骤学锁跟绑法 改善跑步脚跟滑动",
+      "date": "2026-12-30",
+      "date_source": "first_seen",
+      "article_date": "",
+      "first_seen_at": "2026-12-30",
+      "source": "HK01 跑步",
+      "category": "跑鞋新品",
+      "summary": "這雙鞋目前以「跑鞋新品」定位收錄。先看用途、腳感、穩定、重量與價格，再決定是否放進跑鞋輪替。",
+      "url": "https://global.hk01.com/%E5%BC%80%E7%BD%90/60423367/%E8%B7%91%E9%9E%8B%E6%9C%80%E4%B8%8A%E6%96%B92%E4%B8%AA%E9%9E%8B%E5%B8%A6%E5%AD%94%E9%9D%9E%E5%A4%87%E7%94%A8-4%E6%AD%A5%E9%AA%A4%E5%AD%A6%E9%94%81%E8%B7%9F%E7%BB%91%E6%B3%95-%E6%94%B9%E5%96%84%E8%B7%91%E6%AD%A5%E8%84%9A%E8%B7%9F%E6%BB%91%E5%8A%A8",
+      "score": 15,
+      "source_origin": "candidate",
+      "published_at": "2026-12-30",
+      "publish_status": "published",
+      "source_aliases": [
+        "HK01 跑步"
       ]
     },
     {
@@ -1632,7 +1655,7 @@
       "url": "https://global.hk01.com/%E8%B7%91%E6%AD%A5/60425810/%E7%A2%B3%E6%9D%BF%E8%B7%91%E9%9E%8B%E6%8E%A8%E8%8D%902027-%E6%B8%A3%E9%A9%AC%E6%AF%94%E8%B5%9B%E6%88%98%E9%9D%B4%E5%AE%9E%E6%B5%8B-%E9%A1%B6%E7%BA%A7%E7%AB%9E%E9%80%9F%E9%9E%8B%E9%85%8D%E9%80%9F%E5%8F%8A%E7%89%B9%E6%80%A7%E4%B8%80%E8%A7%88",
       "score": 15,
       "source_origin": "candidate",
-      "published_at": "2026-12-29",
+      "published_at": "2026-12-30",
       "publish_status": "published",
       "source_aliases": [
         "HK01 跑步"
@@ -1652,7 +1675,7 @@
       "url": "https://www.don1don.com/archives/244292/road-to-trail-%e8%b7%a8%e5%9c%b0%e5%bd%a2%e8%b7%91%e9%9e%8b%e5%86%8d%e9%80%b2%e5%8c%96-%e6%89%93%e7%a0%b4%e5%85%ac%e8%b7%af%e8%88%87%e8%b6%8a%e9%87%8e%e7%95%8c%e7%b7%9a-brooks-ghost-trail-2-%e6%96%b0",
       "score": 24,
       "source_origin": "archive",
-      "published_at": "2026-12-29",
+      "published_at": "2026-12-30",
       "publish_status": "published",
       "source_aliases": [
         "動一動"
@@ -1672,7 +1695,7 @@
       "url": "https://bouncin.net/p/news/stories/6264/nike-apex-marathon-racing-shoes-development-story",
       "score": 27,
       "source_origin": "archive",
-      "published_at": "2026-12-29",
+      "published_at": "2026-12-30",
       "publish_status": "published",
       "source_aliases": [
         "Bounce"
@@ -1692,7 +1715,7 @@
       "url": "https://www.hk01.com/%E8%B7%91%E6%AD%A5/60412868/%E8%B7%91%E9%9E%8B%E6%8E%A8%E8%96%A6-adidas-pro-5%E5%AF%A6%E6%B8%AC-%E5%85%A7%E6%AD%9B%E6%8E%A8%E9%80%B2%E5%8A%9B%E5%AE%9C%E7%95%B6%E9%AB%98%E9%9A%8E%E8%90%AC%E7%94%A8%E8%A8%93%E7%B7%B4%E9%9E%8B",
       "score": 26,
       "source_origin": "archive",
-      "published_at": "2026-12-29",
+      "published_at": "2026-12-30",
       "publish_status": "published",
       "source_aliases": [
         "HK01 跑步"
@@ -1712,7 +1735,7 @@
       "url": "https://www.hk01.com/%E8%B7%91%E6%AD%A5/60398282/%E8%B7%91%E9%9E%8B%E6%8E%A8%E8%96%A62026-2027-asics-nike%E7%AD%89%E8%B7%91%E9%9E%8B%E6%9C%80%E6%96%B0%E4%B8%8A%E6%9E%B6-%E8%B7%91%E6%89%8B%E5%AF%A6%E6%B8%AC%E4%BB%8B%E7%B4%B9",
       "score": 26,
       "source_origin": "archive",
-      "published_at": "2026-12-29",
+      "published_at": "2026-12-30",
       "publish_status": "published",
       "source_aliases": [
         "HK01 跑步"
@@ -1732,7 +1755,7 @@
       "url": "https://running.biji.co/index.php?q=news&act=info&id=114769&subtitle=%E3%80%90%E7%B7%A8%E8%BC%AF%E9%96%8B%E7%AE%B1%E3%80%91%E6%B7%B7%E5%90%88%E8%A8%93%E7%B7%B4%E8%A9%B2%E6%80%8E%E9%BA%BC%E7%A9%BF%EF%BC%9Fadidas%20ADIZERO%20DROPSET%20PRO%20%E8%A7%A3%E9%8E%96%E5%85%A8%E6%96%B9%E4%BD%8D%E8%A1%A8%E7%8F%BE&label=all",
       "score": 24,
       "source_origin": "archive",
-      "published_at": "2026-12-29",
+      "published_at": "2026-12-30",
       "publish_status": "published",
       "source_aliases": [
         "運動筆記"
@@ -1752,7 +1775,7 @@
       "url": "https://www.hk01.com/%E8%B7%91%E6%AD%A5/60401024/%E8%B7%91%E9%9E%8B%E6%8E%A8%E8%96%A6-asics-yogiri-speed%E5%AF%A6%E6%B8%AC-%E7%A1%AC%E6%9C%97%E8%B7%91%E6%84%9F%E9%81%A9%E5%90%88%E7%9F%AD%E9%80%94%E9%85%8D%E9%80%9F%E8%B7%91",
       "score": 22,
       "source_origin": "archive",
-      "published_at": "2026-12-29",
+      "published_at": "2026-12-30",
       "publish_status": "published",
       "source_aliases": [
         "HK01 跑步"
@@ -1772,7 +1795,7 @@
       "url": "https://bouncin.net/p/news/new-stuff/6248/nike-new-marathon-racing-shoe-lineup",
       "score": 29,
       "source_origin": "archive",
-      "published_at": "2026-12-29",
+      "published_at": "2026-12-30",
       "publish_status": "published",
       "source_aliases": [
         "Bounce"
@@ -1792,7 +1815,7 @@
       "url": "https://kenlu.net/2026/11/nike-vomero-19-official-news/",
       "score": 28,
       "source_origin": "archive",
-      "published_at": "2026-12-29",
+      "published_at": "2026-12-30",
       "publish_status": "published",
       "source_aliases": [
         "KENLU"
@@ -1812,7 +1835,7 @@
       "url": "https://kenlu.net/2026/11/hoka-marni-clifton-marni-official-news/",
       "score": 28,
       "source_origin": "archive",
-      "published_at": "2026-12-29",
+      "published_at": "2026-12-30",
       "publish_status": "published",
       "source_aliases": [
         "KENLU"
@@ -1832,7 +1855,7 @@
       "url": "https://bouncin.net/p/news/new-stuff/6279/nike-vomero-19-vaporfly-5-2027",
       "score": 27,
       "source_origin": "archive",
-      "published_at": "2026-12-29",
+      "published_at": "2026-12-30",
       "publish_status": "published",
       "source_aliases": [
         "Bounce"
@@ -1852,7 +1875,7 @@
       "url": "https://bouncin.net/p/news/new-stuff/6213/nike-alphafly-4-speed-running",
       "score": 27,
       "source_origin": "archive",
-      "published_at": "2026-12-29",
+      "published_at": "2026-12-30",
       "publish_status": "published",
       "source_aliases": [
         "Bounce"
@@ -1872,7 +1895,7 @@
       "url": "https://kenlu.net/2026/10/adidas-adizero-boston-13-2026-taipei-marathon-edition-official-news/",
       "score": 26,
       "source_origin": "archive",
-      "published_at": "2026-12-29",
+      "published_at": "2026-12-30",
       "publish_status": "published",
       "source_aliases": [
         "KENLU"
@@ -1892,7 +1915,7 @@
       "url": "https://running.biji.co/index.php?q=news&act=info&id=114785&subtitle=%E3%80%90%E5%93%81%E7%89%8C%E5%8B%95%E6%85%8B%E3%80%91adidas%202026%E8%87%BA%E5%8C%97%E9%A6%AC%E6%8B%89%E6%9D%BE%E9%99%90%E5%AE%9A%E8%89%B2%20BOSTON%2013%20%E8%88%87%E9%99%90%E5%AE%9A%E6%9C%8D%E9%A3%BE%E5%85%A8%E6%96%B0%E7%99%BB%E5%A0%B4",
       "score": 26,
       "source_origin": "archive",
-      "published_at": "2026-12-29",
+      "published_at": "2026-12-30",
       "publish_status": "published",
       "source_aliases": [
         "運動筆記"
@@ -1912,7 +1935,7 @@
       "url": "https://kenlu.net/2026/12/the-running-event-2026-hoka-running-shoes-news/",
       "score": 24,
       "source_origin": "archive",
-      "published_at": "2026-12-29",
+      "published_at": "2026-12-30",
       "publish_status": "published",
       "source_aliases": [
         "KENLU"
@@ -1932,7 +1955,7 @@
       "url": "https://kenlu.net/2026/11/adidas-adizero-adios-pro-evo-3-taiwan-release-official-news/",
       "score": 24,
       "source_origin": "archive",
-      "published_at": "2026-12-29",
+      "published_at": "2026-12-30",
       "publish_status": "published",
       "source_aliases": [
         "KENLU"
@@ -1952,7 +1975,7 @@
       "url": "https://kenlu.net/2026/11/asics-blast-tenka-pack-release-info/",
       "score": 24,
       "source_origin": "archive",
-      "published_at": "2026-12-29",
+      "published_at": "2026-12-30",
       "publish_status": "published",
       "source_aliases": [
         "KENLU"
@@ -1972,7 +1995,7 @@
       "url": "https://kenlu.net/2026/10/nike-apex-launch-official-news/",
       "score": 24,
       "source_origin": "archive",
-      "published_at": "2026-12-29",
+      "published_at": "2026-12-30",
       "publish_status": "published",
       "source_aliases": [
         "KENLU"
@@ -1992,7 +2015,7 @@
       "url": "https://bouncin.net/p/news/new-stuff/6249/nike-swooshfly-racing-shoes",
       "score": 23,
       "source_origin": "archive",
-      "published_at": "2026-12-29",
+      "published_at": "2026-12-30",
       "publish_status": "published",
       "source_aliases": [
         "Bounce"
@@ -2012,7 +2035,7 @@
       "url": "https://kenlu.net/2026/12/hoka-2026-koshi-tan-tan-capsule-unboxing/",
       "score": 22,
       "source_origin": "archive",
-      "published_at": "2026-12-29",
+      "published_at": "2026-12-30",
       "publish_status": "published",
       "source_aliases": [
         "KENLU"
@@ -2032,7 +2055,7 @@
       "url": "https://running.biji.co/index.php?q=news&act=info&id=114782&subtitle=%E3%80%90%E5%93%81%E7%89%8C%E5%8B%95%E6%85%8B%E3%80%91Alphafly%E4%B9%8B%E4%B8%8A%E9%82%84%E6%9C%89%E4%B8%80%E9%9B%99%EF%BC%81Nike%20Apex%20%E5%9B%9B%E9%A1%86%20Air%20Zoom%20%E6%8C%91%E6%88%B0%E9%A6%AC%E6%8B%89%E6%9D%BE%E6%A5%B5%E9%99%90&label=all",
       "score": 21,
       "source_origin": "archive",
-      "published_at": "2026-12-29",
+      "published_at": "2026-12-30",
       "publish_status": "published",
       "source_aliases": [
         "運動筆記"
@@ -2052,7 +2075,7 @@
       "url": "https://kenlu.net/2026/11/nike-gyakusou-2026-alphafly-4-sp-vomero-plus-sp-news/",
       "score": 18,
       "source_origin": "archive",
-      "published_at": "2026-12-29",
+      "published_at": "2026-12-30",
       "publish_status": "published",
       "source_aliases": [
         "KENLU"
@@ -2072,7 +2095,7 @@
       "url": "https://kenlu.net/2026/11/chris-brickley-x-puma-all-pro-nitro-2-race-to-evolve-news/",
       "score": 18,
       "source_origin": "archive",
-      "published_at": "2026-12-29",
+      "published_at": "2026-12-30",
       "publish_status": "published",
       "source_aliases": [
         "KENLU"
@@ -2092,7 +2115,7 @@
       "url": "https://bouncin.net/p/news/new-stuff/6282/nike-training-free-2027",
       "score": 17,
       "source_origin": "archive",
-      "published_at": "2026-12-29",
+      "published_at": "2026-12-30",
       "publish_status": "published",
       "source_aliases": [
         "Bounce"
@@ -2112,7 +2135,7 @@
       "url": "https://www.don1don.com/archives/243329/%e5%be%9e%e6%af%8f%e4%b8%80%e6%ad%a5%e7%b4%af%e7%a9%8d%e5%88%b0%e9%80%9f%e5%ba%a6%e7%aa%81%e7%a0%b4%ef%bc%8cnike-%e6%8e%a8%e5%87%ba%e5%85%a8%e6%96%b0-vomero-19-%e8%88%87-vaporfly-5",
       "score": 16,
       "source_origin": "archive",
-      "published_at": "2026-12-29",
+      "published_at": "2026-12-30",
       "publish_status": "published",
       "source_aliases": [
         "動一動"
@@ -2132,7 +2155,7 @@
       "url": "https://www.don1don.com/archives/242016/%e9%87%8d%e6%96%b0%e6%80%9d%e8%80%83%e5%85%a8%e6%96%b9%e4%bd%8d%e8%a8%93%e7%b7%b4-nike-%e6%8e%a8%e5%87%ba-hybrid-rn-%e9%81%8b%e5%8b%95%e9%9e%8b",
       "score": 16,
       "source_origin": "archive",
-      "published_at": "2026-12-29",
+      "published_at": "2026-12-30",
       "publish_status": "published",
       "source_aliases": [
         "動一動"
@@ -2152,7 +2175,7 @@
       "url": "https://www.don1don.com/archives/243641/%e9%95%b7%e8%b7%9d%e9%9b%a2%e8%b7%91%e8%80%85%e5%bf%85%e5%82%99%e7%a5%9e%e9%9e%8b%e5%86%8d%e9%80%b2%e5%8c%96-brooks%e3%80%8c%e8%b6%85%e7%b4%9a%e7%94%98%e6%b2%b9%e3%80%8dglycerin-max-3-%e5%85%a8",
       "score": 13,
       "source_origin": "archive",
-      "published_at": "2026-12-29",
+      "published_at": "2026-12-30",
       "publish_status": "published",
       "source_aliases": [
         "動一動"
@@ -2172,7 +2195,7 @@
       "url": "https://bouncin.net/p/news/new-stuff/6216/adidas-adizero-adios-pro-5",
       "score": 13,
       "source_origin": "archive",
-      "published_at": "2026-12-29",
+      "published_at": "2026-12-30",
       "publish_status": "published",
       "source_aliases": [
         "Bounce"
@@ -2192,7 +2215,7 @@
       "url": "https://running.biji.co/index.php?q=news&act=info&id=114764&subtitle=%E3%80%90%E5%93%81%E7%89%8C%E5%8B%95%E6%85%8B%E3%80%91%E9%BB%9E%E4%BA%AE%E5%9F%8E%E5%B8%82%E5%A4%9C%E5%B9%95%EF%BC%81MIZUNO%E6%94%9C%E6%89%8BFIELD%20DAY%E7%99%BC%E8%A1%A8%E5%85%A8%E6%96%B0%20TSUKIAKARI%20%E6%9C%88%E5%BD%B1%E7%B3%BB%E5%88%97&label=all",
       "score": 12,
       "source_origin": "archive",
-      "published_at": "2026-12-29",
+      "published_at": "2026-12-30",
       "publish_status": "published",
       "source_aliases": [
         "運動筆記"
@@ -2212,7 +2235,7 @@
       "url": "https://kenlu.net/2026/10/adidas-house-of-speed-official-news/",
       "score": 10,
       "source_origin": "archive",
-      "published_at": "2026-12-29",
+      "published_at": "2026-12-30",
       "publish_status": "published",
       "source_aliases": [
         "KENLU"
@@ -2232,7 +2255,7 @@
       "url": "https://www.tomsguide.com/wellness/running/asics-novablast-vs-adidas-evo-sl-vs-hoka-clifton-i-tested-the-three-most-popular-running-shoes-on-strava-and-this-is-my-favorite",
       "score": 35,
       "source_origin": "candidate",
-      "published_at": "2026-12-29",
+      "published_at": "2026-12-30",
       "publish_status": "published",
       "source_aliases": [
         "Tom's Guide Running"
@@ -2252,30 +2275,10 @@
       "url": "https://www.tomsguide.com/wellness/running/hoka-arahi-9-review",
       "score": 20,
       "source_origin": "candidate",
-      "published_at": "2026-12-29",
+      "published_at": "2026-12-30",
       "publish_status": "published",
       "source_aliases": [
         "Tom's Guide Running"
-      ]
-    },
-    {
-      "id": "shoe-www-runnersworld-com-gear-a74720632-brooks-adrenaline-gts-26-review",
-      "type": "shoe",
-      "title": "Brooks’s Adrenaline GTS 26 Is Our Best Overall Stability Trainer—and a Smart Start for New Runners",
-      "date": "2026-12-26",
-      "date_source": "first_seen",
-      "article_date": "",
-      "first_seen_at": "2026-12-26",
-      "source": "Runner's World",
-      "category": "跑鞋新品",
-      "summary": "這雙鞋目前以「跑鞋新品」定位收錄。先看用途、腳感、穩定、重量與價格，再決定是否放進跑鞋輪替。",
-      "url": "https://www.runnersworld.com/gear/a74720632/brooks-adrenaline-gts-26-review/",
-      "score": 23,
-      "source_origin": "candidate",
-      "published_at": "2026-12-29",
-      "publish_status": "published",
-      "source_aliases": [
-        "Runner's World"
       ]
     },
     {
@@ -2292,7 +2295,7 @@
       "url": "https://www.tomsguide.com/wellness/running/ive-tested-16-new-carbon-plate-running-shoes-this-year-but-my-favorite-is-still-the-puma-fast-r-3-its-reduced-by-usd100-right-now",
       "score": 32,
       "source_origin": "archive",
-      "published_at": "2026-12-29",
+      "published_at": "2026-12-30",
       "publish_status": "published",
       "source_aliases": [
         "Tom's Guide Running"
@@ -2312,7 +2315,7 @@
       "url": "https://www.t3.com/active/running/adidas-adizero-adios-pro-5-review",
       "score": 29,
       "source_origin": "archive",
-      "published_at": "2026-12-29",
+      "published_at": "2026-12-30",
       "publish_status": "published",
       "source_aliases": [
         "T3 Running"
@@ -2332,7 +2335,7 @@
       "url": "https://www.runnersworld.com/gear/a74219165/mizuno-wave-rider-30-review/",
       "score": 28,
       "source_origin": "archive",
-      "published_at": "2026-12-29",
+      "published_at": "2026-12-30",
       "publish_status": "published",
       "source_aliases": [
         "Runner's World"
@@ -2352,7 +2355,7 @@
       "url": "https://www.runnersworld.com/gear/a74464928/brooks-ghost-18-review/",
       "score": 27,
       "source_origin": "archive",
-      "published_at": "2026-12-29",
+      "published_at": "2026-12-30",
       "publish_status": "published",
       "source_aliases": [
         "Runner's World"
@@ -2372,7 +2375,7 @@
       "url": "https://www.runnersworld.com/gear/a74424951/on-cloudsurfer-3-review/",
       "score": 25,
       "source_origin": "archive",
-      "published_at": "2026-12-29",
+      "published_at": "2026-12-30",
       "publish_status": "published",
       "source_aliases": [
         "Runner's World"
@@ -2392,7 +2395,7 @@
       "url": "https://www.runnersworld.com/gear/a74197283/nike-x-hyperice-air-zoom-hyperslide-review/",
       "score": 14,
       "source_origin": "archive",
-      "published_at": "2026-12-29",
+      "published_at": "2026-12-30",
       "publish_status": "published",
       "source_aliases": [
         "Runner's World"
