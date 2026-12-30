@@ -1405,7 +1405,7 @@
     ],
     "first_seen_at": "2026-12-30",
     "last_seen_at": "2026-12-30",
-    "seen_count": 3
+    "seen_count": 4
   },
   {
     "checked_at": "2026-12-30",
@@ -1543,6 +1543,20 @@
     "checked_at": "2026-12-30",
     "source": "Women's Health Taiwan",
     "source_type": "跑鞋選購 / 健康訓練",
+    "title": "「1運動」高效燃脂又比跑步不傷膝蓋，走一次熱量多燃燒18%",
+    "url": "https://www.womenshealthmag.com/tw/fitness/work-outs/g74814490/benefits-of-nordic-walking/",
+    "category": "恢復",
+    "score": 5,
+    "article_date": "2026-12-30",
+    "suggested_for": "待判斷",
+    "runner_takeaway": "待代理人摘要",
+    "publish_status": "candidate",
+    "description": "燃脂效果好又不用怕傷膝蓋，想減肥的人快來試試！"
+  },
+  {
+    "checked_at": "2026-12-30",
+    "source": "Women's Health Taiwan",
+    "source_type": "跑鞋選購 / 健康訓練",
     "title": "金剛蹲3分鐘勝過跑步30分鐘？醫師解析5大功效、正確姿勢與禁忌，久坐族必看",
     "url": "https://www.womenshealthmag.com/tw/fitness/work-outs/a74788593/garland-pose-yoga/",
     "category": "入門知識",
@@ -1566,20 +1580,6 @@
     "runner_takeaway": "待代理人摘要",
     "publish_status": "candidate",
     "description": "加入間歇變化不僅燃脂效果更好，也讓運動過程不單調。"
-  },
-  {
-    "checked_at": "2026-12-30",
-    "source": "Women's Health Taiwan",
-    "source_type": "跑鞋選購 / 健康訓練",
-    "title": "不是靠挨餓、也不是瘋狂跑步！TWICE子瑜170cm水蛇腰養成術：6招減脂飲食與皮拉提斯秘訣大公開",
-    "url": "https://www.womenshealthmag.com/tw/fitness/celeb-workoutsecret/g74637326/twice-tzuyu-weight-loss-diet/",
-    "category": "補給",
-    "score": 5,
-    "article_date": "2026-12-08",
-    "suggested_for": "待判斷",
-    "runner_takeaway": "待代理人摘要",
-    "publish_status": "candidate",
-    "description": "子瑜的好身材從來不是靠極端節食換來的短暫成果！"
   },
   {
     "checked_at": "2026-12-30",
@@ -1608,20 +1608,6 @@
     "runner_takeaway": "待代理人摘要",
     "publish_status": "candidate",
     "description": "每天需要站上6、8甚至10个小时的人，下班最有感的通常不是累，而是脚底、小腿和腰开始酸痛。这时不少人第一个念头，就是去找一双“最软”的鞋。不过"
-  },
-  {
-    "checked_at": "2026-12-30",
-    "source": "Women's Health Taiwan",
-    "source_type": "跑鞋選購 / 健康訓練",
-    "title": "比深蹲、慢跑更有效！研究證實「1運動」每週做滿3小時讓你年輕8歲",
-    "url": "https://www.womenshealthmag.com/tw/fitness/work-outs/a74791282/strength-training-makes-younger-study/",
-    "category": "跑步新聞",
-    "score": 4,
-    "article_date": "2026-12-25",
-    "suggested_for": "待判斷",
-    "runner_takeaway": "待代理人摘要",
-    "publish_status": "candidate",
-    "description": "你想過重訓除了緊實體態，還能幫助降低疾病風險並減緩細胞老化嗎？"
   },
   {
     "checked_at": "2026-12-30",
@@ -1803,6 +1789,26 @@
     "suggested_for": "待判斷",
     "runner_takeaway": "待代理人摘要",
     "publish_status": "candidate"
+  },
+  {
+    "checked_at": "2026-12-30",
+    "source": "Tom's Guide Running",
+    "source_type": "英文跑鞋評測 / 鞋款整理",
+    "title": "New Balance SuperComp Rebel v1 review",
+    "url": "https://www.tomsguide.com/best-picks/&quot;https://www.tomsguide.com/wellness/running/weve-run-60-miles-in-the-new-balance-supercomp-rebel-v1-and-its-our-new-favorite-fast-training-shoe&quot;",
+    "category": "跑步新聞",
+    "score": 12,
+    "article_date": "",
+    "suggested_for": "待判斷",
+    "runner_takeaway": "待代理人摘要",
+    "publish_status": "candidate",
+    "description": "",
+    "source_aliases": [
+      "Tom's Guide Running"
+    ],
+    "first_seen_at": "2026-12-30",
+    "last_seen_at": "2026-12-30",
+    "seen_count": 2
   },
   {
     "checked_at": "2026-12-30",

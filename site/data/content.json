@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T03:37:18.647Z",
+  "generated_at": "2026-12-30T04:32:23.661Z",
   "items": [
     {
       "id": "news-kenlu-net-2026-10-nike-caitlin-1-review",
@@ -962,6 +962,26 @@
       ]
     },
     {
+      "id": "news-www-womenshealthmag-com-tw-fitness-work-outs-g74814490-benefits-of-nordic-walkin",
+      "type": "news",
+      "title": "「1運動」高效燃脂又比跑步不傷膝蓋，走一次熱量多燃燒18%",
+      "date": "2026-12-30",
+      "date_source": "source",
+      "article_date": "2026-12-30",
+      "first_seen_at": "2026-12-30",
+      "source": "Women's Health Taiwan",
+      "category": "恢復保養",
+      "summary": "燃脂效果好又不用怕傷膝蓋，想減肥的人快來試試！",
+      "url": "https://www.womenshealthmag.com/tw/fitness/work-outs/g74814490/benefits-of-nordic-walking/",
+      "score": 5,
+      "source_origin": "candidate",
+      "published_at": "2026-12-30",
+      "publish_status": "published",
+      "source_aliases": [
+        "Women's Health Taiwan"
+      ]
+    },
+    {
       "id": "news-www-womenshealthmag-com-tw-fitness-work-outs-g74796262-indoor-walking-workout-30",
       "type": "news",
       "title": "下雨、寒流來無法跑步？專家大推室內「1運動」30分鐘就能高效燃脂，低衝擊還友善關節",
@@ -993,26 +1013,6 @@
       "category": "跑步新聞",
       "summary": "從中醫到運動醫學都在推！金剛蹲到底是什麼？5大功效、正確姿勢、誰不能做，全部看這篇。",
       "url": "https://www.womenshealthmag.com/tw/fitness/work-outs/a74788593/garland-pose-yoga/",
-      "score": 5,
-      "source_origin": "candidate",
-      "published_at": "2026-12-30",
-      "publish_status": "published",
-      "source_aliases": [
-        "Women's Health Taiwan"
-      ]
-    },
-    {
-      "id": "news-www-womenshealthmag-com-tw-fitness-celeb-workoutsecret-g74637326-twice-tzuyu-wei",
-      "type": "news",
-      "title": "不是靠挨餓、也不是瘋狂跑步！TWICE子瑜170cm水蛇腰養成術：6招減脂飲食與皮拉提斯秘訣大公開",
-      "date": "2026-12-08",
-      "date_source": "source",
-      "article_date": "2026-12-08",
-      "first_seen_at": "2026-12-08",
-      "source": "Women's Health Taiwan",
-      "category": "補給",
-      "summary": "子瑜的好身材從來不是靠極端節食換來的短暫成果！",
-      "url": "https://www.womenshealthmag.com/tw/fitness/celeb-workoutsecret/g74637326/twice-tzuyu-weight-loss-diet/",
       "score": 5,
       "source_origin": "candidate",
       "published_at": "2026-12-30",
@@ -1059,26 +1059,6 @@
       "publish_status": "published",
       "source_aliases": [
         "HK01 跑步"
-      ]
-    },
-    {
-      "id": "news-www-womenshealthmag-com-tw-fitness-work-outs-a74791282-strength-training-makes-y",
-      "type": "news",
-      "title": "比深蹲、慢跑更有效！研究證實「1運動」每週做滿3小時讓你年輕8歲",
-      "date": "2026-12-25",
-      "date_source": "source",
-      "article_date": "2026-12-25",
-      "first_seen_at": "2026-12-25",
-      "source": "Women's Health Taiwan",
-      "category": "跑步新聞",
-      "summary": "你想過重訓除了緊實體態，還能幫助降低疾病風險並減緩細胞老化嗎？",
-      "url": "https://www.womenshealthmag.com/tw/fitness/work-outs/a74791282/strength-training-makes-younger-study/",
-      "score": 4,
-      "source_origin": "candidate",
-      "published_at": "2026-12-30",
-      "publish_status": "published",
-      "source_aliases": [
-        "Women's Health Taiwan"
       ]
     },
     {
@@ -1140,6 +1120,23 @@
       "source_aliases": [
         "運動筆記"
       ]
+    },
+    {
+      "id": "news-kenlu-net-2026-11-hoka-clifton-11-gtx-speedgoat-7-hike-gtx-feature",
+      "type": "news",
+      "title": "HOKA 防水系列登場 / Clifton 11 GTX、Speedgoat 7 Hike GTX 從城市路跑到山野健行都適合",
+      "date": "2026-11-11",
+      "date_source": "source",
+      "article_date": "2026-11-11",
+      "first_seen_at": "2026-11-07",
+      "source": "KENLU",
+      "category": "賽事資訊",
+      "summary": "HOKA Clifton 11 GTX 與 Speedgoat 7 Hike GTX 搭載 GORE-TEX 防水，2026 年 11 月臺灣定價 5,680、6,980 元。",
+      "url": "https://kenlu.net/2026/11/hoka-clifton-11-gtx-speedgoat-7-hike-gtx-feature/",
+      "score": 28,
+      "source_origin": "archive",
+      "published_at": "2026-12-30",
+      "publish_status": "published"
     },
     {
       "id": "news-www-tomsguide-com-wellness-running-i-ran-40-miles-in-the-brooks-hyperion-max-4-h",
