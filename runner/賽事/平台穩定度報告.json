@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-29T10:21:29.199Z",
-  "basis_date": "2026-12-29",
+  "generated_at": "2026-12-31T10:38:06.203Z",
+  "basis_date": "2026-12-31",
   "items": [
     {
       "platform": "運動筆記",
@@ -23,31 +23,11 @@
       "status": "可用需觀察"
     },
     {
-      "platform": "Lohas",
-      "total": 15,
-      "official_direct": 15,
-      "verified": 15,
-      "missing": 2,
-      "opened_gap": 0,
-      "date_anomaly": 1,
-      "due_now": 2,
-      "sample_races": [
-        "2026中興新村半程馬拉松-披興戴月的想你",
-        "2026年FUN電多巴胺路跑嘉年華",
-        "2026 臺中國際馬拉松-酷城市．酷運動 水岸花都"
-      ],
-      "complete_rate": "87%",
-      "official_direct_rate": "100%",
-      "verified_rate": "100%",
-      "score": 94,
-      "status": "穩定"
-    },
-    {
       "platform": "Focusline",
       "total": 14,
       "official_direct": 14,
       "verified": 14,
-      "missing": 9,
+      "missing": 8,
       "opened_gap": 0,
       "date_anomaly": 1,
       "due_now": 3,
@@ -56,11 +36,31 @@
         "2026 梨山水蜜桃路跑",
         "7th CRUFU RUN 夸父追日跨夜接力賽-西臺灣站"
       ],
-      "complete_rate": "36%",
+      "complete_rate": "43%",
       "official_direct_rate": "100%",
       "verified_rate": "100%",
-      "score": 76,
+      "score": 79,
       "status": "可用需觀察"
+    },
+    {
+      "platform": "Lohas",
+      "total": 13,
+      "official_direct": 13,
+      "verified": 13,
+      "missing": 1,
+      "opened_gap": 0,
+      "date_anomaly": 0,
+      "due_now": 1,
+      "sample_races": [
+        "2026中興新村半程馬拉松-披興戴月的想你",
+        "2026年FUN電多巴胺路跑嘉年華",
+        "2026 臺中國際馬拉松-酷城市．酷運動 水岸花都"
+      ],
+      "complete_rate": "92%",
+      "official_direct_rate": "100%",
+      "verified_rate": "100%",
+      "score": 97,
+      "status": "穩定"
     },
     {
       "platform": "iRunner",
@@ -163,15 +163,16 @@
     },
     {
       "platform": "跑者廣場全國賽會",
-      "total": 1,
+      "total": 2,
       "official_direct": 0,
       "verified": 0,
-      "missing": 1,
+      "missing": 2,
       "opened_gap": 0,
       "date_anomaly": 0,
       "due_now": 1,
       "sample_races": [
-        "2027 臺灣集集半程國際馬拉松"
+        "2027 臺灣集集半程國際馬拉松",
+        "2027專鑄不凡-SIMHOPE x 大腳丫全國馬拉松接力賽"
       ],
       "complete_rate": "0%",
       "official_direct_rate": "0%",

@@ -1,23 +1,5 @@
 [
   {
-    "race_id": "6f0156e3-2007-43fb-926b-f7215296d459",
-    "race_name": "2027 晨曦麥香-馳舞向前馬拉松",
-    "race_date": "2027-02-21",
-    "race_county": "臺中市",
-    "registration_opens_at": "",
-    "registration_deadline": "2027-02-21",
-    "registration_link": "https://lohasnet.tw/MaiXiang2027/",
-    "official_event_url": "https://lohasnet.tw/MaiXiang2027/",
-    "detail_url": "https://lohasnet.tw/MaiXiang2027/",
-    "anomalies": [
-      {
-        "key": "deadline_equals_race_date",
-        "label": "截止日等於賽事日",
-        "hint": "常見原因是把賽事日期誤存成報名截止日；請回官方頁確認報名期間。"
-      }
-    ]
-  },
-  {
     "race_id": "f81a94df-8bb7-4d02-be41-db21933f81fb",
     "race_name": "116年臺中市體育總會理事長盃北區路跑嘉年華",
     "race_date": "2027-03-13",
